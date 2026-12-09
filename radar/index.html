@@ -146,6 +146,16 @@ html.light .hero{background:linear-gradient(160deg,#DDF0F8 0%,#E9ECFB 60%,#F1EBF
 html.light .hero .chip{background:rgba(255,255,255,.6)}
 html.light body{background:#F4F7FB}
 body{background:var(--bg)}
+
+/* ---------- registro personalizado ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{width:auto!important;padding:7px 11px!important;border-radius:999px!important;font:600 12.5px Inter!important;background:transparent!important;color:var(--mute)!important;border:1px solid var(--line)!important;display:inline-flex;align-items:center;gap:6px}
+.chips button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.chips button.on{color:var(--ink)!important;border-color:var(--c)!important;background:rgba(148,163,184,.10)!important}
+.ayuda{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.45}
+.chk2{display:flex!important;align-items:center;gap:8px;text-transform:none!important;letter-spacing:0!important;font:500 13px Inter!important;color:var(--mute)!important;margin:9px 0 0!important}
+.chk2 input{width:auto;accent-color:#22D3EE}
+.trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -192,6 +202,9 @@ body{background:var(--bg)}
     <div class="campo"><label for="pn">Nombre</label><input id="pn" required maxlength="40" autocomplete="name"></div>
     <div class="campo"><label for="pe">Empresa</label><input id="pe" required maxlength="40" autocomplete="organization"></div>
     <div class="campo"><label for="pc">Correo</label><input id="pc" type="email" required maxlength="80" autocomplete="email"></div>
+    <div class="campo"><label>¿Qué temas te interesan?</label><div class="chips" id="pt" role="group" aria-label="Temas de interés"></div><div class="ayuda">Tu radar y tu resumen se arman con estos temas. Puedes cambiarlos después.</div></div>
+    <div class="campo"><label for="pw">Palabras para seguir · opcional</label><input id="pw" maxlength="120" placeholder="Ej. dengue, Ecopetrol, paro camionero" autocomplete="off"><label class="chk2"><input type="checkbox" id="pa" checked> Avisarme por correo cuando aparezcan</label></div>
+    <div class="trampa" aria-hidden="true"><label for="web">Sitio web</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
     <button id="bp" type="submit">Crear mi acceso de prueba</button>
     <div id="msgp" role="status" aria-live="polite"></div>
     <div id="cred" class="cred oculto"></div>
@@ -229,6 +242,26 @@ function cerrarPuerta(){var pu=$('puerta');if(pu)pu.classList.remove('abre')}
 
 $('solicitar').href='mailto:'+CONTACTO+'?subject='+encodeURIComponent('Acceso de prueba · Radar Noticias')+'&body='+encodeURIComponent('Hola, me gustaría revisar el Radar Noticias. Quedo atento a un acceso de prueba.');
 
+// ---------- Verificación antirobots: el navegador resuelve un cálculo pequeño en segundo plano ----------
+var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha256w(m){var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],l=m.length,nb=((l+8)>>6)+1,W=new Array(nb*16).fill(0),w=new Array(64),i,b;
+ for(i=0;i<l;i++)W[i>>2]|=m.charCodeAt(i)<<(24-(i&3)*8);W[l>>2]|=0x80<<(24-(l&3)*8);W[nb*16-1]=l*8;
+ for(b=0;b<nb;b++){for(i=0;i<16;i++)w[i]=W[b*16+i];for(i=16;i<64;i++){var x=w[i-15],y=w[i-2];w[i]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+w[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+w[i-16])|0}
+  var A=H[0],B=H[1],C=H[2],D=H[3],E=H[4],F=H[5],G=H[6],Hh=H[7];
+  for(i=0;i<64;i++){var t1=(Hh+((E>>>6|E<<26)^(E>>>11|E<<21)^(E>>>25|E<<7))+((E&F)^(~E&G))+K[i]+w[i])|0,t2=(((A>>>2|A<<30)^(A>>>13|A<<19)^(A>>>22|A<<10))+((A&B)^(A&C)^(B&C)))|0;Hh=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0}
+  H[0]=(H[0]+A)|0;H[1]=(H[1]+B)|0;H[2]=(H[2]+C)|0;H[3]=(H[3]+D)|0;H[4]=(H[4]+E)|0;H[5]=(H[5]+F)|0;H[6]=(H[6]+G)|0;H[7]=(H[7]+Hh)|0}
+ return H}
+
+var RETO=null,RETO_P=null;
+function resolverReto(r){return new Promise(function(ok){var n=0;(function paso(){for(var k=0;k<40000;k++,n++){if((sha256w(r.s+':'+n)[0]>>>(32-r.b))===0){r.n=String(n);ok(r);return}}setTimeout(paso,0)})()})}
+function prepararReto(){RETO=null;RETO_P=post({a:'reto'}).then(function(j){if(!j.ok)throw new Error('reto');return resolverReto(j.reto)}).then(function(r){RETO=r;return r});RETO_P.catch(function(){RETO_P=null});return RETO_P}
+function tomarReto(){var p=(RETO&&RETO.e>Date.now()+30000)?Promise.resolve(RETO):(RETO_P||prepararReto());return p.then(function(r){RETO=null;RETO_P=null;setTimeout(prepararReto,300);return r})}
+
+// ---------- Temas del registro ----------
+var TEMAS=[['Educación','#3B82F6'],['Economía','#10B981'],['Tecnología','#8B5CF6'],['Seguridad','#EC4899'],['Política y gobierno','#06B6D4'],['Salud','#EF4444'],['Energía y ambiente','#84CC16']];
+(function(){var c=$('pt');if(!c)return;TEMAS.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='on';b.dataset.t=t[0];b.style.setProperty('--c',t[1]);var i=document.createElement('i');b.appendChild(i);b.appendChild(document.createTextNode(t[0]));b.setAttribute('aria-pressed','true');b.addEventListener('click',function(){b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'))});c.appendChild(b)})})();
+function temasElegidos(){return [].slice.call(document.querySelectorAll('#pt button.on')).map(function(b){return b.dataset.t})}
+
 function post(cuerpo){
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo)}).then(function(r){return r.json()});
 }
@@ -241,7 +274,7 @@ function entrar(sesion){
   msg.className='ok';msg.textContent='Cargando el tablero…';
   return post({a:'ui',t:sesion.t}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No se pudo abrir');
-    abrir({api:API,t:sesion.t,r:sesion.r,n:sesion.n,exp:sesion.exp,x:sesion.x},j.html);
+    abrir({api:API,t:sesion.t,r:sesion.r,n:sesion.n,exp:sesion.exp,x:sesion.x,pref:sesion.pref||null},j.html);
   });
 }
 function pestana(p){$('tEnt').classList.toggle('on',!p);$('tPru').classList.toggle('on',p);$('f').classList.toggle('oculto',p);$('fp').classList.toggle('oculto',!p)}
@@ -249,7 +282,10 @@ $('tEnt').addEventListener('click',function(){pestana(false)});
 $('tPru').addEventListener('click',function(){pestana(true);$('pn').focus()});
 $('fp').addEventListener('submit',function(ev){
   ev.preventDefault();var bp=$('bp'),mp=$('msgp');bp.disabled=true;mp.className='';mp.textContent='Creando tu acceso…';
-  post({a:'autoacceso',nombre:$('pn').value,empresa:$('pe').value,correo:$('pc').value}).then(function(j){
+  var temas=temasElegidos();if(!temas.length){bp.disabled=false;mp.textContent='Elige al menos un tema.';return}
+  var palabras=$('pw').value.split(',').map(function(x){return x.trim()}).filter(function(x){return x.length>=3}).slice(0,3);
+  if(!RETO)mp.textContent='Verificando que no eres un robot…';
+  tomarReto().then(function(reto){mp.textContent='Creando tu acceso…';return post({a:'autoacceso',nombre:$('pn').value,empresa:$('pe').value,correo:$('pc').value,web:$('web').value,pref:{focos:temas,palabras:palabras},avisos:$('pa').checked,reto:reto})}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No se pudo crear el acceso');
     mp.className='';mp.textContent='';
     var hora=new Date(j.exp).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
@@ -265,7 +301,8 @@ $('f').addEventListener('submit',function(ev){
   ev.preventDefault();
   btn.disabled=true;msg.className='';msg.textContent='Verificando…';
   var uu=$('u').value.trim(),pp=$('p').value;
-  post({a:'login',u:uu,p:pp}).then(function(j){
+  if(!RETO)msg.textContent='Verificando que no eres un robot…';
+  tomarReto().then(function(reto){msg.textContent='Verificando…';return post({a:'login',u:uu,p:pp,reto:reto})}).then(function(j){
     if(!j.ok){throw new Error(j.error||'No se pudo iniciar sesión')}
     guardarClave(uu,pp,j.n);$('p').value='';abrirPuerta(btn);
     if(j.nueva){msg.className='ok';msg.textContent='Clave de administrador guardada. Entrando…';return new Promise(function(r){setTimeout(r,1400)}).then(function(){return entrar(j)})}
@@ -274,6 +311,8 @@ $('f').addEventListener('submit',function(ev){
     cerrarPuerta();btn.disabled=false;msg.className='';msg.textContent=e.message==='Failed to fetch'?'Sin conexión con el servidor. Intenta de nuevo.':e.message;
   });
 });
+// Se prepara la verificación antirobots mientras la persona escribe.
+setTimeout(prepararReto,400);
 // Al recargar siempre se pide iniciar sesión de nuevo.
 try{sessionStorage.removeItem('rc_s')}catch(e){}
 
