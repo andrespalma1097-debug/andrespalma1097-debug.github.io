@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mauricio Andrés Palma Mesa. Analista de datos, BI y automatización de procesos en Bogotá. Python, SQL, Looker Studio y Power BI.">
+<meta name="theme-color" content="#020510">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mauricio Palma · Analista de Datos">
+<meta property="og:description" content="Analista de datos, BI y automatización de procesos. Bogotá, Colombia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23020510' stroke='%2300ffcc' stroke-width='4'/%3E%3Ctext x='32' y='39' font-family='Arial' font-weight='800' font-size='20' text-anchor='middle' fill='%2300ffcc'%3EM.A%3C/text%3E%3C/svg%3E">
+<title>Mauricio Palma · Analista de Datos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+:root{
+  --t:#00ffcc;--v:#7c3aed;--bg:#020510;--card:#080d1e;
+  --tx:#e8f0fe;--tx2:#a9bdd3;--mu:#8aa0bb;--bo:rgba(0,255,204,.14);
+}
+body{background:var(--bg);color:var(--tx);font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+:focus-visible{outline:2px solid var(--t);outline-offset:3px;}
+.skip{position:fixed;left:12px;top:-60px;z-index:2000;background:var(--t);color:#020510;padding:10px 16px;font-weight:700;text-decoration:none;transition:top .2s;}
+.skip:focus{top:12px;}
+
+/* fondo y progreso */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,var(--t),var(--v));box-shadow:0 0 12px var(--t);}
+main,footer{position:relative;z-index:2;}
+
+/* navegación */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 40px;background:rgba(2,5,16,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--bo);}
+.nb{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nc{width:42px;height:42px;flex-shrink:0;border:2px solid var(--t);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--t);animation:gp 3s ease-in-out infinite;}
+@keyframes gp{0%,100%{box-shadow:0 0 14px rgba(0,255,204,.3);}50%{box-shadow:0 0 34px rgba(0,255,204,.75),0 0 64px rgba(0,255,204,.2);}}
+.nn{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;line-height:1.3;}
+.nn small{display:block;font-size:9px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;font-weight:400;}
+.nl{display:flex;gap:26px;list-style:none;}
+.nl a{color:var(--mu);text-decoration:none;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:color .2s;position:relative;padding:6px 0;}
+.nl a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--t);transform:scaleX(0);transition:transform .25s;}
+.nl a:hover,.nl a.on{color:var(--t);}
+.nl a:hover::after,.nl a.on::after{transform:scaleX(1);}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:910;}
+.ham span{display:block;width:24px;height:2px;background:var(--tx);transition:all .3s;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mnav{display:none;position:fixed;inset:0;z-index:800;background:rgba(2,5,16,.97);flex-direction:column;justify-content:center;align-items:center;gap:22px;}
+.mnav.open{display:flex;}
+.mnav a{color:var(--tx);text-decoration:none;font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:4px;text-transform:uppercase;padding:6px 0;border-bottom:1px solid rgba(0,255,204,.12);width:200px;text-align:center;}
+.mnav a:hover{color:var(--t);}
+
+/* secciones */
+.page{padding:110px 60px 70px;width:100%;position:relative;}
+.inner{max-width:1200px;margin:0 auto;width:100%;}
+.sh{display:flex;align-items:flex-end;gap:20px;margin-bottom:48px;flex-wrap:wrap;}
+.sh-n{font-family:'Syne',sans-serif;font-size:78px;font-weight:800;line-height:1;color:rgba(0,255,204,.08);flex-shrink:0;}
+.sh-t span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--t);text-transform:uppercase;display:block;margin-bottom:6px;}
+.sh-t h2{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;letter-spacing:1px;line-height:1;}
+
+/* aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s);}
+.rv.in{opacity:1;transform:none;}
+
+/* hero */
+#perfil{min-height:100vh;display:flex;align-items:center;padding:84px 60px 60px;}
+.hgrid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:center;width:100%;max-width:1200px;margin:0 auto;}
+.htag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--t);margin-bottom:26px;display:flex;align-items:center;gap:14px;}
+.htag::before{content:'';display:inline-block;width:32px;height:1px;background:var(--t);}
+.hname{font-family:'Syne',sans-serif;font-weight:800;line-height:.92;letter-spacing:-2px;}
+.hname .w1{font-size:92px;display:block;}
+.hname .w2{font-size:92px;color:var(--t);display:block;filter:drop-shadow(0 0 24px rgba(0,255,204,.45));}
+.hname .w3{font-size:34px;color:var(--mu);display:block;letter-spacing:12px;margin-top:10px;}
+.hrole{margin-top:26px;font-family:'Space Mono',monospace;font-size:15px;color:var(--tx);min-height:24px;}
+.hrole b{color:var(--t);font-weight:700;}
+.caret{display:inline-block;width:9px;height:17px;background:var(--t);margin-left:4px;vertical-align:-3px;animation:bl 1s steps(1) infinite;}
+@keyframes bl{50%{opacity:0;}}
+.hsub{margin-top:18px;max-width:560px;font-size:15px;line-height:1.85;color:var(--tx2);}
+.hsub strong{color:var(--t);font-weight:600;}
+.hbadges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+.badge{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;padding:6px 12px;border:1px solid rgba(0,255,204,.22);color:var(--t);text-transform:uppercase;background:rgba(0,255,204,.04);transition:all .25s;}
+.badge:hover{background:rgba(0,255,204,.13);box-shadow:0 0 20px rgba(0,255,204,.2);}
+.hcta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.btn{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:14px 26px;text-decoration:none;transition:all .3s;display:inline-block;cursor:pointer;border:0;background:none;color:inherit;}
+.btn-p{background:linear-gradient(135deg,var(--t),#00b8c8);color:#020510;font-weight:700;}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,255,204,.4);}
+.btn-o{outline:1px solid rgba(255,255,255,.25);color:var(--tx);}
+.btn-o:hover{outline-color:var(--t);color:var(--t);transform:translateY(-3px);}
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.stat{background:rgba(8,13,30,.88);border:1px solid var(--bo);padding:20px 18px;border-top:2px solid var(--t);transition:transform .3s,box-shadow .3s;}
+.stat:hover{transform:translateY(-4px);box-shadow:0 0 30px rgba(0,255,204,.15);}
+.stat-n{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--t);line-height:1;}
+.stat-l{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin-top:6px;}
+
+/* habilidades */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;}
+.sk{background:rgba(8,13,30,.9);border:1px solid rgba(255,255,255,.08);padding:26px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.sk::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--t),var(--v));}
+.sk:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(0,255,204,.1);}
+.sk-ico{font-size:28px;margin-bottom:10px;}
+.sk-ttl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--t);text-transform:uppercase;margin-bottom:16px;}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.srow:last-child{border-bottom:none;}
+.srow-name{font-size:13px;color:#d0deee;}
+.lvl{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1px;padding:3px 8px;text-transform:uppercase;white-space:nowrap;}
+.lvl-a{background:rgba(0,255,204,.1);color:var(--t);border:1px solid rgba(0,255,204,.32);}
+.lvl-f{background:rgba(59,130,246,.1);color:#7db4fb;border:1px solid rgba(59,130,246,.3);}
+.lvl-i{background:rgba(124,58,237,.12);color:#b9a2fb;border:1px solid rgba(124,58,237,.3);}
+.sleg{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid var(--bo);}
+.sleg div{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);}
+
+/* experiencia */
+.tl{position:relative;padding-left:40px;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--t),var(--v),transparent);}
+.tli{position:relative;margin-bottom:48px;}
+.tld{position:absolute;left:-46px;top:8px;width:14px;height:14px;background:var(--t);border-radius:50%;box-shadow:0 0 20px var(--t),0 0 40px rgba(0,255,204,.3);border:2px solid var(--bg);}
+.tli:first-child .tld::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;border:1px solid rgba(0,255,204,.3);border-radius:50%;animation:rp 2.5s infinite;}
+@keyframes rp{0%{transform:translate(-50%,-50%) scale(1);opacity:.6;}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0;}}
+.tlh{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px;}
+.tlco{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;}
+.tlp{font-family:'Space Mono',monospace;font-size:10px;color:var(--t);background:rgba(0,255,204,.07);border:1px solid rgba(0,255,204,.22);padding:4px 12px;white-space:nowrap;}
+.tlr{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin-bottom:14px;}
+.tlul{list-style:none;}
+.tlul li{font-size:13.5px;color:var(--tx2);line-height:1.75;padding:4px 0 4px 20px;position:relative;}
+.tlul li::before{content:'▸';color:var(--t);position:absolute;left:0;top:4px;}
+
+/* proyectos */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.pc{background:rgba(8,13,30,.92);border:1px solid rgba(255,255,255,.08);padding:28px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;}
+.pc::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--v),var(--t));}
+.pc:hover{transform:translateY(-6px);border-color:rgba(0,255,204,.3);box-shadow:0 20px 50px rgba(0,0,0,.5);}
+.pst{align-self:flex-start;font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid;}
+.pst.ok{color:var(--t);border-color:rgba(0,255,204,.4);background:rgba(0,255,204,.07);}
+.pst.wip{color:#fbbf24;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07);}
+.pc h3{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;line-height:1.2;}
+.pc p{font-size:13.5px;color:var(--tx2);line-height:1.75;flex:1;}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;}
+.ptags span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:1px;color:#b9a2fb;border:1px solid rgba(124,58,237,.35);padding:3px 8px;text-transform:uppercase;}
+.plink{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--t);text-decoration:none;}
+.plink:hover{text-decoration:underline;}
+
+/* mapa */
+.tiles-oscuro{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.9) saturate(.5);}
+#map{height:460px;width:100%;border:1px solid var(--bo);display:block;background:#050a1c;}
+.mleg{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;}
+.mli{display:flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);}
+.mld{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* educación */
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-bottom:52px;}
+.ec{background:rgba(8,13,30,.92);border:1px solid rgba(255,255,255,.08);padding:30px;position:relative;overflow:hidden;transition:transform .3s;}
+.ec::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--v),var(--t));}
+.ec:hover{transform:translateY(-5px);}
+.ecy{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:rgba(0,255,204,.09);line-height:1;margin-bottom:8px;}
+.ec h3{font-size:15px;font-weight:600;margin-bottom:4px;}
+.ec p{font-family:'Space Mono',monospace;font-size:10px;color:var(--mu);letter-spacing:1px;}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;}
+.ci{background:rgba(8,13,30,.92);border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--v);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;transition:background .25s,transform .2s;}
+.ci:hover{background:rgba(124,58,237,.1);transform:translateX(4px);}
+.ci span:first-child{flex:1;}
+.ciy{font-family:'Space Mono',monospace;font-size:10px;color:#b9a2fb;flex-shrink:0;}
+
+/* contacto */
+.ccg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+a.ccard,div.ccard{background:rgba(8,13,30,.92);border:1px solid rgba(255,255,255,.08);padding:28px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;text-decoration:none;display:block;color:inherit;}
+a.ccard::before,div.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--t),var(--v));transform:scaleX(0);transition:transform .35s;}
+a.ccard:hover,div.ccard:hover{border-color:rgba(0,255,204,.3);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(0,255,204,.1);}
+a.ccard:hover::before,div.ccard:hover::before{transform:scaleX(1);}
+.ccico{font-size:28px;margin-bottom:10px;}
+.ccard h3{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--t);text-transform:uppercase;margin-bottom:8px;}
+.ccard p{font-size:14px;word-break:break-word;color:#d0deee;line-height:1.6;}
+.ccard .hint{font-size:11px;color:var(--mu);display:block;margin-top:4px;}
+.cact{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+
+footer{border-top:1px solid var(--bo);padding:28px 60px;text-align:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;color:var(--mu);background:rgba(2,5,16,.9);}
+footer span{color:var(--t);}
+footer .vis{display:block;margin-top:8px;font-size:10px;letter-spacing:1px;}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;z-index:1500;background:var(--t);color:#020510;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;padding:12px 20px;transition:all .3s;pointer-events:none;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.totop{position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border:1px solid var(--bo);background:rgba(8,13,30,.9);color:var(--t);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+.totop.show{opacity:1;pointer-events:auto;}
+.totop:hover{transform:translateY(-3px);}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#020510;}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--t),var(--v));border-radius:3px;}
+
+/* tablet */
+@media(max-width:1024px){
+  .hname .w1,.hname .w2{font-size:70px;}
+  .hname .w3{font-size:26px;letter-spacing:8px;}
+  .hgrid{grid-template-columns:1fr;gap:34px;}
+  .hstats{grid-template-columns:repeat(4,1fr);}
+  .page{padding:96px 40px 60px;}
+  #perfil{padding:90px 40px 50px;}
+  .sh-t h2{font-size:38px;}
+  .nl{gap:16px;}
+}
+/* móvil */
+@media(max-width:700px){
+  nav{padding:0 16px;}
+  .nn{display:none;}
+  .nl{display:none;}
+  .ham{display:flex;}
+  .page{padding:76px 16px 48px;}
+  #perfil{padding:76px 16px 44px;}
+  .sh{gap:10px;margin-bottom:30px;}
+  .sh-n{font-size:36px;}
+  .sh-t h2{font-size:25px;letter-spacing:0;}
+  .sh-t span{font-size:9px;}
+  .hname .w1,.hname .w2{font-size:42px;letter-spacing:-1px;}
+  .hname .w3{font-size:16px;letter-spacing:5px;}
+  .htag{font-size:9px;letter-spacing:2px;margin-bottom:16px;}
+  .hrole{font-size:12.5px;}
+  .hsub{font-size:13.5px;}
+  .btn{font-size:10px;padding:12px 18px;}
+  .hstats{grid-template-columns:1fr 1fr;}
+  .stat-n{font-size:30px;}
+  .tl{padding-left:24px;}
+  .tld{left:-30px;width:12px;height:12px;}
+  .tlco{font-size:19px;}
+  .tlh{flex-direction:column;gap:6px;}
+  .tlul li{font-size:12.5px;}
+  #map{height:300px;}
+  .ecy{font-size:40px;}
+  .ccg{grid-template-columns:1fr;}
+  a.ccard,div.ccard{padding:20px;}
+  footer{padding:22px 16px;}
+  .totop{right:14px;bottom:14px;}
+}
+
+/* menos movimiento */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation:none !important;transition:none !important;}
+  .rv{opacity:1;transform:none;}
+  .caret{display:none;}
+}
+
+/* versión imprimible: botón "Imprimir o guardar en PDF" o Ctrl+P */
+.solo-print{display:none;}
+@media print{
+  @page{size:A4;margin:12mm 13mm;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important;}
+  html,body{background:#fff !important;color:#1a1a1a;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:9.5pt;line-height:1.45;overflow:visible;}
+  #bg,#progress,nav,.mnav,.ham,.skip,.toast,.totop,.hcta,.hbadges,.hstats,.hrole,.caret,#mapa,.sleg,.plink,.cact,.ccico,.hint,.sk-ico,.sh-n,.ecy,.tld,.tl::before,footer,.sk::before,.pc::after,.ec::before,.ccard::before{display:none !important;}
+  .rv{opacity:1 !important;transform:none !important;}
+  main,footer{position:static;}
+  #perfil{min-height:0;display:block;padding:0 0 6px;}
+  .page{padding:10px 0 0;}
+  .inner,.hgrid{max-width:none;margin:0;display:block;}
+  a{text-decoration:none;color:inherit;}
+
+  /* cabecera */
+  .htag{font-family:'Inter',Arial,sans-serif;font-size:9.5pt;letter-spacing:1.5px;color:#0a7d68 !important;margin:0 0 4px;text-transform:uppercase;font-weight:600;order:2;}
+  .htag::before{display:none;}
+  #perfil .hgrid>div{display:flex;flex-direction:column;}
+  .hname{order:1;font-family:'Inter',Arial,sans-serif;font-weight:800;letter-spacing:0;line-height:1.1;color:#111;filter:none;margin-bottom:3px;}
+  .hname .w1,.hname .w2,.hname .w3{display:inline;font-size:22pt;letter-spacing:0;margin:0;color:#111;filter:none;}
+  .htag{order:2;}
+  .solo-print{display:block;order:3;font-size:9pt;color:#333;margin:2px 0 6px;}
+  .hsub{order:4;max-width:none;margin:4px 0 0;font-size:9.5pt;line-height:1.55;color:#222;padding-bottom:8px;border-bottom:1.5px solid #0a7d68;}
+  .hsub strong{color:#111;font-weight:700;}
+
+  /* títulos de sección */
+  .sh{display:block;margin:12px 0 7px;padding:0;break-after:avoid;}
+  .sh-t span{display:none;}
+  .sh-t h2{font-family:'Inter',Arial,sans-serif;font-size:11pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#0a7d68;border-bottom:1px solid #bbb;padding-bottom:3px;line-height:1.2;}
+  .sh-t h2[style]{font-size:10pt !important;}
+  .sh[style]{margin:8px 0 5px !important;}
+
+  /* habilidades */
+  .sg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;}
+  .sk{background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important;break-inside:avoid;}
+  .sk-ttl{font-family:'Inter',Arial,sans-serif;font-size:8pt;font-weight:700;letter-spacing:1px;color:#0a7d68 !important;margin:0 0 2px;}
+  .srow{padding:1.5px 0;border-bottom:1px dotted #ccc;}
+  .srow-name{font-size:9pt;color:#222 !important;}
+  .lvl{font-family:'Inter',Arial,sans-serif;font-size:6.5pt;letter-spacing:.3px;padding:1px 5px;border:1px solid #999 !important;background:#fff !important;color:#333 !important;}
+
+  /* experiencia */
+  .tl{padding-left:0;}
+  .tli{margin-bottom:8px;break-inside:avoid;}
+  .tlh{display:flex;justify-content:space-between;align-items:baseline;margin:0;}
+  .tlco{font-family:'Inter',Arial,sans-serif;font-size:10.5pt;font-weight:800;color:#111;}
+  .tlp{font-family:'Inter',Arial,sans-serif;font-size:8.5pt;color:#333 !important;background:none !important;border:0 !important;padding:0;}
+  .tlr{font-family:'Inter',Arial,sans-serif;font-size:8.5pt;letter-spacing:.5px;color:#0a7d68 !important;margin:0 0 2px;font-weight:600;}
+  .tlul li{font-size:9pt;line-height:1.4;color:#222 !important;padding:1px 0 1px 12px;}
+  .tlul li::before{color:#0a7d68;top:1px;}
+
+  /* proyectos */
+  .pg{display:grid;grid-template-columns:1fr;gap:5px;}
+  .pc{background:none !important;border:0 !important;border-left:2px solid #0a7d68 !important;padding:0 0 0 8px !important;gap:1px;break-inside:avoid;box-shadow:none !important;display:block;}
+  .pst{display:none;}
+  .pc h3{font-family:'Inter',Arial,sans-serif;font-size:9.5pt;font-weight:800;color:#111;}
+  .pc p{font-size:9pt;color:#222 !important;line-height:1.4;}
+  .ptags{display:none;}
+
+  /* educación */
+  .eg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-bottom:4px;}
+  .ec{background:none !important;border:0 !important;padding:0 !important;break-inside:avoid;}
+  .ec h3{font-size:9.5pt;font-weight:700;margin:0;color:#111;}
+  .ec p{font-family:'Inter',Arial,sans-serif;font-size:8.5pt;letter-spacing:0;color:#444 !important;}
+  .cg{display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;}
+  .ci{background:none !important;border:0 !important;border-bottom:1px dotted #ccc !important;padding:2px 0 !important;font-size:8.8pt;color:#222;break-inside:avoid;}
+  .ciy{font-family:'Inter',Arial,sans-serif;font-size:8.5pt;color:#444 !important;}
+
+  /* contacto */
+  .ccg{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;}
+  a.ccard,div.ccard{background:none !important;border:0 !important;padding:0 !important;box-shadow:none !important;break-inside:avoid;display:flex;gap:8px;align-items:baseline;}
+  .ccard h3{font-family:'Inter',Arial,sans-serif;font-size:8pt;letter-spacing:1px;color:#0a7d68 !important;margin:0;min-width:56px;}
+  .ccard p{font-size:9pt;color:#222 !important;}
+}
+</style>
+
+</head>
+<body>
+
+<a class="skip" href="#skills">Saltar al contenido</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="mnav" id="mnav">
+  <a href="#perfil">Perfil</a>
+  <a href="#skills">Skills</a>
+  <a href="#exp">Experiencia</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#mapa">Mapa</a>
+  <a href="#edu">Educación</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<nav aria-label="Principal">
+  <a class="nb" href="#perfil" aria-label="Ir al inicio">
+    <div class="nc">M.A</div>
+    <div class="nn">Mauricio Andrés Palma Mesa<small>Datos · BI · Automatización</small></div>
+  </a>
+  <ul class="nl">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#exp">Experiencia</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#mapa">Mapa</a></li>
+    <li><a href="#edu">Educación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="ham" id="ham" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+
+<!-- PERFIL -->
+<section id="perfil">
+  <div class="hgrid">
+    <div>
+      <div class="htag">Analista de Datos · BI · Automatización de Procesos</div>
+      <h1 class="hname">
+        <span class="w1">MAURICIO</span>
+        <span class="w2">ANDRÉS</span>
+        <span class="w3">PALMA MESA</span>
+      </h1>
+      <div class="solo-print" id="soloPrint"></div>
+      <div class="hrole" aria-live="off">&gt; <b id="role"></b><span class="caret"></span></div>
+      <p class="hsub">Analista de datos con más de <strong>3 años de experiencia</strong> en transformación y visualización de información. Desarrollo soluciones en <strong>Python, SQL y Apps Script</strong> con apoyo de <strong>IA generativa</strong> y construyo tableros en <strong>Looker Studio y Power BI</strong>.</p>
+      <div class="hbadges">
+        <span class="badge">Python</span><span class="badge">SQL</span>
+        <span class="badge">Apps Script</span><span class="badge">Looker Studio</span>
+        <span class="badge">Power BI</span><span class="badge">HubSpot</span>
+        <span class="badge">IA generativa</span>
+      </div>
+      <div class="hcta">
+        <a href="#exp" class="btn btn-p">Ver experiencia</a>
+        <a href="#contacto" class="btn btn-o">Contactar</a>
+        <button type="button" class="btn btn-o" id="btnCv">Descargar CV</button>
+      </div>
+    </div>
+    <div class="hstats">
+      <div class="stat"><div class="stat-n" data-count="3" data-suf="+">0</div><div class="stat-l">Años de experiencia</div></div>
+      <div class="stat"><div class="stat-n" data-count="4">0</div><div class="stat-l">Empresas</div></div>
+      <div class="stat"><div class="stat-n" data-count="5">0</div><div class="stat-l">Cargos</div></div>
+      <div class="stat"><div class="stat-n" data-count="7">0</div><div class="stat-l">Certificaciones</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section class="page" id="skills">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">02</div><div class="sh-t"><span>Stack técnico</span><h2>HABILIDADES</h2></div></div>
+    <div class="sg">
+      <div class="sk rv" style="--d:.05s">
+        <div class="sk-ico" aria-hidden="true">📊</div><div class="sk-ttl">Datos &amp; BI</div>
+        <div class="srow"><span class="srow-name">Excel avanzado</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">Google Sheets</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">Looker Studio</span><span class="lvl lvl-f">Funcional</span></div>
+        <div class="srow"><span class="srow-name">Power BI</span><span class="lvl lvl-f">Funcional</span></div>
+      </div>
+      <div class="sk rv" style="--d:.12s">
+        <div class="sk-ico" aria-hidden="true">⚡</div><div class="sk-ttl">Programación &amp; automatización</div>
+        <div class="srow"><span class="srow-name">Python</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">Google Apps Script</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">Formularios HTML</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">Scraping ético</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">Bots de Telegram</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">GitHub y Render</span><span class="lvl lvl-f">Funcional</span></div>
+      </div>
+      <div class="sk rv" style="--d:.19s">
+        <div class="sk-ico" aria-hidden="true">🗄️</div><div class="sk-ttl">Bases de datos &amp; CRM</div>
+        <div class="srow"><span class="srow-name">SQL</span><span class="lvl lvl-i">Con apoyo IA</span></div>
+        <div class="srow"><span class="srow-name">HubSpot</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">ZOHO</span><span class="lvl lvl-f">Funcional</span></div>
+        <div class="srow"><span class="srow-name">SINU · SEP · SECOP II</span><span class="lvl lvl-f">Funcional</span></div>
+      </div>
+      <div class="sk rv" style="--d:.26s">
+        <div class="sk-ico" aria-hidden="true">🤖</div><div class="sk-ttl">IA generativa</div>
+        <div class="srow"><span class="srow-name">Prompting y código</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">Limpieza de datos</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">Automatización con IA</span><span class="lvl lvl-a">Autónomo</span></div>
+        <div class="srow"><span class="srow-name">Priorización de leads</span><span class="lvl lvl-f">Funcional</span></div>
+      </div>
+    </div>
+    <div class="sleg rv">
+      <div><span class="lvl lvl-a">Autónomo</span>&nbsp; Lo domino sin apoyo externo</div>
+      <div><span class="lvl lvl-f">Funcional</span>&nbsp; Lo uso con eficacia en el trabajo</div>
+      <div><span class="lvl lvl-i">Con apoyo IA</span>&nbsp; Lo desarrollo con IA y entiendo el resultado</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="page" id="exp">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">03</div><div class="sh-t"><span>Trayectoria profesional</span><h2>EXPERIENCIA</h2></div></div>
+    <div class="tl">
+      <div class="tli rv"><div class="tld"></div>
+        <div class="tlh"><div class="tlco">Vise Ltda · Grupo Altum</div><div class="tlp">Nov 2025 a Oct 2026</div></div>
+        <div class="tlr">Analista de información · Presencial · Bogotá</div>
+        <ul class="tlul">
+          <li>Procesos ETL en Python y SQL, con apoyo de IA generativa, para extraer, transformar y consolidar en Google Sheets la información operativa de los clientes.</li>
+          <li>Dashboards en Looker Studio y Power BI para el seguimiento de KPIs, alertas, trazabilidad del personal en campo y reportes de cumplimiento.</li>
+          <li>Scraping ético de información pública y de redes sociales como apoyo a las investigaciones de Gestión de Riesgos.</li>
+          <li>Formularios dinámicos en HTML integrados con Google Sheets mediante Apps Script, con radicación, tickets y trazabilidad documental.</li>
+        </ul>
+      </div>
+      <div class="tli rv"><div class="tld"></div>
+        <div class="tlh"><div class="tlco">Adalid Inmark Colombia</div><div class="tlp">Sep a Nov 2025</div></div>
+        <div class="tlr">Coordinador de sistemas de información · Híbrido</div>
+        <ul class="tlul">
+          <li>Administración de cuentas y bases de datos en HubSpot, con soporte al área de inscripciones y control de calidad de la información.</li>
+          <li>Vistas web personalizadas para el monitoreo en tiempo real del proceso de inscripción.</li>
+          <li>Formularios dinámicos en HTML con control de cupos y actualización automática de la disponibilidad.</li>
+          <li>Coordinación y supervisión de un equipo de analistas, con foco en la calidad de los entregables.</li>
+        </ul>
+      </div>
+      <div class="tli rv"><div class="tld"></div>
+        <div class="tlh"><div class="tlco">Adalid Inmark Colombia</div><div class="tlp">Abr a Ago 2025</div></div>
+        <div class="tlr">Analista de información · Híbrido</div>
+        <ul class="tlul">
+          <li>Estructuración de proyectos para la oferta de formación continua del SENA 2025: matrices técnicas y cargue en SECOP II.</li>
+          <li>Encuestas de diagnóstico con tabulación y visualización en tiempo real.</li>
+          <li>Exploración, depuración y normalización de bases de datos CRM con automatización y apoyo de IA generativa.</li>
+        </ul>
+      </div>
+      <div class="tli rv"><div class="tld"></div>
+        <div class="tlh"><div class="tlco">Cámara de Comercio Colombo Alemana AHK</div><div class="tlp">Oct 2024 a Abr 2025</div></div>
+        <div class="tlr">Analista de información · Remoto</div>
+        <ul class="tlul">
+          <li>Depuración y segmentación de bases de contactos en HubSpot, con información actualizada y consistente.</li>
+          <li>Automatización de informes diarios y de la tabulación de encuestas con Google Sheets.</li>
+          <li>Administración de la plataforma SEP: capacitadores, cronogramas y participantes.</li>
+        </ul>
+      </div>
+      <div class="tli rv"><div class="tld"></div>
+        <div class="tlh"><div class="tlco">Corporación Unificada Nacional CUN</div><div class="tlp">May 2023 a Jul 2024</div></div>
+        <div class="tlr">Analista de sistemas de información · Presencial</div>
+        <ul class="tlul">
+          <li>Proyecto institucional de calidad de datos: análisis y depuración de bases de sistemas académicos.</li>
+          <li>Apoyo a Registro, Control y Programación Académica con gestión de información en SINU y ZOHO.</li>
+          <li>Validación de información para un modelo piloto de homologaciones por créditos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="page" id="proyectos">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">04</div><div class="sh-t"><span>Lo que construyo por mi cuenta</span><h2>PROYECTOS</h2></div></div>
+    <div class="pg">
+      <article class="pc rv" style="--d:.05s">
+        <span class="pst ok">Desplegado</span>
+        <h3>Bots de consulta en Telegram</h3>
+        <p>Dos automatizaciones que responden consultas desde Telegram con datos de Google Sheets. El código vive en GitHub y el despliegue está en Render, donde funcionan de forma autónoma y sin mantenimiento continuo.</p>
+        <div class="ptags"><span>Telegram</span><span>Google Sheets</span><span>GitHub</span><span>Render</span></div>
+        <a class="plink" data-cfg="GITHUB" hidden target="_blank" rel="noopener">Ver código ↗</a>
+      </article>
+      <article class="pc rv" style="--d:.12s">
+        <span class="pst wip">En construcción</span>
+        <h3>Radar de noticias Colombia</h3>
+        <p>ETL programado cada hora que lee noticias públicas de educación, economía, tecnología y seguridad, las limpia y las muestra en un tablero de Looker Studio con cinco pestañas y tendencias de palabras.</p>
+        <div class="ptags"><span>Python</span><span>GitHub Actions</span><span>Google Sheets</span><span>Looker Studio</span></div>
+        <a class="plink" data-cfg="RADAR" hidden target="_blank" rel="noopener">Abrir tablero ↗</a>
+      </article>
+      <article class="pc rv" style="--d:.19s">
+        <span class="pst ok">Publicado</span>
+        <h3>Esta hoja de vida</h3>
+        <p>Aplicación web en Google Apps Script con fondo animado, mapa de trayectoria, contador de visitas y versión imprimible. Se edita desde un solo bloque de configuración.</p>
+        <div class="ptags"><span>Apps Script</span><span>HTML · CSS · JS</span><span>Leaflet</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="page" id="mapa">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">05</div><div class="sh-t"><span>Bogotá, Colombia</span><h2>MAPA PROFESIONAL</h2></div></div>
+    <div id="map" role="img" aria-label="Mapa de Bogotá con los lugares donde he trabajado"></div>
+    <div class="mleg">
+      <div class="mli"><div class="mld" style="background:#00ffcc;box-shadow:0 0 8px #00ffcc;"></div>Vise Ltda</div>
+      <div class="mli"><div class="mld" style="background:#a855f7;box-shadow:0 0 8px #a855f7;"></div>Adalid Inmark</div>
+      <div class="mli"><div class="mld" style="background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></div>AHK Colombia</div>
+      <div class="mli"><div class="mld" style="background:#3b82f6;box-shadow:0 0 8px #3b82f6;"></div>CUN Sede A</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section class="page" id="edu">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">06</div><div class="sh-t"><span>Formación académica y complementaria</span><h2>EDUCACIÓN</h2></div></div>
+    <div class="eg">
+      <div class="ec rv"><div class="ecy">CUN</div><h3>Administración de Empresas</h3><p>6° semestre culminado · Bogotá D.C.</p></div>
+      <div class="ec rv" style="--d:.08s"><div class="ecy">2019</div><h3>Tecnólogo en Gestión Administrativa</h3><p>SENA · Bogotá D.C.</p></div>
+    </div>
+    <div class="sh rv" style="margin-bottom:22px;"><div class="sh-t"><span>Formación complementaria</span><h2 style="font-size:28px;">CERTIFICACIONES</h2></div></div>
+    <div class="cg">
+      <div class="ci rv"><span>Excel Avanzado · CUN</span><span class="ciy">2024</span></div>
+      <div class="ci rv"><span>Power BI para Análisis de Datos · CUN</span><span class="ciy">2024</span></div>
+      <div class="ci rv"><span>Gestión de la Innovación y Transformación Digital · COSESAM</span><span class="ciy">2025</span></div>
+      <div class="ci rv"><span>Transformación Digital en Gestión Educativa · ASENOF</span><span class="ciy">2025</span></div>
+      <div class="ci rv"><span>Transformación del Mercado Laboral · ASENOF</span><span class="ciy">2025</span></div>
+      <div class="ci rv"><span>Sostenibilidad Empresarial como Ventaja Competitiva · AHK</span><span class="ciy">2025</span></div>
+      <div class="ci rv"><span>Arquitectura Digital Empresarial · BRITCHAM</span><span class="ciy">2026</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="page" id="contacto">
+  <div class="inner">
+    <div class="sh rv"><div class="sh-n">07</div><div class="sh-t"><span>Hablemos</span><h2>CONTACTO</h2></div></div>
+    <div class="ccg">
+      <a class="ccard rv" data-cfg="WHATSAPP" target="_blank" rel="noopener">
+        <div class="ccico" aria-hidden="true">📱</div><h3>WhatsApp</h3>
+        <p>300 905 5602<span class="hint">Toca para chatear ↗</span></p>
+      </a>
+      <a class="ccard rv" data-cfg="EMAIL" target="_top" style="--d:.06s">
+        <div class="ccico" aria-hidden="true">✉️</div><h3>Correo</h3>
+        <p id="emailTxt"></p><span class="hint">Toca para escribir ↗</span>
+      </a>
+      <a class="ccard rv" data-cfg="LINKEDIN" target="_blank" rel="noopener" style="--d:.12s">
+        <div class="ccico" aria-hidden="true">🔗</div><h3>LinkedIn</h3>
+        <p>Mauricio Andrés Palma Mesa<span class="hint">Toca para abrir el perfil ↗</span></p>
+      </a>
+      <div class="ccard rv" style="--d:.18s">
+        <div class="ccico" aria-hidden="true">📍</div><h3>Ubicación</h3>
+        <p>Bogotá D.C., Colombia</p>
+      </div>
+    </div>
+    <div class="cact">
+      <button type="button" class="btn btn-p" id="btnCopy">Copiar correo</button>
+      <button type="button" class="btn btn-o" id="btnPrint">Imprimir o guardar en PDF</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <span>Diseñado con IA generativa · 2026</span>
+  <span class="vis" id="vis" hidden></span>
+</footer>
+
+<button type="button" class="totop" id="totop" aria-label="Volver arriba">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>const CFG = {
+  "EMAIL": "andrespalma1097@gmail.com",
+  "WHATSAPP": "573009055602",
+  "LINKEDIN": "https://www.linkedin.com/in/mauricio-andres-palma-mesa-810784176/",
+  "GITHUB": "",
+  "CV_PDF": "",
+  "RADAR": ""
+};</script>
+<script>
+(function () {
+  'use strict';
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, c) { return (c || document).querySelector(s); }
+  function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
+
+  /* ---------- enlaces desde la configuración de Code.gs ---------- */
+  function aplicarConfig() {
+    $$('[data-cfg]').forEach(function (el) {
+      var k = el.getAttribute('data-cfg');
+      var v = CFG[k];
+      if (!v) { el.hidden = true; return; }
+      var href = v;
+      if (k === 'WHATSAPP') href = 'https://wa.me/' + v;
+      if (k === 'EMAIL') href = 'mailto:' + v;
+      el.setAttribute('href', href);
+      el.hidden = false;
+    });
+    var sp = $('#soloPrint');
+    if (sp) {
+      var partes = ['Bogotá D.C.', '300 905 5602'];
+      if (CFG.EMAIL) partes.push(CFG.EMAIL);
+      if (CFG.LINKEDIN) partes.push(CFG.LINKEDIN.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''));
+      sp.textContent = partes.join('  ·  ');
+    }
+    var mail = $('#emailTxt');
+    if (mail) mail.textContent = CFG.EMAIL || '';
+  }
+
+  /* ---------- enlaces internos: scroll suave sin salir de la página ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute('href').slice(1);
+    var dest = id ? document.getElementById(id) : null;
+    var y = dest ? dest.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 64 : 0;
+    window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+  }, true);
+
+  /* ---------- menú móvil ---------- */
+  var ham = $('#ham'), mnav = $('#mnav');
+  function cerrarMenu() {
+    mnav.classList.remove('open');
+    ham.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+  }
+  ham.addEventListener('click', function () {
+    var abierto = mnav.classList.toggle('open');
+    ham.classList.toggle('open', abierto);
+    ham.setAttribute('aria-expanded', String(abierto));
+  });
+  $$('#mnav a').forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarMenu(); });
+
+  /* ---------- progreso, botón subir y sección activa ---------- */
+  var barra = $('#progress'), subir = $('#totop');
+  var secciones = $$('main section[id]');
+  var enlaces = $$('.nl a');
+  var tick = false;
+  function alScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    barra.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    subir.classList.toggle('show', h.scrollTop > 600);
+    var actual = secciones[0].id;
+    secciones.forEach(function (s) {
+      if (s.getBoundingClientRect().top <= 140) actual = s.id;
+    });
+    enlaces.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + actual); });
+    tick = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!tick) { tick = true; requestAnimationFrame(alScroll); }
+  }, { passive: true });
+  subir.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  alScroll();
+
+  /* ---------- aparición al hacer scroll ---------- */
+  var rv = $$('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    rv.forEach(function (el) { io.observe(el); });
+  } else {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- contadores del hero ---------- */
+  function contar(el) {
+    var meta = Number(el.getAttribute('data-count'));
+    var suf = el.getAttribute('data-suf') || '';
+    if (reduce) { el.textContent = meta + suf; return; }
+    var t0 = null, dur = 1100;
+    function paso(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(meta * e) + (p === 1 ? suf : '');
+      if (p < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+  $$('[data-count]').forEach(function (el, i) { setTimeout(function () { contar(el); }, 300 + i * 120); });
+
+  /* ---------- texto que se escribe en el hero ---------- */
+  var roles = [
+    'Analista de Datos',
+    'Business Intelligence',
+    'Automatización de Procesos',
+    'Python + IA generativa'
+  ];
+  var rolEl = $('#role');
+  if (reduce) {
+    rolEl.textContent = roles.join(' · ');
+  } else {
+    var ri = 0, ci = 0, borrando = false;
+    (function escribir() {
+      var palabra = roles[ri];
+      ci += borrando ? -1 : 1;
+      rolEl.textContent = palabra.slice(0, ci);
+      var espera = borrando ? 35 : 75;
+      if (!borrando && ci === palabra.length) { borrando = true; espera = 1500; }
+      else if (borrando && ci === 0) { borrando = false; ri = (ri + 1) % roles.length; espera = 350; }
+      setTimeout(escribir, espera);
+    })();
+  }
+
+  /* ---------- fondo de constelación (un solo canvas) ---------- */
+  (function fondo() {
+    var cv = $('#bg');
+    var cx = cv.getContext('2d');
+    var W = 0, H = 0, pts = [], mouse = { x: -999, y: -999 };
+    var visible = true, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    function iniciar() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(36, Math.min(Math.floor(W * H / 16000), W < 700 ? 42 : 88));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+          r: Math.random() * 1.2 + 0.4, a: Math.random() * 0.5 + 0.25, tw: Math.random() * 6.28
+        });
+      }
+    }
+
+    function dibujar() {
+      cx.clearRect(0, 0, W, H);
+      var i, j, p, d, dx, dy;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy; p.tw += 0.016;
+          dx = p.x - mouse.x; dy = p.y - mouse.y; d = dx * dx + dy * dy;
+          if (d < 14000 && d > 1) { var f = (1 - d / 14000) * 0.9; p.x += dx / Math.sqrt(d) * f; p.y += dy / Math.sqrt(d) * f; }
+          if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+          if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+        }
+        var a = p.a * (0.7 + 0.3 * Math.sin(p.tw));
+        cx.beginPath(); cx.arc(p.x, p.y, p.r + 0.6, 0, 6.28);
+        cx.fillStyle = 'rgba(0,255,204,' + (a * 0.25) + ')'; cx.fill();
+        cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.28);
+        cx.fillStyle = 'rgba(210,235,255,' + a + ')'; cx.fill();
+      }
+      for (i = 0; i < pts.length; i++) {
+        for (j = i + 1; j < pts.length; j++) {
+          dx = pts[i].x - pts[j].x; dy = pts[i].y - pts[j].y;
+          d = dx * dx + dy * dy;
+          if (d < 14400) {
+            cx.beginPath();
+            cx.strokeStyle = 'rgba(0,255,204,' + (0.32 * (1 - Math.sqrt(d) / 120)) + ')';
+            cx.lineWidth = 0.75;
+            cx.moveTo(pts[i].x, pts[i].y); cx.lineTo(pts[j].x, pts[j].y); cx.stroke();
+          }
+        }
+      }
+    }
+
+    function bucle() {
+      if (visible) dibujar();
+      if (!reduce) requestAnimationFrame(bucle);
+    }
+
+    var rid;
+    window.addEventListener('resize', function () {
+      clearTimeout(rid);
+      rid = setTimeout(function () { iniciar(); if (reduce) dibujar(); }, 200);
+    });
+    window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    window.addEventListener('mouseleave', function () { mouse.x = mouse.y = -999; });
+    document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+
+    iniciar();
+    dibujar();
+    if (!reduce) requestAnimationFrame(bucle);
+  })();
+
+  /* ---------- mapa ---------- */
+  function iniciarMapa(intentos) {
+    var el = $('#map');
+    if (!el) return;
+    if (typeof L === 'undefined') {
+      if (intentos < 25) { setTimeout(function () { iniciarMapa(intentos + 1); }, 300); }
+      else { el.textContent = 'No se pudo cargar el mapa.'; el.style.padding = '24px'; }
+      return;
+    }
+    var map = L.map(el, { scrollWheelZoom: false }).setView([4.63, -74.07], 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap', maxZoom: 19, className: 'tiles-oscuro'
+    }).addTo(map);
+
+    function pin(c) {
+      return L.divIcon({
+        html: '<div style="width:16px;height:16px;background:' + c + ';border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.2),0 0 18px ' + c + ';border:2px solid rgba(255,255,255,.55);"></div>',
+        iconSize: [16, 16], className: ''
+      });
+    }
+    var sitios = [
+      { ll: [4.6762, -74.0476], n: 'Vise Ltda', r: 'Analista de información · Nov 2025 a Oct 2026', c: '#00ffcc' },
+      { ll: [4.6598, -74.0558], n: 'Adalid Inmark Colombia', r: 'Coordinador y analista · Abr a Nov 2025', c: '#a855f7' },
+      { ll: [4.5752, -74.1108], n: 'AHK Colombia', r: 'Analista · Oct 2024 a Abr 2025 · Remoto', c: '#f59e0b' },
+      { ll: [4.6097, -74.0758], n: 'CUN Sede A', r: 'Analista de sistemas · May 2023 a Jul 2024', c: '#3b82f6' }
+    ];
+    var ruta = [];
+    sitios.forEach(function (s) {
+      ruta.push(s.ll);
+      var caja = document.createElement('div');
+      caja.style.minWidth = '190px';
+      var t = document.createElement('b');
+      t.textContent = s.n; t.style.cssText = 'display:block;margin-bottom:4px;font-size:13px;color:' + s.c;
+      var d = document.createElement('span');
+      d.textContent = s.r; d.style.cssText = 'font-size:11px;color:#8aa0bb';
+      caja.appendChild(t); caja.appendChild(d);
+      L.marker(s.ll, { icon: pin(s.c) }).addTo(map).bindPopup(caja);
+    });
+    L.polyline(ruta, { color: 'rgba(0,255,204,.35)', weight: 2, dashArray: '8 6' }).addTo(map);
+    [300, 900, 1800].forEach(function (ms) { setTimeout(function () { map.invalidateSize(); }, ms); });
+  }
+  window.addEventListener('load', function () { iniciarMapa(0); });
+
+  /* ---------- botones ---------- */
+  var toastEl = $('#toast'), toastId;
+  function aviso(txt) {
+    toastEl.textContent = txt;
+    toastEl.classList.add('show');
+    clearTimeout(toastId);
+    toastId = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+  }
+
+  function copiar(txt) {
+    function respaldo() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      aviso(ok ? 'Correo copiado' : 'No se pudo copiar: ' + txt);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { aviso('Correo copiado'); }, respaldo);
+    } else { respaldo(); }
+  }
+  $('#btnCopy').addEventListener('click', function () { if (CFG.EMAIL) copiar(CFG.EMAIL); });
+
+  function imprimir() {
+    $$('.rv').forEach(function (el) { el.classList.add('in'); });
+    window.print();
+  }
+  $('#btnPrint').addEventListener('click', imprimir);
+  $('#btnCv').addEventListener('click', function () {
+    if (CFG.CV_PDF) { window.open(CFG.CV_PDF, '_blank', 'noopener'); }
+    else { imprimir(); }
+  });
+
+  /* ---------- contador de visitas (Apps Script) ---------- */
+  function visitas() {
+    if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+    var visto = false;
+    try { visto = sessionStorage.getItem('hv_visto') === '1'; } catch (e) { visto = false; }
+    if (visto) return;
+    google.script.run
+      .withSuccessHandler(function (n) {
+        try { sessionStorage.setItem('hv_visto', '1'); } catch (e) {}
+        var v = $('#vis');
+        v.textContent = 'Visitas a esta hoja de vida: ' + n;
+        v.hidden = false;
+      })
+      .withFailureHandler(function () {})
+      .registrarVisita();
+  }
+
+  aplicarConfig();
+  visitas();
+})();
+</script>
+
+</body>
+</html>
