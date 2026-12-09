@@ -227,12 +227,58 @@ html.light .acceso form{background:rgba(255,255,255,.82)}
   .acceso{border-radius:22px;border:1px solid var(--line);min-height:auto;padding:30px 16px 34px}
   html.light .hero,html.light .acceso{border-color:rgba(15,23,42,.08)}
 }
+
+/* ================= composición fusionada: un solo fondo, radar detrás del acceso ================= */
+html,body{min-height:100%}
+body{background:radial-gradient(900px 700px at 76% 52%,rgba(34,211,238,.10),transparent 65%),radial-gradient(1000px 700px at 12% 0%,rgba(139,92,246,.16),transparent 60%),linear-gradient(180deg,#071021 0%,#050913 100%) fixed}
+html.light body{background:radial-gradient(900px 700px at 76% 52%,rgba(34,211,238,.14),transparent 65%),radial-gradient(1000px 700px at 12% 0%,rgba(139,92,246,.10),transparent 60%),linear-gradient(180deg,#EEF4FB 0%,#E6EDF6 100%) fixed}
+body>canvas#fx{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.9;pointer-events:none}
+html.light body>canvas#fx{opacity:1}
+main{position:relative;z-index:1}
+.hero,html.light .hero,.acceso,html.light .acceso{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.hero>*:not(canvas){position:relative;z-index:1}
+.hero .sub{max-width:none}
+@media (min-width:1000px){
+  main{grid-template-columns:minmax(0,1.25fr) minmax(420px,.75fr);gap:48px;padding:0 64px;min-height:100vh;align-items:center}
+  .hero{min-height:auto;padding:56px 0;display:flex;flex-direction:column;justify-content:center;gap:0}
+  .hero h1{font-size:54px;max-width:none;line-height:1.05}
+  .hero h1 em{display:block}
+  .hero .sub{white-space:nowrap;font-size:17px;margin-top:14px}
+  .hero .marca{margin-bottom:36px}
+  .acceso{min-height:auto;padding:0}
+  .vivo{margin:34px 0 22px;transform:perspective(1600px) rotateY(9deg) rotateX(2deg);transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1);box-shadow:30px 40px 90px rgba(0,0,0,.45)}
+  html.light .vivo{box-shadow:30px 40px 80px rgba(15,23,42,.16)}
+  .vivo:hover{transform:perspective(1600px) rotateY(2deg)}
+  .acceso form{box-shadow:0 30px 90px rgba(0,0,0,.45)}
+  html.light .acceso form{box-shadow:0 30px 80px rgba(15,23,42,.14)}
+}
+@media (min-width:1000px) and (max-width:1250px){.hero .sub{white-space:normal}.hero h1{font-size:46px}main{padding:0 36px;gap:32px}}
+@media (max-width:999px){
+  main{padding:0}
+  .hero{padding:22px 18px 8px}
+  .acceso{padding:18px 16px 40px}
+}
+
+/* sin desenfoque de fondo: evita los rectángulos que se veían alrededor de las tarjetas */
+.vivo,.acceso form,form{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.vivo{background:#0A1426!important;animation:rn-fade .8s .3s both!important}
+html.light .vivo{background:#FFFFFF!important}
+.acceso form{background:#0B1528!important}
+html.light .acceso form{background:#FFFFFF!important}
+@media (min-width:1000px){
+  .vivo{box-shadow:0 24px 60px -12px rgba(0,0,0,.55)!important}
+  html.light .vivo{box-shadow:0 24px 60px -16px rgba(15,23,42,.22)!important}
+  .acceso form{box-shadow:0 24px 60px -12px rgba(0,0,0,.55)!important}
+  html.light .acceso form{box-shadow:0 24px 60px -16px rgba(15,23,42,.20)!important}
+}
+.hpie{margin-top:4px}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true" title="Clic para continuar"><div class="cj" style="color:var(--ink)"><svg class="iso" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="isgI" gradientUnits="userSpaceOnUse" x1="49" y1="18.7" x2="21.9" y2="12.9"><stop offset="0" stop-color="#22D3EE" stop-opacity=".6"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".2"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><circle class="anillo" pathLength="1" cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="anillo b" pathLength="1" cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".35"/><g class="barre"><path d="M32 32 L19.32 8.16 A27 27 0 0 1 53.28 15.38 Z" fill="url(#isgI)"/><path d="M32 32 L53.28 15.38" stroke="#22D3EE" stroke-width="2.8" stroke-linecap="round"/></g><circle class="blip" cx="36.9" cy="14.9" r="3.4" fill="#F59E0B"/><circle cx="32" cy="32" r="3.2" fill="currentColor"/></svg><div class="wm"><span style="--k:0">R</span><span style="--k:1">a</span><span style="--k:2">d</span><span style="--k:3">a</span><span style="--k:4">r</span><span style="--k:5">&nbsp;</span><span style="--k:6" class=lt>N</span><span style="--k:7" class=lt>o</span><span style="--k:8" class=lt>t</span><span style="--k:9" class=lt>i</span><span style="--k:10" class=lt>c</span><span style="--k:11" class=lt>i</span><span style="--k:12" class=lt>a</span><span style="--k:13" class=lt>s</span></div><div class="tg">Inteligencia de noticias · Colombia</div><div class="ln"><i></i></div></div></div>
 <div id="puerta" aria-hidden="true"><div class="cj" style="color:var(--ink)"><svg class="" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="isgP" gradientUnits="userSpaceOnUse" x1="49" y1="18.7" x2="21.9" y2="12.9"><stop offset="0" stop-color="#22D3EE" stop-opacity=".6"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".2"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs><circle class="anillo" pathLength="1" cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="3.2"/><circle class="anillo b" pathLength="1" cx="32" cy="32" r="17" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".35"/><g class="barre"><path d="M32 32 L19.32 8.16 A27 27 0 0 1 53.28 15.38 Z" fill="url(#isgP)"/><path d="M32 32 L53.28 15.38" stroke="#22D3EE" stroke-width="2.8" stroke-linecap="round"/></g><circle class="blip" cx="36.9" cy="14.9" r="3.4" fill="#F59E0B"/><circle cx="32" cy="32" r="3.2" fill="currentColor"/></svg><span id="puertaTx">Entrando al radar…</span></div></div>
 <button type="button" class="tema" id="tema" aria-label="Cambiar a modo claro" title="Cambiar a modo claro">☀</button>
+<canvas id="fx" aria-hidden="true"></canvas>
 <main>
 <div class="hero">
   <div class="marca"><svg class="lgf lgo" viewBox="0 0 341 64" role="img" aria-label="Radar Noticias"><defs><linearGradient id="swFoscuro" gradientUnits="userSpaceOnUse" x1="49.02" y1="18.70" x2="21.86" y2="12.93"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>
@@ -269,7 +315,6 @@ html.light .acceso form{background:rgba(255,255,255,.82)}
   <div class="hpie">Se actualiza cada 30 minutos · 7 focos · 32 departamentos</div>
 </div>
 <section class="acceso">
-<canvas id="fx" aria-hidden="true"></canvas>
 <div class="panel">
   <h2>Bienvenido</h2>
   <p class="bajada">Ingresa o pide un acceso de prueba.</p>
@@ -444,7 +489,7 @@ try{sessionStorage.removeItem('rc_s')}catch(e){}
   var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function draw(t){
     var claro=document.documentElement.classList.contains('light');
-    var cx=W*.5,cy=H*.5,R=Math.max(W,H)*.62;
+    var pr=document.querySelector('.acceso .panel'),b2=pr&&W>=1000?pr.getBoundingClientRect():null,cx=b2?b2.left+b2.width/2:W*.5,cy=b2?b2.top+b2.height/2:H*.62,R=Math.max(W,H)*(b2?.55:.7);
     var lin=claro?'14,116,144':'125,211,252',bar=claro?'8,145,178':'34,211,238';
     x.clearRect(0,0,W,H);x.lineWidth=1;
     for(var i=1;i<=5;i++){x.beginPath();x.arc(cx,cy,R*i/5,0,7);x.strokeStyle='rgba('+lin+','+((claro?.30:.22)-i*.035)+')';x.stroke()}
