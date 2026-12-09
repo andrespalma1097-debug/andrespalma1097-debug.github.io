@@ -13,10 +13,12 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#060A13;--ink:#E6EDF7;--mute:#8A9BB5;--line:rgba(148,163,184,.16);--a:#22D3EE;--b:#8B5CF6}
-html,body{height:100%}
-body{background:radial-gradient(1200px 700px at 78% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(900px 600px at 5% 110%,rgba(34,211,238,.16),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;display:grid;place-items:center;padding:24px;overflow:hidden}
+html{height:100%}
+body{background:radial-gradient(1200px 700px at 78% -10%,rgba(139,92,246,.20),transparent 60%),radial-gradient(900px 600px at 5% 110%,rgba(34,211,238,.16),transparent 60%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100%;display:flex;padding:32px 24px;overflow-x:hidden;overflow-y:auto}
 canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.55}
-main{position:relative;z-index:1;width:min(440px,100%)}
+main{position:relative;z-index:1;width:min(440px,100%);margin:auto}
+@media (min-width:1000px){main{width:min(1060px,100%);display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}.hero h1{font-size:50px}.panel{width:100%}}
+@media (max-height:820px) and (max-width:999px){h1{font-size:32px}.marca{margin-bottom:16px}.sub{margin-bottom:18px}.chip{margin-bottom:14px}}
 .marca{display:flex;align-items:center;gap:12px;margin-bottom:26px}
 .marca svg{height:52px;width:auto;display:block}
 .marca b{font:700 12px Inter;letter-spacing:.32em;text-transform:uppercase}
@@ -27,6 +29,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-web
 form{background:rgba(12,20,36,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 label{display:block;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 7px}
 input{width:100%;background:#0A1222;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:13px 14px;font:500 15px Inter;outline:none;transition:border-color .2s,box-shadow .2s}
+input:-webkit-autofill,input:-webkit-autofill:hover,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 1000px #0A1222 inset;caret-color:var(--ink);transition:background-color 99999s}
 input:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(34,211,238,.16)}
 .campo{margin-bottom:16px}
 button{width:100%;border:0;border-radius:12px;padding:14px;font:600 15px Inter;color:#04101C;background:linear-gradient(90deg,var(--a),#7DD3FC 55%,var(--b));cursor:pointer;transition:transform .15s,filter .2s}
@@ -34,6 +37,7 @@ button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
 button[disabled]{opacity:.6;cursor:wait}
 #msg,#msgp{min-height:22px;margin-top:14px;font-size:13.5px;color:#FDA4AF}
 #msg.ok{color:#86EFAC}
+#msgp:empty{min-height:0;margin:0}
 .pie{margin-top:22px;color:var(--mute);font-size:12.5px;line-height:1.6}
 .pie a{color:var(--a);text-decoration:none}
 .pie a:hover{text-decoration:underline}
@@ -45,14 +49,22 @@ button[disabled]{opacity:.6;cursor:wait}
 .tabs2 button{flex:1;background:none;color:var(--mute);padding:10px;font:600 13.5px Inter;border-radius:10px}
 .tabs2 button.on{background:rgba(34,211,238,.14);color:var(--ink)}
 .oculto{display:none}
-.cred{margin-top:14px;border:1px solid rgba(134,239,172,.35);background:rgba(134,239,172,.06);border-radius:14px;padding:14px;font-size:13.5px;color:var(--mute)}
-.cred b{display:block;font:600 16px ui-monospace,Menlo,monospace;color:var(--ink);margin:2px 0 8px;letter-spacing:.02em}
+.cred{border:1px solid rgba(134,239,172,.35);background:rgba(134,239,172,.06);border-radius:14px;padding:16px;font-size:13.5px;color:var(--mute)}
+.cred .t{color:#86EFAC;font-weight:600;margin-bottom:12px}
+.cred .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cred .v{background:#0A1222;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cred .v small{display:block;font:600 10.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.cred .v b{display:block;font:600 15px ui-monospace,Menlo,monospace;color:var(--ink);margin-top:3px;word-break:break-all}
+.cred .v button{width:auto;margin-top:8px;padding:5px 10px;font:600 11.5px Inter;border-radius:8px;background:rgba(34,211,238,.12);color:#7DD3FC}
+.cred .pie2{font-size:12.5px}
+@media (max-width:420px){.cred .v b{font-size:13.5px;word-break:normal}}
 .nota2{font-size:12.5px;color:var(--mute);margin:-4px 0 14px;line-height:1.5}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
+<div class="hero">
   <div class="marca"><svg class="lgf" viewBox="0 0 341 64" role="img" aria-label="Radar Noticias"><defs><linearGradient id="swFoscuro" gradientUnits="userSpaceOnUse" x1="49.02" y1="18.70" x2="21.86" y2="12.93"><stop offset="0" stop-color="#22D3EE" stop-opacity=".55"/><stop offset=".55" stop-color="#8B5CF6" stop-opacity=".18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient></defs>
 <circle cx="32" cy="32" r="27.00" fill="none" stroke="#E6EDF7" stroke-width="3.20"/>
 <circle cx="32" cy="32" r="17.00" fill="none" stroke="#E6EDF7" stroke-width="1.80" opacity=".32"/>
@@ -64,6 +76,8 @@ button[disabled]{opacity:.6;cursor:wait}
   <div class="chip"><i></i> En vivo · actualización continua</div>
   <h1>Lo que mueve al país, <em>antes de que sea titular.</em></h1>
   <p class="sub">Tablero y boletín ejecutivo con el nivel de impacto, el mapa y el resumen de las noticias de Colombia, actualizado cada 30 minutos.</p>
+</div>
+<div class="panel">
   <div class="tabs2" role="tablist"><button type="button" id="tEnt" class="on">Ya tengo acceso</button><button type="button" id="tPru">Probar 2 horas</button></div>
   <form id="f" autocomplete="off">
     <div class="campo"><label for="u">Usuario</label><input id="u" name="u" required maxlength="40" autocapitalize="none" spellcheck="false"></div>
@@ -82,6 +96,7 @@ button[disabled]{opacity:.6;cursor:wait}
   </form>
   <p class="pie">Acceso restringido. Cada acceso de prueba es personal, dura 2 horas, permite una sola sesión y queda registrado.<br>
   ¿Necesitas más tiempo? Escribe a <a id="solicitar" href="#">andrespalma1097@gmail.com</a>.</p>
+</div>
 </main>
 <script>
 (function(){
@@ -101,10 +116,9 @@ function abrir(cfg,html){
   document.open();document.write(html);document.close();
 }
 function entrar(sesion){
-  msg.className='';msg.textContent='Cargando el tablero…';
+  msg.className='ok';msg.textContent='Cargando el tablero…';
   return post({a:'ui',t:sesion.t}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No se pudo abrir');
-    try{sessionStorage.setItem('rc_s',JSON.stringify(sesion))}catch(e){}
     abrir({api:API,t:sesion.t,r:sesion.r,n:sesion.n,exp:sesion.exp,x:sesion.x},j.html);
   });
 }
@@ -116,9 +130,13 @@ $('fp').addEventListener('submit',function(ev){
   post({a:'autoacceso',nombre:$('pn').value,empresa:$('pe').value,correo:$('pc').value}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No se pudo crear el acceso');
     mp.className='';mp.textContent='';
-    var c=$('cred');c.className='cred';c.innerHTML='Tu acceso está listo. Guárdalo: no se vuelve a mostrar.<br>Usuario<b></b>Clave<b></b>Vence a las '+new Date(j.exp).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})+'. Entrando al tablero…';
+    var hora=new Date(j.exp).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+    Array.prototype.forEach.call($('fp').querySelectorAll('.campo,.nota2,#bp'),function(e){e.classList.add('oculto')});
+    var c=$('cred');c.className='cred';c.innerHTML='<div class="t">Tu acceso está listo</div><div class="g"><div class="v"><small>Usuario</small><b></b><button type="button">Copiar</button></div><div class="v"><small>Clave</small><b></b><button type="button">Copiar</button></div></div><div class="pie2">Guárdalo, no se vuelve a mostrar. Vence a las '+hora.replace(/\.$/,'')+'. Entrando al tablero…</div>';
     var bs=c.querySelectorAll('b');bs[0].textContent=j.u;bs[1].textContent=j.p;
-    setTimeout(function(){entrar(j).catch(function(e){mp.textContent=e.message;bp.disabled=false})},2600);
+    Array.prototype.forEach.call(c.querySelectorAll('.v button'),function(b,i){b.addEventListener('click',function(){var t=bs[i].textContent;try{navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){}})});
+    c.scrollIntoView({block:'nearest',behavior:'smooth'});
+    setTimeout(function(){entrar(j).catch(function(e){mp.textContent=e.message;bp.disabled=false})},4000);
   }).catch(function(e){bp.disabled=false;mp.className='';mp.textContent=e.message==='Failed to fetch'?'Sin conexión con el servidor. Intenta de nuevo.':e.message});
 });
 $('f').addEventListener('submit',function(ev){
@@ -133,12 +151,8 @@ $('f').addEventListener('submit',function(ev){
     btn.disabled=false;msg.className='';msg.textContent=e.message==='Failed to fetch'?'Sin conexión con el servidor. Intenta de nuevo.':e.message;
   });
 });
-// Reanudar si la sesión sigue vigente en esta pestaña.
-try{
-  var guardada=JSON.parse(sessionStorage.getItem('rc_s')||'null');
-  if(guardada&&guardada.exp>Date.now()){entrar(guardada).catch(function(){sessionStorage.removeItem('rc_s');msg.textContent=''})}
-  else sessionStorage.removeItem('rc_s');
-}catch(e){}
+// Al recargar siempre se pide iniciar sesión de nuevo.
+try{sessionStorage.removeItem('rc_s')}catch(e){}
 
 // Fondo: barrido de radar suave.
 (function(){
