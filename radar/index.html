@@ -59,6 +59,9 @@ button[disabled]{opacity:.6;cursor:wait}
 .cred .pie2{font-size:12.5px}
 @media (max-width:420px){.cred .v b{font-size:13.5px;word-break:normal}}
 .nota2{font-size:12.5px;color:var(--mute);margin:-4px 0 14px;line-height:1.5}
+@keyframes rn-gira{to{transform:rotate(360deg)}}@keyframes rn-blip{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:no-preference){.marca svg path[fill^="url(#sw"],.marca svg path[stroke="#22D3EE"]{transform-box:view-box;transform-origin:32px 32px;animation:rn-gira 4s linear infinite}.marca svg circle[fill="#F59E0B"]{animation:rn-blip 2s ease-in-out infinite}
+main>.hero,main>.panel{animation:rn-in .6s cubic-bezier(.2,.7,.2,1) both}main>.panel{animation-delay:.12s}@keyframes rn-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
