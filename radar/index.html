@@ -212,6 +212,28 @@ html.light .escena{background:radial-gradient(110% 80% at 72% 42%,#1B5C9E 0%,#12
   .acceso .panel h2{font-size:26px}
 }
 
+
+/* ---------- la tarjeta no crece al pasar a "Probar 2 horas": el formulario se desplaza por dentro ---------- */
+.fila2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#fp .campo{margin-bottom:12px}
+#fp .nota2{margin:-2px 0 12px}
+#fp .ayuda{font-size:11.5px;margin-top:4px}
+@media (min-width:901px){
+  main.tarjeta{height:min(760px,calc(100vh - 2 * clamp(12px,3vw,44px)));min-height:0}
+  .acceso{justify-content:flex-start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-top:40px;padding-bottom:40px}
+  .acceso>.marca{margin-top:auto}
+  .acceso>.panel{margin-bottom:auto}
+  .acceso::-webkit-scrollbar{width:8px}.acceso::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+}
+@media (max-width:420px){.fila2{grid-template-columns:1fr;gap:0}}
+/* En "Probar 2 horas" el encabezado se compacta para que el formulario quepa completo. */
+.acceso .marca svg,.acceso .panel h2,.acceso .panel .bajada{transition:max-width .35s var(--mv,ease),opacity .25s,margin .35s}
+.acceso:has(#fp:not(.oculto)) .marca{margin-bottom:18px}
+.acceso:has(#fp:not(.oculto)) .marca svg{max-width:250px}
+.acceso:has(#fp:not(.oculto)) .panel h2{font-size:24px}
+.acceso:has(#fp:not(.oculto)) .panel .bajada{display:none}
+.acceso:has(#fp:not(.oculto)) .tabs2{margin-bottom:10px}
+
 /* ---------- radar del arranque y de la transición ---------- */
 .rdr{--t:2.4s;position:relative;width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none;
   background:linear-gradient(rgba(103,232,249,.22),rgba(103,232,249,.22)) center/1px 100% no-repeat,
@@ -264,8 +286,8 @@ html.light .escena{background:radial-gradient(110% 80% at 72% 42%,#1B5C9E 0%,#12
   </form>
   <form id="fp" class="oculto" autocomplete="on">
     <p class="nota2">Acceso personal por 2 horas. Recibes tu usuario y clave al instante.</p>
-    <div class="campo"><label for="pn">Nombre</label><input id="pn" required maxlength="40" autocomplete="name"></div>
-    <div class="campo"><label for="pe">Empresa</label><input id="pe" required maxlength="40" autocomplete="organization"></div>
+    <div class="fila2"><div class="campo"><label for="pn">Nombre</label><input id="pn" required maxlength="40" autocomplete="name"></div>
+    <div class="campo"><label for="pe">Empresa</label><input id="pe" required maxlength="40" autocomplete="organization"></div></div>
     <div class="campo"><label for="pc">Correo</label><input id="pc" type="email" required maxlength="80" autocomplete="email"></div>
     <div class="campo"><label id="ptl">¿Qué temas te interesan?</label><div class="msel" id="pt"><button type="button" id="ptb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ptl ptb"><span id="ptt">Todos los temas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu" role="listbox" aria-multiselectable="true" id="ptm"></div></div><div class="ayuda">Tu radar y tu resumen se arman con estos temas. Puedes cambiarlos después.</div></div>
     <div class="campo"><label for="pw">Palabras para seguir · opcional</label><input id="pw" maxlength="120" placeholder="Ej. dengue, Ecopetrol, paro camionero" autocomplete="off"><label class="chk2"><input type="checkbox" id="pa" checked> Avisarme por correo cuando aparezcan</label></div>
