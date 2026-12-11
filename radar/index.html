@@ -8,6 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'self'; worker-src blob:">
 
 <title>Radar Noticias · Acceso</title>
+<style id="antimarco">html{display:none!important}</style>
+<script>/* Clickjacking: la página solo se muestra si no está metida dentro de otra web. */if(window.top===window.self){var am=document.getElementById('antimarco');am.parentNode.removeChild(am)}else{try{window.top.location=window.self.location}catch(e){}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230B1B33%22/%3E%3Cg%20transform%3D%22translate%2832%2032%29%20scale%28.78%29%20translate%28-32%20-32%29%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22swposcuro%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2249.02%22%20y1%3D%2218.70%22%20x2%3D%2221.86%22%20y2%3D%2212.93%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2322D3EE%22%20stop-opacity%3D%22.55%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%238B5CF6%22%20stop-opacity%3D%22.18%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238B5CF6%22%20stop-opacity%3D%220%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227.00%22%20fill%3D%22none%22%20stroke%3D%22%23E6EDF7%22%20stroke-width%3D%223.20%22/%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2217.00%22%20fill%3D%22none%22%20stroke%3D%22%23E6EDF7%22%20stroke-width%3D%221.80%22%20opacity%3D%22.32%22/%3E%0A%3Cpath%20d%3D%22M32%2032%20L19.32%208.16%20A27.00%2027.00%200%200%201%2053.28%2015.38%20Z%22%20fill%3D%22url%28%23swposcuro%29%22/%3E%0A%3Cpath%20d%3D%22M32%2032%20L53.28%2015.38%22%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%222.80%22%20stroke-linecap%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%2236.91%22%20cy%3D%2214.87%22%20r%3D%226.40%22%20fill%3D%22%23F59E0B%22%20opacity%3D%22.22%22/%3E%0A%3Ccircle%20cx%3D%2236.91%22%20cy%3D%2214.87%22%20r%3D%223.40%22%20fill%3D%22%23F59E0B%22/%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223.20%22%20fill%3D%22%23E6EDF7%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,8 +372,15 @@ function temasElegidos(){return [].slice.call(document.querySelectorAll('#ptm in
 function post(cuerpo){
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo)}).then(function(r){return r.json()});
 }
+// Marca de un solo uso: el tablero solo ejecuta scripts que la traen. Un texto malicioso que lograra
+// colarse en la página (por ejemplo <img onerror=...>) no corre, porque no la conoce.
+function marcaUnica(){var a=new Uint8Array(18);crypto.getRandomValues(a);return btoa(String.fromCharCode.apply(null,a)).replace(/[^A-Za-z0-9]/g,'')}
 function abrir(cfg,html){
-  var inyec='<script>window.__RADAR__='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';<\/script>';
+  var n=marcaUnica();cfg.nonce=n;
+  var csp='<meta http-equiv="Content-Security-Policy" content="script-src \'nonce-'+n+'\' https://cdnjs.cloudflare.com; object-src \'none\'; base-uri \'none\'; worker-src blob:">';
+  var inyec='<script nonce="'+n+'">window.__RADAR__='+JSON.stringify(cfg).replace(/</g,'\\u003c')+';<\/script>';
+  html=html.replace(/<script>/g,'<script nonce="'+n+'">');
+  html=html.replace(/<head>/i,function(m){return m+csp});
   html=html.replace('</head>',function(){return inyec+'</head>'});
   document.open();document.write(html);document.close();
 }
