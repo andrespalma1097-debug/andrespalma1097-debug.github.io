@@ -71,9 +71,9 @@ img{max-width:100%;display:block;}
 .quien img{width:64px;height:64px;border-radius:16px;object-fit:cover;}
 .quien p{font-size:15px;color:var(--mute);line-height:1.35;}
 .quien b{display:block;color:var(--ink);font-weight:600;}
-h1{font-weight:850;font-stretch:112%;font-size:clamp(2.6rem,4.5vw,4.4rem);line-height:.92;letter-spacing:-.025em;}
+h1{font-weight:850;font-stretch:112%;font-size:clamp(2.6rem,4.2vw,4.1rem);line-height:.92;letter-spacing:-.025em;}
 h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;}
-h1 .ln span{display:inline-block;white-space:nowrap;transform:translateY(105%);animation:sube .9s cubic-bezier(.2,.8,.2,1) forwards;}
+h1 .ln span{display:inline-block;transform:translateY(105%);animation:sube .9s cubic-bezier(.2,.8,.2,1) forwards;}
 h1 .ln:nth-child(2) span{animation-delay:.12s;}
 @keyframes sube{to{transform:none;}}
 .lema{margin-top:26px;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45;max-width:30ch;color:var(--ink2);}
@@ -256,7 +256,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 @media (max-width:640px){
   body{font-size:16px;}
-  h1 .ln span{white-space:normal;}
   .wrap{width:min(1180px,100% - 32px);}
   .hero{padding-top:96px;}
   .cifras{grid-template-columns:1fr 1fr;}
