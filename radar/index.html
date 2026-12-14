@@ -279,7 +279,7 @@ html.light .escena{background:radial-gradient(110% 80% at 72% 42%,#1B5C9E 0%,#12
 <div class="panel">
   <h2>Bienvenido</h2>
   <p class="bajada">Ingresa o pide un acceso de prueba. El radar está en versión de prueba.</p>
-  <div class="tabs2" role="tablist"><button type="button" id="tEnt" class="on">Ya tengo acceso</button><button type="button" id="tPru">Probar 2 horas</button></div>
+  <div class="tabs2" role="tablist"><button type="button" id="tEnt" class="on">Ya tengo acceso</button><button type="button" id="tPru">Probar 24 horas</button></div>
   <form id="f" autocomplete="on" method="post" action="#">
     <div class="campo"><label for="u">Usuario</label><input id="u" name="username" required maxlength="40" autocapitalize="none" spellcheck="false" autocomplete="username"></div>
     <div class="campo"><label for="p">Contraseña</label><div class="pwd"><input id="p" name="password" type="password" required maxlength="80" autocomplete="current-password"><button type="button" class="ojo" id="ojo" aria-label="Mostrar contraseña" title="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
@@ -287,12 +287,9 @@ html.light .escena{background:radial-gradient(110% 80% at 72% 42%,#1B5C9E 0%,#12
     <div id="msg" role="status" aria-live="polite"></div>
   </form>
   <form id="fp" class="oculto" autocomplete="on">
-    <p class="nota2">Acceso personal por 2 horas. Recibes tu usuario y clave al instante.</p>
+    <p class="nota2">Acceso personal por 24 horas, con descargas. Solo pedimos tu nombre y tu correo, y recibes tu usuario y clave al instante.</p>
     <div class="fila2"><div class="campo"><label for="pn">Nombre</label><input id="pn" required maxlength="40" autocomplete="name"></div>
-    <div class="campo"><label for="pe">Empresa</label><input id="pe" required maxlength="40" autocomplete="organization"></div></div>
-    <div class="campo"><label for="pc">Correo</label><input id="pc" type="email" required maxlength="80" autocomplete="email"></div>
-    <div class="campo"><label id="ptl">¿Qué temas te interesan?</label><div class="msel" id="pt"><button type="button" id="ptb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ptl ptb"><span id="ptt">Todos los temas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="menu" role="listbox" aria-multiselectable="true" id="ptm"></div></div><div class="ayuda">Tu radar y tu resumen se arman con estos temas. Puedes cambiarlos después.</div></div>
-    <div class="campo"><label for="pw">Palabras para seguir · opcional</label><input id="pw" maxlength="120" placeholder="Ej. dengue, Ecopetrol, paro camionero" autocomplete="off"><label class="chk2"><input type="checkbox" id="pa" checked> Avisarme por correo cuando aparezcan</label></div>
+    <div class="campo"><label for="pc">Correo</label><input id="pc" type="email" required maxlength="80" autocomplete="email"></div></div>
     <label class="chk2 acepto"><input type="checkbox" id="pac" required> <span>Autorizo el tratamiento de mis datos según la <a href="privacidad.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
     <div class="trampa" aria-hidden="true"><label for="web">Sitio web</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
     <button id="bp" type="submit">Crear mi acceso de prueba</button>
@@ -396,15 +393,13 @@ $('tEnt').addEventListener('click',function(){pestana(false)});
 $('tPru').addEventListener('click',function(){pestana(true);$('pn').focus()});
 $('fp').addEventListener('submit',function(ev){
   ev.preventDefault();var bp=$('bp'),mp=$('msgp');if(!$('pac').checked){mp.className='';mp.textContent='Para crear el acceso debes aceptar la política de datos.';$('pac').focus();return}bp.disabled=true;mp.className='';mp.textContent='Creando tu acceso…';
-  var temas=temasElegidos();if(!temas.length){bp.disabled=false;mp.textContent='Elige al menos un tema.';return}
-  var palabras=$('pw').value.split(',').map(function(x){return x.trim()}).filter(function(x){return x.length>=3}).slice(0,3);
   if(!RETO)mp.textContent='Verificando que no eres un robot…';
-  tomarReto().then(function(reto){mp.textContent='Creando tu acceso…';return post({a:'autoacceso',nombre:$('pn').value,empresa:$('pe').value,correo:$('pc').value,web:$('web').value,pref:{focos:temas,palabras:palabras},avisos:$('pa').checked,acepta:$('pac').checked===true,politica:'v1-2026-12-09',reto:reto})}).then(function(j){
+  tomarReto().then(function(reto){mp.textContent='Creando tu acceso…';return post({a:'autoacceso',nombre:$('pn').value,correo:$('pc').value,web:$('web').value,avisos:false,acepta:$('pac').checked===true,politica:'v2-2026-12-14',reto:reto})}).then(function(j){
     if(!j.ok)throw new Error(j.error||'No se pudo crear el acceso');
     mp.className='';mp.textContent='';
-    var hora=new Date(j.exp).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+    var hora=new Date(j.exp).toLocaleString('es-CO',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
     Array.prototype.forEach.call($('fp').querySelectorAll('.campo,.nota2,#bp'),function(e){e.classList.add('oculto')});
-    var c=$('cred');c.className='cred';c.innerHTML='<div class="t">Tu acceso está listo</div><div class="g"><div class="v"><small>Usuario</small><b></b><button type="button">Copiar</button></div><div class="v"><small>Clave</small><b></b><button type="button">Copiar</button></div></div><div class="pie2">Guárdalo, no se vuelve a mostrar. Vence a las '+hora.replace(/\.$/,'')+'. Entrando al tablero…</div>';
+    var c=$('cred');c.className='cred';c.innerHTML='<div class="t">Tu acceso está listo</div><div class="g"><div class="v"><small>Usuario</small><b></b><button type="button">Copiar</button></div><div class="v"><small>Clave</small><b></b><button type="button">Copiar</button></div></div><div class="pie2">Guárdalo, no se vuelve a mostrar. Vence el '+hora.replace(/\.$/,'')+'. Entrando al tablero…</div>';
     var bs=c.querySelectorAll('b');bs[0].textContent=j.u;bs[1].textContent=j.p;
     Array.prototype.forEach.call(c.querySelectorAll('.v button'),function(b,i){b.addEventListener('click',function(){var t=bs[i].textContent;try{navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){}})});
     c.scrollIntoView({block:'nearest',behavior:'smooth'});
