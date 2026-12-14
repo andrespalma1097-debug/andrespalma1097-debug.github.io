@@ -187,7 +187,9 @@ h2{font-weight:800;font-stretch:var(--wide);font-size:clamp(2rem,4.2vw,3.4rem);l
 .matriz th,.matriz td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line);}
 .matriz thead th{font-size:14px;font-weight:600;color:var(--mute);vertical-align:bottom;background:var(--card);}
 .matriz thead th b{display:block;color:var(--ink);font-size:15.5px;}
-.matriz .nv{width:16%;text-align:center;}
+.matriz tbody th{width:32%;font-weight:650;vertical-align:top;}
+.matriz td{color:var(--ink2);}
+.ia{display:table;margin-top:6px;font-size:13px;font-weight:600;color:var(--cob);border:1px solid currentColor;border-radius:99px;padding:0 9px;white-space:nowrap;}
 .matriz tbody th{font-weight:500;}
 .matriz tr.grupo td{background:var(--bg2);font-size:13.5px;font-weight:600;color:var(--mute);padding:9px 18px;}
 .matriz tbody tr:not(.grupo):hover{background:color-mix(in srgb,var(--cob) 7%,transparent);}
@@ -478,14 +480,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <section class="s" id="herramientas">
   <div class="wrap">
-    <div class="sh"><h2 class="rv">Herramientas</h2><p class="rv">El nivel real con el que uso cada una.</p></div>
+    <div class="sh"><h2 class="rv">Herramientas</h2><p class="rv">Con qué trabajo y qué he construido con cada herramienta. Donde dice "con apoyo de IA", la desarrollo con IA y entiendo el resultado.</p></div>
     <div class="rv" style="overflow-x:auto">
     <table class="matriz">
-      <thead><tr><th scope="col">Herramienta</th>
-        <th scope="col" class="nv"><b>Autónomo</b>sin apoyo externo</th>
-        <th scope="col" class="nv"><b>Funcional</b>en uso diario</th>
-        <th scope="col" class="nv"><b>Con apoyo de IA</b>entiendo el resultado</th></tr></thead>
-      <tbody id="mbody"></tbody>
+      <thead><tr><th scope="col">Herramienta</th><th scope="col">Lo que he hecho con ella</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Excel avanzado y Google Sheets</th><td>Los manejo sin apoyo externo; con ellos automaticé informes diarios y la tabulación de encuestas.</td></tr>
+        <tr><th scope="row">Looker Studio y Power BI</th><td>Tableros publicados para seguir KPIs, alertas, personal en campo y cumplimiento.</td></tr>
+        <tr><th scope="row">Python y SQL</th><td>Procesos ETL en uso real, incluido el del Radar que corre solo en GitHub Actions. <span class="ia">Con apoyo de IA</span></td></tr>
+        <tr><th scope="row">Google Apps Script</th><td>Formularios con radicación, tickets y control de cupos, y una API con sesión y respaldos. <span class="ia">Con apoyo de IA</span></td></tr>
+        <tr><th scope="row">GitHub y GitHub Actions</th><td>Control de versiones y tareas programadas que ejecutan el Radar cada 30 minutos.</td></tr>
+        <tr><th scope="row">HubSpot, ZOHO, SINU, SEP y SECOP II</th><td>Depuración de bases de contactos, gestión académica y cargue de proyectos.</td></tr>
+        <tr><th scope="row">IA generativa</th><td>La uso sin apoyo externo para escribir código, limpiar datos y automatizar tareas.</td></tr>
+        <tr><th scope="row">Extracción ética de información</th><td>Información pública y de redes sociales para investigaciones de riesgos. <span class="ia">Con apoyo de IA</span></td></tr>
+        <tr><th scope="row">Bots de Telegram</th><td>Dos bots que responden consultas con datos de Google Sheets, desplegados en Render. <span class="ia">Con apoyo de IA</span></td></tr>
+      </tbody>
     </table>
     </div>
   </div>
@@ -588,24 +597,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     $$('.rv').forEach(function (e) { io.observe(e); });
   } else { $$('.rv').forEach(function (e) { e.classList.add('vis'); }); }
-
-  /* matriz de herramientas */
-  var H = [
-    ['Datos y BI', [['Excel avanzado', 0], ['Google Sheets', 0], ['Looker Studio', 1], ['Power BI', 1]]],
-    ['Programación y automatización', [['Python', 2], ['Google Apps Script', 2], ['GitHub y GitHub Actions', 1], ['Formularios HTML', 2], ['Scraping ético', 2], ['Bots de Telegram', 2]]],
-    ['Bases de datos y CRM', [['SQL', 2], ['HubSpot', 0], ['ZOHO', 1], ['SINU, SEP y SECOP II', 1]]],
-    ['IA generativa', [['Prompting y código', 0], ['Limpieza de datos', 0], ['Automatización con IA', 0], ['Priorización de leads', 1]]]
-  ];
-  var nom = ['Autónomo', 'Funcional', 'Con apoyo de IA'], html = '';
-  H.forEach(function (g) {
-    html += '<tr class="grupo"><td colspan="4">' + g[0] + '</td></tr>';
-    g[1].forEach(function (h) {
-      html += '<tr><th scope="row">' + h[0] + '</th>';
-      for (var i = 0; i < 3; i++) html += '<td class="nv">' + (i === h[1] ? '<span class="si" role="img" aria-label="' + nom[i] + '"></span>' : '<span class="no" aria-hidden="true"></span>') + '</td>';
-      html += '</tr>';
-    });
-  });
-  $('#mbody').innerHTML = html;
 
   /* correo */
   $('#copiar').addEventListener('click', function () {
