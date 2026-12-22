@@ -480,14 +480,14 @@ $('f').addEventListener('submit',function(ev){
   if(!quieto)var iN=setInterval(function(){if(!feed.isConnected){clearInterval(iN);return}if(!document.hidden)nueva()},3200);
 })();
 // Se prepara la verificación antirobots mientras la persona escribe.
-setTimeout(prepararReto,400);
+if(location.hash==='#admin')setTimeout(prepararReto,400);
 // Al recargar siempre se pide iniciar sesión de nuevo.
 try{sessionStorage.removeItem('rc_s')}catch(e){}
 // El radar es gratuito: sin #admin en la dirección se entra directo, sin cuenta ni datos personales.
 // La administración sigue en esta misma página con #admin.
 if(location.hash!=='#admin'){
   abrirPuerta(null,'Abriendo el radar…');
-  post({a:'publico'}).then(function(j){if(!j.ok)throw new Error(j.error||'No se pudo abrir el radar');return entrar(j)}).catch(function(e){
+  post({a:'publico',ui:1,pre:(typeof DecompressionStream==='function'&&typeof Blob==='function'&&!!Blob.prototype.stream)?1:0}).then(function(j){if(!j.ok)throw new Error(j.error||'No se pudo abrir el radar');if(!j.html)return entrar(j);abrir({api:API,t:j.t,r:j.r,n:j.n,exp:j.exp,x:j.x,pref:j.pref||null,pre:j.pre||null},j.html)}).catch(function(e){
     cerrarPuerta();msg.className='';msg.textContent=(e.message==='Failed to fetch'?'Sin conexión con el servidor.':e.message)+' Recarga la página para intentar de nuevo.';
   });
 }
