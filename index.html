@@ -2,877 +2,180 @@
 <html lang="es" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Analista de información, datos y BI en Bogotá. Python, SQL, Apps Script, Looker Studio y Power BI; bases de datos, CRM, LMS y tableros en educación, proyectos SENA y seguridad privada.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mauricio Andrés Palma Mesa, analista de información y datos</title>
+<meta name="description" content="Analista de información y datos en Bogotá. Limpieza de datos, automatización, tableros y proyectos FCE del SENA. Python, SQL, Apps Script, Excel avanzado y Looker Studio.">
 <link rel="canonical" href="https://andrespalma1097-debug.github.io/">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="es_CO">
+<meta property="og:type" content="profile"><meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://andrespalma1097-debug.github.io/">
-<meta property="og:title" content="Mauricio Andrés Palma Mesa · Analista de información, datos y BI">
-<meta property="og:description" content="Analista de información, datos y BI en Bogotá. Python, SQL, Apps Script, Looker Studio y Power BI; bases de datos, CRM, LMS y tableros en educación, proyectos SENA y seguridad privada.">
-<meta property="og:image" content="https://andrespalma1097-debug.github.io/radar-tablero.jpg">
+<meta property="og:title" content="Mauricio Andrés Palma Mesa, analista de información y datos">
+<meta property="og:description" content="Analista de información y datos en Bogotá. Limpieza de datos, automatización, tableros y proyectos FCE del SENA. Python, SQL, Apps Script, Excel avanzado y Looker Studio.">
+<meta property="og:image" content="https://andrespalma1097-debug.github.io/portada.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Mauricio Andrés Palma Mesa · Analista de información, datos y BI</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1b2d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%23ffffff'%3EMP%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<script>
-(function () {
-  var t = null;
-  try { t = localStorage.getItem('hv_tema'); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', t);
-})();
-</script>
+<meta name="theme-color" content="#2f4be0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232f4be0'/%3E%3Cpath d='M6 26V17h5v9zM13.500 26V6h5v20z' fill='%23fff'/%3E%3Cpath d='M21 26V11h5v15z' fill='%23ffe066'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var t=null;try{t=localStorage.getItem('hv_tema')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <style>
-@font-face{font-family:'Archivo';src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
-@font-face{font-family:'Archivo';src:url(fonts/archivo-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0;}
-@font-face{font-family:'Plex Mono';src:url(fonts/plexmono-400.woff2) format('woff2');font-weight:400;font-display:swap;}
-@font-face{font-family:'Plex Mono';src:url(fonts/plexmono-500.woff2) format('woff2');font-weight:500;font-display:swap;}
-
-:root{
-  --bg:#edf0f4; --bg2:#e3e8ee; --card:#ffffff; --ink:#0f1b2d; --ink2:#2b3a52; --mute:#5b687c; --line:#d3dae4;
-  --cob:#2f4be0; --mark:#ffe066; --markink:#0f1b2d;
-  --t-tipo:#c2255c; --t-num:#2f4be0; --t-lugar:#0b8a74;
-  --panel:#0f1b2d; --panelink:#dfe6f1; --panelmute:#8796ad; --panelline:#22314b;
-  --shadow:0 1px 0 rgba(15,27,45,.04), 0 18px 40px -24px rgba(15,27,45,.35);
-  --wide:118%;
-}
-[data-theme="dark"]{
-  --bg:#0d1520; --bg2:#111b29; --card:#152132; --ink:#e7ecf3; --ink2:#c3cede; --mute:#93a2b8; --line:#243349;
-  --cob:#8ea2ff; --mark:#f2cf4a; --markink:#0f1b2d;
-  --t-tipo:#f06595; --t-num:#8ea2ff; --t-lugar:#3cc8ac;
-  --panel:#08101b; --panelink:#dfe6f1; --panelmute:#7f8ea6; --panelline:#1c2a40;
-  --shadow:0 18px 40px -24px rgba(0,0,0,.7);
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
-body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;transition:background .3s,color .3s;overflow-x:hidden;}
-a{color:inherit;}
-img{max-width:100%;display:block;}
-:focus-visible{outline:2px solid var(--cob);outline-offset:3px;border-radius:4px;}
-.wrap{width:min(1180px,100% - 48px);margin-inline:auto;}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:99;}
-.skip:focus{left:12px;}
-
-/* barra */
-.bar{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s;}
-.bar.on{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px;}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-stretch:110%;}
-.marca i{width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;font-stretch:100%;letter-spacing:.02em;}
-.links{display:flex;gap:26px;list-style:none;}
-.links a{text-decoration:none;font-size:15px;color:var(--ink2);position:relative;padding:4px 0;}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--cob);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
-.links a:hover::after,.links a.act::after{transform:scaleX(1);}
-.acc{display:flex;gap:8px;align-items:center;}
-.ib{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:border-color .2s;}
-.ib:hover{border-color:var(--ink);}
-[data-theme="light"] .ic-sol,[data-theme="dark"] .ic-luna{display:none;}
-.ham{display:none;}
-.mnav{display:none;}
-
-/* inicio */
-.hero{min-height:100vh;padding:110px 0 56px;display:flex;align-items:center;}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,520px);gap:52px;align-items:center;}
-.quien{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
-.quien img{width:64px;height:64px;border-radius:16px;object-fit:cover;}
-.quien p{font-size:15px;color:var(--mute);line-height:1.35;}
-.quien b{display:block;color:var(--ink);font-weight:600;}
-h1{font-weight:850;font-stretch:112%;font-size:clamp(2.6rem,4.2vw,4.1rem);line-height:.92;letter-spacing:-.025em;}
-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em;}
-h1 .ln span{display:inline-block;transform:translateY(105%);animation:sube .9s cubic-bezier(.2,.8,.2,1) forwards;}
-h1 .ln:nth-child(2) span{animation-delay:.12s;}
-@keyframes sube{to{transform:none;}}
-.lema{margin-top:26px;font-size:clamp(1.15rem,1.8vw,1.4rem);line-height:1.45;max-width:30ch;color:var(--ink2);}
-.lema b{color:var(--ink);font-weight:650;}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;}
-.btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 20px;border-radius:12px;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);transition:transform .15s,background .2s,color .2s;}
-.btn:hover{transform:translateY(-2px);}
-.btn.p{background:var(--ink);color:var(--bg);}
-.vivo{margin-top:26px;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mute);}
-.vivo .pt{width:8px;height:8px;border-radius:50%;background:#1fb57a;box-shadow:0 0 0 0 rgba(31,181,122,.5);animation:lat 2s infinite;}
-@keyframes lat{70%{box-shadow:0 0 0 9px rgba(31,181,122,0);}100%{box-shadow:0 0 0 0 rgba(31,181,122,0);}}
-.vivo b{color:var(--ink);font-weight:600;}
-
-/* motor */
-.motor{background:var(--panel);color:var(--panelink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;position:relative;opacity:0;transform:translateY(16px);animation:entra .8s .35s cubic-bezier(.2,.8,.2,1) forwards;}
-@keyframes entra{to{opacity:1;transform:none;}}
-.mhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--panelline);font-size:13.5px;color:var(--panelmute);}
-.mhead b{color:var(--panelink);font-weight:600;font-stretch:108%;font-size:14.5px;}
-.mhead span{display:flex;align-items:center;gap:8px;}
-.mbody{padding:20px 18px 18px;}
-.etq{font-size:12.5px;color:var(--panelmute);margin-bottom:8px;display:flex;justify-content:space-between;}
-.titular{font-family:'Plex Mono',ui-monospace,monospace;font-size:16px;line-height:1.55;min-height:3.2em;color:#fff;}
-.titular .cur{display:inline-block;width:.55em;height:1.1em;background:var(--mark);vertical-align:-.18em;margin-left:1px;animation:parp 1s steps(1) infinite;}
-@keyframes parp{50%{opacity:0;}}
-.tk{color:inherit;border-radius:4px;padding:0 2px;background-image:linear-gradient(var(--c),var(--c));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .45s ease,color .3s;}
-.tk.on{background-size:100% 100%;color:#0f1b2d;}
-.tk[data-k="tipo"]{--c:#ff8fb3;}
-.tk[data-k="cifra"]{--c:#a9b8ff;}
-.tk[data-k="lugar"]{--c:#7fe3cd;}
-.estado{margin-top:12px;font-size:13.5px;color:var(--panelmute);min-height:1.4em;display:flex;align-items:center;gap:8px;}
-.estado.ok{color:#7fe3cd;}
-.estado.no{color:#ffb3b3;}
-.salida{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:8px;margin-top:14px;}
-.campo{border:1px dashed var(--panelline);border-radius:10px;padding:8px 10px;min-height:58px;}
-.campo small{display:block;font-size:11.5px;color:var(--panelmute);}
-.campo b{display:block;font-weight:600;font-size:15px;color:#fff;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;}
-.campo.on{border-style:solid;border-color:var(--cc);}
-.campo.on b{opacity:1;transform:none;}
-.campo[data-k="tipo"]{--cc:#ff8fb3;}.campo[data-k="cifra"]{--cc:#a9b8ff;}.campo[data-k="lugar"]{--cc:#7fe3cd;}
-.vuela{position:absolute;z-index:5;pointer-events:none;font-family:'Plex Mono',monospace;font-size:15px;border-radius:4px;padding:0 3px;color:#0f1b2d;white-space:nowrap;}
-.tabla{margin-top:16px;border-top:1px solid var(--panelline);}
-.tabla .fila{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:8px;padding:8px 2px;border-bottom:1px solid var(--panelline);font-size:14px;}
-.tabla .fila.cab{font-size:11.5px;color:var(--panelmute);padding:8px 2px 6px;}
-.tabla .nueva{animation:nueva .6s ease;}
-@keyframes nueva{from{background:rgba(255,224,102,.18);}to{background:transparent;}}
-.tabla .vacia{font-size:13px;color:var(--panelmute);padding:10px 2px;}
-.mpie{padding:12px 18px;border-top:1px solid var(--panelline);font-size:12.5px;color:var(--panelmute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-.mpie button{background:none;border:0;color:var(--panelink);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
-
-/* secciones */
-section.s{padding:110px 0;}
-section.alt{background:var(--bg2);}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:44px;flex-wrap:wrap;}
-h2{font-weight:800;font-stretch:var(--wide);font-size:clamp(2rem,4.2vw,3.4rem);line-height:1;letter-spacing:-.02em;}
-.sh p{color:var(--mute);max-width:46ch;}
-
-/* radar */
-.estado-p{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px;margin-bottom:18px;}
-.estado-p i{width:8px;height:8px;border-radius:50%;background:#e8a317;}
-.rgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;}
-.rlead{font-size:clamp(1.2rem,1.9vw,1.5rem);line-height:1.5;color:var(--ink2);}
-.rlead b{color:var(--ink);font-weight:650;}
-.cifras{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0;border-top:1.5px solid var(--ink);}
-.cifras div{padding:14px 14px 0 0;}
-.cifras div+div{padding-left:14px;border-left:1px solid var(--line);}
-.cifras b{display:block;white-space:nowrap;font-size:clamp(1.35rem,2.1vw,1.8rem);font-weight:800;font-stretch:112%;line-height:1.1;}
-.cifras span{font-size:14px;color:var(--mute);line-height:1.3;display:block;margin-top:4px;}
-.lista{list-style:none;display:grid;gap:14px;}
-.lista li{padding-left:22px;position:relative;color:var(--ink2);}
-.lista li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--cob);}
-.lista b{color:var(--ink);font-weight:650;}
-.rcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
-.nota{margin-top:14px;font-size:15px;color:var(--mute);max-width:56ch;}
-.nota a{color:var(--ink);font-weight:600;text-underline-offset:3px;}
-.tubo{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 24px;}
-.tubo h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:18px;}
-.pasos{list-style:none;position:relative;}
-.pasos::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--line);}
-.pasos .dato{position:absolute;left:11px;width:10px;height:10px;border-radius:50%;background:var(--cob);top:10px;animation:baja 5.5s linear infinite;box-shadow:0 0 0 4px color-mix(in srgb,var(--cob) 20%,transparent);}
-.pasos .dato.d2{animation-delay:-1.85s;background:var(--t-lugar);}
-.pasos .dato.d3{animation-delay:-3.7s;background:var(--t-tipo);}
-@keyframes baja{0%{top:10px;opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{top:calc(100% - 22px);opacity:0;}}
-.pasos li{display:grid;grid-template-columns:32px 1fr;gap:14px;padding:10px 0;align-items:start;}
-.pasos li i{width:32px;height:32px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;position:relative;z-index:1;}
-.pasos b{display:block;font-weight:650;line-height:1.3;}
-.pasos span{font-size:14.5px;color:var(--mute);}
-.otros{margin-top:72px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-.otros h3{font-size:14px;font-weight:600;color:var(--mute);grid-column:1/-1;margin-bottom:-8px;}
-.otro{border-top:2px solid var(--ink);padding-top:14px;}
-.otro b{display:block;font-size:18px;font-weight:700;margin-bottom:6px;}
-.otro p{color:var(--ink2);font-size:15.5px;}
-.otro small{display:block;margin-top:10px;font-size:13.5px;color:var(--mute);}
-
-/* trayectoria */
-.tl{position:relative;}
-.tl::before,.tl .avance{content:"";position:absolute;left:150px;top:6px;bottom:6px;width:2px;background:var(--line);}
-.tl .avance{background:var(--cob);transform-origin:top;transform:scaleY(var(--p,0));}
-.it{display:grid;grid-template-columns:150px 1fr;position:relative;padding-bottom:46px;}
-.it:last-child{padding-bottom:0;}
-.it .fecha{font-size:14.5px;color:var(--mute);padding-right:28px;line-height:1.4;padding-top:3px;}
-.it .fecha b{display:block;color:var(--ink);font-weight:650;font-size:15.5px;}
-.it .nodo{position:absolute;left:144px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:border-color .3s,background .3s;}
-.it.vis .nodo{border-color:var(--cob);background:var(--cob);}
-.it .cuerpo{padding-left:34px;}
-.it h3{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;font-stretch:108%;line-height:1.2;}
-.it .rol{color:var(--mute);margin:4px 0 12px;font-size:15.5px;}
-.it ul{list-style:none;display:grid;gap:8px;max-width:70ch;}
-.it li{padding-left:20px;position:relative;color:var(--ink2);}
-.it li::before{content:"";position:absolute;left:0;top:.66em;width:8px;height:2px;background:var(--cob);}
-
-/* herramientas */
-.matriz{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);}
-.matriz th,.matriz td{padding:13px 18px;text-align:left;border-bottom:1px solid var(--line);}
-.matriz thead th{font-size:14px;font-weight:600;color:var(--mute);vertical-align:bottom;background:var(--card);}
-.matriz thead th b{display:block;color:var(--ink);font-size:15.5px;}
-.matriz tbody th{width:32%;font-weight:650;vertical-align:top;}
-.matriz td{color:var(--ink2);}
-.ia{display:table;margin-top:6px;font-size:13px;font-weight:600;color:var(--cob);border:1px solid currentColor;border-radius:99px;padding:0 9px;white-space:nowrap;}
-.matriz tbody th{font-weight:500;}
-.matriz tr.grupo td{background:var(--bg2);font-size:13.5px;font-weight:600;color:var(--mute);padding:9px 18px;}
-.matriz tbody tr:not(.grupo):hover{background:color-mix(in srgb,var(--cob) 7%,transparent);}
-.matriz td.nv span{display:inline-block;width:14px;height:14px;border-radius:50%;}
-.matriz td.nv span.si{background:var(--cob);}
-.matriz td.nv span.no{border:1.5px solid var(--line);width:8px;height:8px;}
-.matriz tr:last-child th,.matriz tr:last-child td{border-bottom:0;}
-
-/* mapa */
-#map{height:440px;border-radius:20px;border:1px solid var(--line);z-index:1;}
-[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9);}
-.leaflet-container{font-family:'Archivo',sans-serif;background:var(--bg2);}
-.pin{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);position:relative;}
-.pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--c);animation:onda 2.2s infinite;opacity:0;}
-@keyframes onda{0%{transform:scale(.4);opacity:.9;}100%{transform:scale(1.4);opacity:0;}}
-.mleg{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:18px;font-size:15px;color:var(--ink2);}
-.mleg span{display:inline-flex;align-items:center;gap:9px;}
-.mleg i{width:12px;height:12px;border-radius:50%;background:var(--c);}
-.mleg i.r{background:none;border:2px dashed var(--mute);}
-
-/* perfil, captura y caso */
-.dispo{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15.5px;font-weight:600;}
-.dispo i{width:10px;height:10px;border-radius:50%;background:#1fb57a;}
-.dispo+.cta{margin-top:18px;}
-.aportes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-.aporte{border-top:2px solid var(--ink);padding-top:18px;}
-.aporte h3{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;font-stretch:108%;line-height:1.2;}
-.aporte p{color:var(--ink2);margin:10px 0 16px;}
-.aporte ul{list-style:none;}
-.aporte li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;}
-.captura{margin-top:64px;}
-.captura a{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
-.captura img{width:100%;height:auto;}
-.captura figcaption{margin-top:12px;font-size:14.5px;color:var(--mute);}
-.caso{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;}
-.caso h3{font-size:18px;font-weight:700;margin:30px 0 14px;}
-.caso .nota{margin-top:24px;}
-.ruta{list-style:none;background:var(--panel);color:var(--panelink);border-radius:20px;padding:12px 26px;box-shadow:var(--shadow);}
-.ruta li{padding:17px 0 17px 30px;position:relative;}
-.ruta li+li{border-top:1px solid var(--panelline);}
-.ruta li::before{content:"";position:absolute;left:0;top:25px;width:12px;height:12px;border-radius:50%;background:#a9b8ff;z-index:1;}
-.ruta li:not(:last-child)::after{content:"";position:absolute;left:5px;top:37px;bottom:-26px;width:2px;background:var(--panelline);}
-.ruta b{display:block;color:#fff;font-weight:650;font-size:17px;line-height:1.3;}
-.ruta span{font-size:14.5px;color:var(--panelmute);}
-
-/* formación */
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
-.form{border-top:2px solid var(--ink);padding-top:16px;}
-.form small{font-size:14px;color:var(--mute);}
-.form b{display:block;font-size:clamp(1.2rem,2vw,1.5rem);font-weight:750;font-stretch:108%;line-height:1.2;margin:4px 0 6px;}
-.form p{color:var(--ink2);}
-.form ul{list-style:none;}
-.form li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);}
-.form li span{color:var(--mute);}
-
-/* contacto */
-.contacto{padding:120px 0 100px;}
-.cgrande{font-weight:800;font-stretch:var(--wide);font-size:clamp(2.2rem,5.4vw,4.6rem);line-height:1;letter-spacing:-.02em;max-width:16ch;}
-.correo{display:inline-flex;align-items:center;gap:14px;margin-top:34px;font-size:clamp(1.1rem,2.4vw,1.75rem);font-weight:600;background:none;border:0;border-bottom:2px solid var(--ink);color:var(--ink);cursor:pointer;padding:4px 0;font-family:inherit;}
-.correo small{font-size:14px;color:var(--mute);font-weight:500;}
-.canales{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
-footer{border-top:1px solid var(--line);padding:26px 0;font-size:14px;color:var(--mute);}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:80;}
-.toast.on{opacity:1;transform:translate(-50%,0);}
-
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);}
-.rv.vis{opacity:1;transform:none;}
-
-@media (max-width:1060px){
-  .hgrid{grid-template-columns:1fr;gap:44px;}
-  .tubo{position:static;}
-  h1{font-size:clamp(2.6rem,8vw,4.7rem);}
-  .motor{max-width:640px;}
-  .rgrid,.caso{grid-template-columns:1fr;gap:40px;}
-  .links{gap:18px;}
-}
-@media (max-width:860px){
-  .links{display:none;}
-  .ham{display:grid;}
-  .mnav{position:fixed;inset:68px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 18px;z-index:49;flex-direction:column;}
-  .mnav.on{display:flex;}
-  .mnav a{padding:12px 0;text-decoration:none;font-size:18px;border-bottom:1px solid var(--line);}
-  .otros,.aportes{grid-template-columns:1fr;}
-  .fgrid{grid-template-columns:1fr;}
-  .tl::before,.tl .avance{left:6px;}
-  .it{grid-template-columns:1fr;padding-left:34px;}
-  .it .nodo{left:0;}
-  .it .fecha{padding:0 0 6px;}
-  .it .cuerpo{padding-left:0;}
-  section.s{padding:80px 0;}
-}
-@media (max-width:640px){
-  body{font-size:16px;}
-  .wrap{width:min(1180px,100% - 32px);}
-  .hero{padding-top:96px;}
-  .cifras{grid-template-columns:1fr 1fr;}
-  .cifras div:nth-child(3){padding-left:0;border-left:0;}
-  .cifras div:nth-child(n+3){padding-top:18px;}
-  .salida,.tabla .fila{grid-template-columns:1fr 1fr 1fr;gap:6px;}
-  .titular{font-size:14.5px;}
-  .campo b{font-size:13.5px;}
-  .tabla .fila{font-size:12.5px;}
-  .matriz th,.matriz td{padding:11px 10px;}
-  .matriz thead th{font-size:12px;}
-  .matriz thead th b{font-size:13px;}
-  #map{height:360px;}
-  .btn{height:46px;padding:0 16px;font-size:15px;}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;}
-  html{scroll-behavior:auto;}
-  .rv{opacity:1;transform:none;}
-}
-@media print{
-  .bar,.mnav,.motor,.cta,.vivo,#map,.mleg,.canales,.toast,.rcta,.tubo{display:none!important;}
-  .hero{min-height:auto;padding:0;}
-  section.s{padding:24px 0;}
-  .rv{opacity:1;transform:none;}
-}
+@font-face{font-family:'Archivo';src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Archivo';src:url(fonts/archivo-ext.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF,U+20A0-20C0}
+:root{--bg:#fff;--ink:#0f1b2d;--ink2:#33425a;--mute:#5b687c;--line:#d5dbe5;--cob:#2f4be0;--hero:#2f4be0;--mark:#ffe066;--tenue:#6e7a8e;--suave:#eef1fd}
+[data-theme=dark]{--bg:#0f1826;--ink:#eef2f8;--ink2:#c6d0df;--mute:#9aa8bd;--line:#2a384e;--cob:#9dafff;--hero:#2a43c9;--tenue:#8492a8;--suave:#18243a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:17px/1.55 'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}main :focus-visible{outline-color:var(--cob)}.hero :focus-visible{outline-color:var(--mark)}
+.w{width:min(1200px,100% - 56px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;color:#0f1b2d;padding:8px 14px;z-index:9}
+.hero{background:var(--hero);color:#fff}
+.bar{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff}
+.bar .w{display:flex;align-items:center;gap:30px;height:68px}
+.bar strong{margin-right:auto;font-weight:700;font-stretch:112%}.bar strong a{text-decoration:none}
+.bar nav{display:flex;gap:26px}.bar nav a{text-decoration:none;font-size:16px}.bar nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.tema{background:none;border:0;padding:8px;display:grid}
+.top{display:grid;grid-template-columns:1fr 210px;gap:60px;align-items:end;padding:30px 0 0}
+h1{font-size:clamp(2.7rem,6.6vw,5.7rem);line-height:.9;font-weight:850;font-stretch:118%;letter-spacing:-.03em}
+.lema{font-size:clamp(1.15rem,1.75vw,1.45rem);line-height:1.42;max-width:50ch;margin-top:22px}
+.foto{width:210px;height:210px;object-fit:cover;border-radius:4px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:24px}
+.bt{display:inline-block;background:var(--mark);color:#0f1b2d;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:4px}.bt:hover{background:#fff}
+.cta .t{font-weight:600}
+.graf{padding:40px 0 0}
+.graf h2{font-size:1.2rem;font-weight:700;line-height:1.3}
+.temas{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0}
+.temas button{background:none;border:0;border-bottom:3px solid transparent;padding:4px 0;font-size:16px}
+.temas button:hover{border-color:#ffffff70}.temas button[aria-pressed=true]{border-color:var(--mark);font-weight:700}
+.lee{min-height:3.1em;margin-top:18px;font-size:1.08rem;max-width:74ch}.lee b{color:var(--mark);font-weight:700}
+.barras{display:flex;align-items:flex-end;gap:3px;height:210px;margin-top:10px;touch-action:pan-y}
+.barras i{flex:1;background:#ffffff80;height:var(--h);transition:height .45s cubic-bezier(.2,.8,.2,1);min-width:0}
+.barras i.pico{background:var(--mark)}.barras i.on{background:#fff}
+.eje{display:flex;justify-content:space-between;background:#0f1b2d;color:#fff;font-size:14.5px}.eje .w{display:flex;justify-content:space-between;padding:9px 0}
+section.s{padding:96px 0 0}
+h2.g{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1;font-weight:820;font-stretch:116%;letter-spacing:-.025em}
+.exp{display:grid;grid-template-columns:290px 1fr;gap:72px;margin-top:40px}
+.filtro{position:sticky;top:96px;align-self:start}
+.filtro h3{font-size:1.12rem;line-height:1.3;margin-bottom:12px}
+.filtro button{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;text-align:left}
+.filtro button i{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.filtro button:hover span{text-decoration:underline;text-underline-offset:4px}
+.filtro button[aria-pressed=true]{font-weight:700}.filtro button[aria-pressed=true] span{background:var(--mark);color:#0f1b2d;padding:2px 7px;margin-left:-7px}
+.res{border-top:1px solid var(--line);padding-top:12px;color:var(--mute);font-size:15.5px;min-height:4.6em}
+.job{display:grid;grid-template-columns:120px 1fr;gap:26px;padding:0 0 38px}
+.job+.job{border-top:1px solid var(--line);padding-top:30px}
+.cuando span{white-space:nowrap}.cuando{color:var(--mute);font-size:15px;line-height:1.4;padding-top:4px}
+.linea+.linea{margin-top:34px}.linea>h3{font-size:clamp(1.55rem,2.5vw,2.05rem);line-height:1.08;font-weight:800;font-stretch:113%;border-top:4px solid var(--cob);padding-top:18px}.intro{color:var(--ink2);margin:8px 0 26px;max-width:62ch}
+.anio{color:var(--ink2);margin-bottom:20px;display:flex;align-items:baseline;gap:14px;background:var(--suave);padding:9px 14px}.anio b{font-size:1.32rem;font-weight:780;font-stretch:112%;color:var(--ink)}
+.job h4{font-size:1.38rem;line-height:1.2;font-weight:760;font-stretch:108%}.rol{color:var(--mute);margin:3px 0 12px}
+.job ul{list-style:none;display:grid;gap:9px;max-width:68ch}.job li{color:var(--ink2);transition:color .2s}
+.job li span{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 0/0% 100%;transition:background-size .35s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.exp.f .job li{color:var(--tenue)}.exp.f .job li.si{color:#0f1b2d}[data-theme=dark] .exp.f .job li.si{color:#eef2f8}
+.exp.f .job li.si span{background-size:100% 100%;color:#0f1b2d;padding:1px 3px}
+.radar{display:grid;grid-template-columns:5fr 7fr;gap:56px;margin-top:40px;align-items:start}
+.radar h3{font-size:1.75rem;line-height:1.1;font-weight:780;font-stretch:110%}
+.radar p{margin-top:14px;color:var(--ink2);max-width:62ch}
+.dec{margin-top:22px}.dec dt{font-weight:700;margin-top:14px}.dec dd{color:var(--ink2)}
+.enl{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-weight:700}
+.radar figure img{width:100%;height:auto;border:1px solid var(--line)}.radar figcaption{font-size:15px;color:var(--mute);margin-top:10px}
+.ruta{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin-top:44px;border-top:3px solid var(--cob)}
+.ruta li{padding:14px 18px 0 0;font-size:15.5px;color:var(--ink2);line-height:1.4}.ruta b{display:block;color:var(--ink);font-size:16.5px}
+.mas{margin-top:34px;color:var(--ink2);max-width:80ch}
+.her{display:grid;grid-template-columns:7fr 4fr;gap:72px;margin-top:36px}
+.niv{padding:18px 0;border-top:1px solid var(--line)}.niv h3{font-size:1.05rem;color:var(--mute);font-weight:500}.niv p{font-size:1.32rem;line-height:1.42;font-weight:620;margin-top:5px}
+.forma h3{font-size:1.2rem;margin-bottom:12px}.forma li{list-style:none;padding:11px 0;border-top:1px solid var(--line);line-height:1.35}.forma small{display:block;font-size:15px;color:var(--mute)}
+.fin{background:#0f1b2d;color:#fff;margin-top:110px;padding:84px 0 40px}
+.fin h2{max-width:17ch}.fin .cta{margin-top:34px}.fin footer{margin-top:76px;color:#b4c0d2;font-size:15px}
+@media(max-width:1000px){.exp{grid-template-columns:1fr;gap:34px}.filtro{position:static}.filtro div{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}.res{min-height:0}.radar,.her{grid-template-columns:1fr;gap:34px}.ruta{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:700px){body{font-size:16.5px}.w{width:calc(100% - 36px)}.bar nav{display:none}.top{grid-template-columns:1fr;gap:26px;padding-top:26px}.foto{width:104px;height:104px;order:-1}h1{font-size:clamp(2.5rem,12.6vw,4rem)}.lema{margin-top:20px}.graf{padding-top:46px}.barras{gap:1.5px;height:160px}.lee{min-height:6.2em}
+.filtro div{grid-template-columns:1fr}.job{grid-template-columns:1fr;gap:4px}.ruta{grid-template-columns:1fr;border-top:0;border-left:3px solid var(--cob);padding-left:18px}section.s{padding-top:72px}.niv p{font-size:1.15rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media print{.bar,.filtro,.graf,.eje,.cta{display:none!important}.exp,.radar{grid-template-columns:1fr}.hero{background:none;color:#000}section.s{padding-top:24px}}
 </style>
 </head>
-<body>
-<a class="skip" href="#perfil">Saltar al contenido</a>
-
-<header class="bar" id="bar">
-  <div class="wrap">
-    <a class="marca" href="#inicio"><i>MP</i>Mauricio Palma</a>
-    <ul class="links">
-      <li><a href="#perfil">Perfil</a></li>
-      <li><a href="#radar">Radar</a></li>
-      <li><a href="#sistemas">Proyecto FCE</a></li>
-      <li><a href="#trayectoria">Trayectoria</a></li>
-      <li><a href="#herramientas">Herramientas</a></li>
-      <li><a href="#mapa">Mapa</a></li>
-      <li><a href="#formacion">Formación</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
-    <div class="acc">
-      <a class="ib" href="https://github.com/andrespalma1097-debug" target="_blank" rel="noopener" aria-label="Abrir mi GitHub">
-        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
-      <button class="ib" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
-        <svg class="ic-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        <svg class="ic-luna" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
-      </button>
-      <button class="ib ham" id="ham" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-</header>
-<nav class="mnav" id="mnav" aria-label="Menú">
-  <a href="#perfil">Perfil</a><a href="#radar">Radar</a><a href="#sistemas">Proyecto FCE</a><a href="#trayectoria">Trayectoria</a><a href="#herramientas">Herramientas</a><a href="#mapa">Mapa</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
-</nav>
-
+<body id="inicio">
+<a class="skip" href="#experiencia">Ir a la experiencia</a>
+<div class="bar"><div class="w"><strong><a href="#inicio">Mauricio Palma</a></strong>
+<nav aria-label="Secciones"><a href="#experiencia">Experiencia</a><a href="#proyectos">Proyectos</a><a href="#herramientas">Herramientas</a><a href="#contacto">Contacto</a></nav>
+<button class="tema" id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></button></div></div>
 <main>
-<section class="hero" id="inicio">
-  <div class="wrap hgrid">
-    <div>
-      <div class="quien">
-        <img src="foto.jpg" alt="Foto de Mauricio Andrés Palma Mesa" width="64" height="64">
-        <p><b>Analista de información, datos y BI</b>Bogotá, Colombia</p>
-      </div>
-      <h1><span class="ln"><span>Mauricio Andrés</span></span><span class="ln"><span>Palma Mesa</span></span></h1>
-      <p class="lema">Convierto información dispersa en <b>datos confiables que se actualizan solos</b> y en tableros para decidir.</p>
-      <p class="dispo"><i aria-hidden="true"></i>Disponible para trabajar</p>
-      <div class="cta">
-        <a class="btn p" href="hoja-de-vida.pdf" target="_blank" rel="noopener" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a>
-        <a class="btn" href="https://wa.me/573009055602" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
-      </div>
-      <p class="vivo"><span class="pt" aria-hidden="true"></span><span id="ghVivo">Radar Noticias en GitHub, cambios recientes</span></p>
-    </div>
+<div class="hero">
+ <div class="w top"><div><h1>Mauricio Andrés Palma Mesa</h1>
+ <p class="lema">Analista de información y datos en Bogotá. Tomo información regada en hojas, formularios y sistemas, y la convierto en bases limpias y reportes que se actualizan solos. Conozco por dentro los proyectos FCE del SENA.</p>
+ <div class="cta"><a class="bt" href="hoja-de-vida.pdf" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a><a class="t" href="https://wa.me/573009055602" target="_blank" rel="noopener">Escribirme por WhatsApp</a><span>Disponible para trabajar</span></div></div>
+ <img class="foto" src="foto.jpg" width="210" height="210" alt="Mauricio Andrés Palma Mesa"></div>
+ <div class="w graf"><h2>Una muestra de mi trabajo: noticias de Colombia que mi Radar analizó por día</h2>
+ <div class="temas" id="temas" role="group" aria-label="Tema del gráfico"></div>
+ <p class="lee" id="lee" aria-live="polite">81.373 notas en 71 días.</p>
+ <div class="barras" id="barras" tabindex="0" role="img"></div></div>
+</div>
+<div class="eje"><div class="w"><span>11 de octubre de 2026</span><span>20 de diciembre de 2026</span></div></div>
 
-    <div class="motor" id="motor" aria-label="Demostración del motor de hechos del Radar Noticias">
-      <div class="mhead"><b>Motor de hechos</b><span>Radar Noticias</span></div>
-      <div class="mbody">
-        <div class="etq"><span>Titular que entra</span><span id="contador">1 de 6</span></div>
-        <div class="titular" id="titular" aria-live="off"></div>
-        <div class="estado" id="estado">Leyendo titular</div>
-        <div class="salida">
-          <div class="campo" data-k="tipo"><small>Hecho</small><b id="oTipo">&nbsp;</b></div>
-          <div class="campo" data-k="cifra"><small>Cifra</small><b id="oCifra">&nbsp;</b></div>
-          <div class="campo" data-k="lugar"><small>Departamento</small><b id="oLugar">&nbsp;</b></div>
-        </div>
-        <div class="tabla" id="tabla">
-          <div class="fila cab"><span>Hecho</span><span>Cifra</span><span>Departamento</span></div>
-          <div class="vacia" id="vacia">Los hechos registrados aparecen aquí.</div>
-        </div>
-      </div>
-      <div class="mpie"><span>Titulares de ejemplo. El resultado es el que entregan las reglas reales del motor.</span><button type="button" id="pausa">Pausar</button></div>
-    </div>
-  </div>
-</section>
+<section class="s" id="experiencia"><div class="w"><h2 class="g">Experiencia</h2>
+<div class="exp" id="exp"><aside class="filtro" id="filtro"><h3>¿Qué necesitas de un analista?</h3><div><button type="button" data-f="limpieza" aria-pressed="false"><span>Limpiar y validar datos</span><i>8</i></button><button type="button" data-f="auto" aria-pressed="false"><span>Automatizar tareas</span><i>6</i></button><button type="button" data-f="tablero" aria-pressed="false"><span>Tableros y seguimiento</span><i>6</i></button><button type="button" data-f="crm" aria-pressed="false"><span>CRM y contactos</span><i>4</i></button><button type="button" data-f="doc" aria-pressed="false"><span>Formatos y documentos</span><i>4</i></button></div><p class="res" id="res" aria-live="polite">Elige una opción y resalto dónde lo he hecho.</p></aside>
+<div><section class="linea"><h3>Formación Continua Especializada del SENA</h3><p class="intro">Tres convocatorias seguidas del programa FCE, desde la formulación hasta el cierre documental, en cuatro entidades.</p><div class="conv"><p class="anio"><b>2026</b>Convocatoria completada</p><article class="job"><p class="cuando"><span>Oct 2026</span> <span>a Dic 2026</span></p><div><h4>ADECOPRIA</h4><p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p><ul><li data-t="sena tablero"><span>Controlé las metas de inscripción del proyecto FCE, en convenio con el SENA, con matrices de seguimiento.</span></li><li data-t="limpieza sena tablero"><span>Validé, limpié y transformé las bases de datos para los informes de certificados y novedades.</span></li><li data-t="sena doc"><span>Alisté los formatos del proyecto y cargué los soportes en el aplicativo SEP, interventoría y archivo interno.</span></li></ul></div></article>
+<article class="job"><p class="cuando"><span>Ago 2026</span> <span>a Sep 2026</span></p><div><h4>Grupo AE, Advanced Education de Colombia</h4><p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p><ul><li data-t="sena doc"><span>Estructuré los documentos, formatos y formularios del proyecto FCE de ADECOPRIA durante su etapa de alistamiento, como base para la ejecución.</span></li><li data-t="sena crm auto limpieza"><span>Aporté, junto con el equipo, al diseño del CRM del proyecto: estructura de la información, reglas de validación y automatizaciones internas.</span></li></ul></div></article>
+</div><div class="conv"><p class="anio"><b>2025</b>Formulación e inscripciones</p><article class="job"><p class="cuando"><span>Sep 2025</span> <span>a Nov 2025</span></p><div><h4>Adalid Inmark Colombia</h4><p class="rol">Coordinador de sistemas de información, híbrido</p><ul><li data-t=""><span>Coordiné un equipo de analistas y aseguré la calidad de sus entregables.</span></li><li data-t="crm"><span>Administré cuentas y bases de datos en HubSpot (CRM) para el área de inscripciones.</span></li><li data-t="tablero auto"><span>Desarrollé vistas web para monitorear las inscripciones en tiempo real y formularios con control automático de cupos.</span></li></ul></div></article>
+<article class="job"><p class="cuando"><span>Abr 2025</span> <span>a Ago 2025</span></p><div><h4>Adalid Inmark Colombia</h4><p class="rol">Analista de información, híbrido</p><ul><li data-t="sena doc"><span>Estructuré proyectos de la oferta de formación continua del SENA 2025: elaboré matrices técnicas y realicé el cargue en SECOP II.</span></li><li data-t="tablero"><span>Diseñé encuestas de diagnóstico con tabulación y visualización de resultados en tiempo real.</span></li><li data-t="limpieza crm auto"><span>Depuré y normalicé las bases de datos del CRM con automatización e IA generativa.</span></li></ul></div></article>
+</div><div class="conv"><p class="anio"><b>2024</b>Convocatoria completada</p><article class="job"><p class="cuando"><span>Oct 2024</span> <span>a Abr 2025</span></p><div><h4>Cámara de Comercio Colombo Alemana AHK</h4><p class="rol">Analista de información, remoto</p><ul><li data-t="limpieza crm"><span>Depuré y segmenté las bases de contactos en HubSpot (CRM) para mantener la información actualizada y consistente.</span></li><li data-t="auto tablero"><span>Automaticé los informes diarios y la tabulación de encuestas en Google Sheets.</span></li><li data-t="sena"><span>Administré la plataforma SEP del SENA: capacitadores, cronogramas y participantes.</span></li></ul></div></article>
+</div></section><section class="linea"><h3>Seguridad privada</h3><p class="intro">Información operativa de clientes y personal en campo.</p><article class="job"><p class="cuando"><span>Nov 2025</span> <span>a Oct 2026</span></p><div><h4>Vise Ltda, Grupo Altum</h4><p class="rol">Analista de información, presencial en Bogotá</p><ul><li data-t="limpieza auto"><span>Desarrollé procesos ETL en Python y SQL para extraer, transformar y consolidar en Google Sheets la información operativa de los clientes.</span></li><li data-t="tablero"><span>Diseñé y publiqué tableros (dashboards) en Looker Studio para monitorear KPIs, alertas, personal en campo y cumplimiento.</span></li><li data-t="auto doc"><span>Implementé formularios web con HTML, Apps Script y Google Sheets, con radicación, tickets y trazabilidad documental.</span></li><li data-t=""><span>Apoyé las investigaciones de Gestión de Riesgos con extracción ética de información pública y de redes sociales.</span></li></ul></div></article>
+</section><section class="linea"><h3>Educación superior</h3><p class="intro">Calidad de datos en sistemas académicos.</p><article class="job"><p class="cuando"><span>May 2023</span> <span>a Jul 2024</span></p><div><h4>Corporación Unificada Nacional CUN</h4><p class="rol">Analista de sistemas de información, presencial en Bogotá</p><ul><li data-t="limpieza"><span>Analicé y depuré las bases de los sistemas académicos dentro del proyecto institucional de calidad de datos.</span></li><li data-t="limpieza"><span>Gestioné información académica en SINU y ZOHO para Registro, Control y Programación Académica.</span></li><li data-t="limpieza"><span>Validé los datos del modelo piloto de homologaciones por créditos.</span></li></ul></div></article>
+</section></div></div></div></section>
 
-<section class="s alt" id="perfil">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">En qué puedo aportar</h2><p class="rv">Más de tres años trabajando con datos en educación, proyectos de formación del SENA y seguridad privada.</p></div>
-    <div class="aportes">
-      <article class="aporte rv">
-        <h3>Analista de información</h3>
-        <p>Ordeno, depuro y valido bases de datos para que el área trabaje con una sola versión de la información.</p>
-        <ul><li>Bases de contactos en HubSpot y ZOHO</li><li>Seguimiento de inscritos y certificados</li><li>Gestión documental, informes y control de calidad</li></ul>
-      </article>
-      <article class="aporte rv">
-        <h3>Analista de datos</h3>
-        <p>Construyo procesos que extraen, limpian y consolidan los datos sin que alguien tenga que copiarlos a mano.</p>
-        <ul><li>ETL en Python y SQL</li><li>Automatización con Apps Script y Google Sheets</li><li>Tareas programadas en GitHub Actions</li></ul>
-      </article>
-      <article class="aporte rv">
-        <h3>Analista BI</h3>
-        <p>Llevo los datos a tableros que responden preguntas concretas del negocio y muestran qué cambió.</p>
-        <ul><li>Looker Studio y Power BI</li><li>KPIs, alertas y cumplimiento</li><li>Un tablero web propio, abierto al público</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
+<section class="s" id="proyectos"><div class="w"><h2 class="g">Proyectos</h2>
+<div class="radar"><div><h3>Radar Noticias</h3>
+<p>Un tablero público y gratuito que muestra qué está pasando en Colombia y qué está contratando el Estado. Lo diseñé y lo construyo yo, con apoyo de IA, y lo mejoro a mi ritmo para que cada versión sea más eficiente, estable y confiable.</p>
+<dl class="dec"><dt>Una noticia no se cuenta diez veces</dt><dd>Si varios medios publican lo mismo, el Radar lo agrupa y muestra todas las fuentes.</dd>
+<dt>La calidad se mide</dt><dd>Reviso las reglas contra 1.000 titulares etiquetados y corro pruebas automáticas en cada cambio.</dd>
+<dt>Compara y anticipa</dt><dd>Guarda el histórico diario y pronostica 7 días con el modelo que menos se equivoca.</dd></dl>
+<p class="enl"><a href="radar/" target="_blank" rel="noopener">Abrir el tablero</a><a href="https://github.com/andrespalma1097-debug/radar-noticias-colombia" target="_blank" rel="noopener">Ver el código</a></p></div>
+<figure><a href="radar/" target="_blank" rel="noopener"><img src="radar-tablero.jpg" width="1246" height="700" loading="lazy" alt="Tablero del Radar con los asuntos más frecuentes, cuántos medios cuentan cada noticia y las notas por hora"></a><figcaption>Se abre sin cuenta. <span id="vivo"></span></figcaption></figure></div>
+<ol class="ruta"><li><b>Fuentes</b>Medios verificados, datos.gov.co y SECOP II</li><li><b>Python</b>Extrae, limpia y clasifica cada 30 minutos</li><li><b>Google Sheets</b>Guarda la base, con respaldo diario</li><li><b>Apps Script</b>Entrega los datos al tablero</li><li><b>Tablero web</b>Gráficos, resúmenes, noticias y contratación</li></ol>
+<p class="mas">También construí dos bots de Telegram que responden consultas con datos de Google Sheets, y formularios web con radicación, tickets y control de cupos.</p>
+</div></section>
 
-<section class="s" id="radar">
-  <div class="wrap">
-    <div class="rgrid">
-      <div>
-        <span class="estado-p rv"><i aria-hidden="true"></i>Proyecto propio, en mejora continua</span>
-        <h2 class="rv">Radar Noticias</h2>
-        <p class="rlead rv" style="margin-top:22px">Un tablero público y gratuito para entender cómo está Colombia: <b>lee medios verificados, junta las notas que cuentan lo mismo</b> y las ordena por tema, departamento y gravedad, al lado de la contratación pública de SECOP II.</p>
-        <div class="cifras rv">
-          <div><b data-n="81000" data-s="+">81.000+</b><span>notas analizadas desde octubre de 2026</span></div>
-          <div><b data-n="125">125</b><span>medios en un solo día</span></div>
-          <div><b data-n="30" data-s=" min">30 min</b><span>entre actualizaciones</span></div>
-          <div><b data-n="1000">1.000</b><span>titulares para medir calidad</span></div>
-        </div>
-        <ul class="lista rv">
-          <li><b>Una noticia, no diez.</b> Si varios medios cuentan lo mismo, el radar lo muestra una sola vez con todas sus fuentes, para no inflar las cifras.</li>
-          <li><b>ETL en Python</b> que corre solo en GitHub Actions y deja los datos limpios en Google Sheets.</li>
-          <li><b>Motor de hechos con reglas propias</b>, sin IA de pago, y la cifra oficial de la Policía Nacional aparte de la prensa.</li>
-          <li><b>Histórico diario y pronóstico a 7 días</b> del volumen de noticias: prueba tres modelos y usa el que menos se equivoca.</li>
-          <li><b>SECOP II en vivo</b>, con filtros, gráficos y descarga en CSV de los procesos que reciben ofertas.</li>
-          <li><b>Pruebas automáticas</b> en cada cambio del código y un banco de 1.000 titulares etiquetados.</li>
-        </ul>
-        <div class="rcta rv">
-          <a class="btn p" href="https://andrespalma1097-debug.github.io/radar/" target="_blank" rel="noopener">Ver el tablero</a>
-          <a class="btn" href="https://github.com/andrespalma1097-debug/radar-noticias-colombia" target="_blank" rel="noopener">Ver el código</a>
-        </div>
-<p class="nota rv">Lo sigo trabajando a mi ritmo para que cada versión sea más eficiente, estable y confiable. Cifras a diciembre de 2026; las del momento están en el tablero.</p>
-      </div>
-      <div class="tubo rv">
-        <h3>Recorrido de los datos</h3>
-        <ol class="pasos">
-          <span class="dato" aria-hidden="true"></span><span class="dato d2" aria-hidden="true"></span><span class="dato d3" aria-hidden="true"></span>
-          <li><i>1</i><div><b>Medios y datos abiertos</b><span>Fuentes RSS, Google Noticias y datos.gov.co</span></div></li>
-          <li><i>2</i><div><b>Python en GitHub Actions</b><span>Limpieza, clasificación y conversión en hechos</span></div></li>
-          <li><i>3</i><div><b>Google Sheets</b><span>Base viva con respaldo diario</span></div></li>
-          <li><i>4</i><div><b>Apps Script</b><span>API con caché y respaldos</span></div></li>
-          <li><i>5</i><div><b>Tablero web</b><span>Gráficos, resúmenes, noticias y SECOP</span></div></li>
-        </ol>
-      </div>
-    </div>
-
-    <figure class="captura rv">
-      <a href="https://andrespalma1097-debug.github.io/radar/" target="_blank" rel="noopener"><img src="radar-tablero.jpg" width="1246" height="700" loading="lazy" alt="Tablero del Radar Noticias con los asuntos más frecuentes, cuántos medios cuentan cada noticia y las notas por hora"></a>
-      <figcaption>El tablero el 22 de diciembre de 2026. Es de acceso libre: se abre sin cuenta.</figcaption>
-    </figure>
-
-    <div class="otros">
-      <h3 class="rv">También construí</h3>
-      <div class="otro rv"><b>Bots de Telegram</b><p>Dos bots que responden consultas con datos de Google Sheets y funcionan solos desde Render.</p><small>Python, Telegram, Google Sheets</small></div>
-      <div class="otro rv"><b>Formularios con trazabilidad</b><p>Formularios web sobre Google Sheets con radicación, tickets, control de cupos y validación de datos.</p><small>Apps Script, HTML, JavaScript</small></div>
-      <div class="otro rv"><b>Esta hoja de vida</b><p>Sitio en GitHub Pages con modo claro y oscuro, mapa y datos en vivo de GitHub.</p><small>HTML, CSS, JavaScript, Leaflet</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="s alt" id="sistemas">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">Proyecto FCE ADECOPRIA</h2><p class="rv">Alistamiento y ejecución, agosto a diciembre de 2026.</p></div>
-    <div class="caso">
-      <div>
-        <p class="rlead rv">Acompañé el proyecto FCE (Formación Continua Especializada) de ADECOPRIA, en convenio con el SENA, <b>desde el alistamiento hasta la ejecución</b>: primero con Grupo AE y después directamente con ADECOPRIA.</p>
-        <h3 class="rv">Alistamiento, con Grupo AE</h3>
-        <ul class="lista rv">
-          <li><b>Documentos, formatos y formularios:</b> estructuré los que sirvieron de base para la ejecución.</li>
-          <li><b>CRM del proyecto:</b> aporté al diseño, la estructura de la información, las reglas de validación y las automatizaciones internas.</li>
-        </ul>
-        <h3 class="rv">Ejecución, con ADECOPRIA</h3>
-        <p class="rv">Trabajé en los cuatro frentes que muestra el recuadro: metas, datos, formatos y soportes.</p>
-        <p class="nota rv">El CRM fue un trabajo de equipo y aquí cuento solo mi parte. Por confidencialidad no publico el nombre de la plataforma, pantallas ni datos del proyecto.</p>
-      </div>
-      <ol class="ruta rv" aria-label="Recorrido de la información en el proyecto">
-        <li><b>Metas</b><span>Avance de inscripciones con matrices de seguimiento</span></li>
-        <li><b>Datos</b><span>Limpieza, transformación e informes de certificados y novedades</span></li>
-        <li><b>Formatos</b><span>Internos y oficiales para la ejecución</span></li>
-        <li><b>Soportes</b><span>Aplicativo SEP, interventoría y archivo interno</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="trayectoria">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">Trayectoria</h2><p class="rv">Sector educativo y seguridad privada, siempre del lado de los datos.</p></div>
-    <div class="tl" id="tl">
-      <span class="avance" aria-hidden="true"></span>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Oct 2026</b>a Dic 2026</div>
-        <div class="cuerpo">
-          <h3>ADECOPRIA</h3>
-          <p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p>
-          <ul>
-            <li>Controlé las metas de inscripción del proyecto FCE, en convenio con el SENA, con matrices de seguimiento.</li>
-            <li>Validé, limpié y transformé las bases de datos para los informes de certificados y novedades.</li>
-            <li>Alisté los formatos del proyecto y cargué los soportes en el aplicativo SEP, interventoría y archivo interno.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Ago 2026</b>a Sep 2026</div>
-        <div class="cuerpo">
-          <h3>Grupo AE, Advanced Education de Colombia</h3>
-          <p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p>
-          <ul>
-            <li>Estructuré los documentos, formatos y formularios del proyecto FCE de ADECOPRIA durante su etapa de alistamiento, como base para la ejecución.</li>
-            <li>Aporté, junto con el equipo, al diseño del CRM del proyecto: estructura de la información, reglas de validación y automatizaciones internas.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Nov 2025</b>a Oct 2026</div>
-        <div class="cuerpo">
-          <h3>Vise Ltda, Grupo Altum</h3>
-          <p class="rol">Analista de información, presencial en Bogotá</p>
-          <ul>
-            <li>Desarrollé procesos ETL en Python y SQL para extraer, transformar y consolidar en Google Sheets la información operativa de los clientes.</li>
-            <li>Diseñé y publiqué tableros (dashboards) en Looker Studio y Power BI para monitorear KPIs, alertas, personal en campo y cumplimiento.</li>
-            <li>Implementé formularios web con HTML, Apps Script y Google Sheets, con radicación, tickets y trazabilidad documental.</li>
-            <li>Apoyé las investigaciones de Gestión de Riesgos con extracción ética de información pública y de redes sociales.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Sep 2025</b>a Nov 2025</div>
-        <div class="cuerpo">
-          <h3>Adalid Inmark Colombia</h3>
-          <p class="rol">Coordinador de sistemas de información, híbrido</p>
-          <ul>
-            <li>Coordiné un equipo de analistas y aseguré la calidad de sus entregables.</li>
-            <li>Administré cuentas y bases de datos en HubSpot (CRM) para el área de inscripciones.</li>
-            <li>Desarrollé vistas web para monitorear las inscripciones en tiempo real y formularios con control automático de cupos.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Abr 2025</b>a Ago 2025</div>
-        <div class="cuerpo">
-          <h3>Adalid Inmark Colombia</h3>
-          <p class="rol">Analista de información, híbrido</p>
-          <ul>
-            <li>Estructuré proyectos de la oferta de formación continua del SENA 2025: elaboré matrices técnicas y realicé el cargue en SECOP II.</li>
-            <li>Diseñé encuestas de diagnóstico con tabulación y visualización de resultados en tiempo real.</li>
-            <li>Depuré y normalicé las bases de datos del CRM con automatización e IA generativa.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>Oct 2024</b>a Abr 2025</div>
-        <div class="cuerpo">
-          <h3>Cámara de Comercio Colombo Alemana AHK</h3>
-          <p class="rol">Analista de información, remoto</p>
-          <ul>
-            <li>Depuré y segmenté las bases de contactos en HubSpot (CRM) para mantener la información actualizada y consistente.</li>
-            <li>Automaticé los informes diarios y la tabulación de encuestas en Google Sheets.</li>
-            <li>Administré la plataforma SEP del SENA: capacitadores, cronogramas y participantes.</li>
-          </ul>
-        </div>
-      </article>
-      <article class="it">
-        <span class="nodo" aria-hidden="true"></span>
-        <div class="fecha"><b>May 2023</b>a Jul 2024</div>
-        <div class="cuerpo">
-          <h3>Corporación Unificada Nacional CUN</h3>
-          <p class="rol">Analista de sistemas de información, presencial en Bogotá</p>
-          <ul>
-            <li>Analicé y depuré las bases de los sistemas académicos dentro del proyecto institucional de calidad de datos.</li>
-            <li>Gestioné información académica en SINU y ZOHO para Registro, Control y Programación Académica.</li>
-            <li>Validé los datos del modelo piloto de homologaciones por créditos.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="s alt" id="herramientas">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">Herramientas</h2><p class="rv">Con qué trabajo y qué he construido con cada herramienta. Donde dice "con apoyo de IA", la desarrollo con IA y entiendo el resultado.</p></div>
-    <div class="rv" style="overflow-x:auto">
-    <table class="matriz">
-      <thead><tr><th scope="col">Herramienta</th><th scope="col">Lo que he hecho con ella</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Excel avanzado y Google Sheets</th><td>Los manejo sin apoyo externo; con ellos automaticé informes diarios y la tabulación de encuestas.</td></tr>
-        <tr><th scope="row">Looker Studio y Power BI</th><td>Tableros publicados para seguir KPIs, alertas, personal en campo y cumplimiento.</td></tr>
-        <tr><th scope="row">Python y SQL</th><td>Procesos ETL en uso real, incluido el del Radar que corre solo en GitHub Actions. <span class="ia">Con apoyo de IA</span></td></tr>
-        <tr><th scope="row">Google Apps Script</th><td>Formularios con radicación, tickets y control de cupos, y una API con sesión y respaldos. <span class="ia">Con apoyo de IA</span></td></tr>
-        <tr><th scope="row">GitHub y GitHub Actions</th><td>Control de versiones y tareas programadas que ejecutan el Radar cada 30 minutos.</td></tr>
-        <tr><th scope="row">CRM y LMS</th><td>Diseño, validaciones y automatizaciones de un CRM en equipo; seguimiento de inscritos y trabajo con reportes descargados del LMS.</td></tr>
-        <tr><th scope="row">HubSpot, ZOHO, SINU, SEP y SECOP II</th><td>Depuración de bases de contactos, gestión académica, cargue documental y cargue de proyectos.</td></tr>
-        <tr><th scope="row">IA generativa</th><td>La uso sin apoyo externo para escribir código, limpiar datos y automatizar tareas.</td></tr>
-        <tr><th scope="row">Extracción ética de información</th><td>Información pública y de redes sociales para investigaciones de riesgos. <span class="ia">Con apoyo de IA</span></td></tr>
-        <tr><th scope="row">Bots de Telegram</th><td>Dos bots que responden consultas con datos de Google Sheets, desplegados en Render. <span class="ia">Con apoyo de IA</span></td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="mapa">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">Dónde he trabajado</h2><p class="rv">Sedes en Bogotá de las empresas de mi trayectoria.</p></div>
-    <div id="map" class="rv" role="img" aria-label="Mapa de Bogotá con las sedes donde he trabajado"></div>
-    <div class="mleg">
-      <span><i style="--c:#0b8a74"></i>Vise Ltda, Calle 6D # 4-42, centro</span>
-      <span><i style="--c:#7c4ddb"></i>Adalid Inmark, Chapinero</span>
-      <span><i style="--c:#2f4be0"></i>CUN Sede A, Calle 12B # 4-79, La Candelaria</span>
-      <span><i class="r"></i>ADECOPRIA, Grupo AE y AHK Colombia, trabajo remoto</span>
-    </div>
-  </div>
-</section>
-
-<section class="s alt" id="formacion">
-  <div class="wrap">
-    <div class="sh"><h2 class="rv">Formación</h2></div>
-    <div class="fgrid">
-      <div class="form rv"><small>SENA, 2019</small><b>Tecnólogo en Gestión Administrativa</b><p>Bogotá D.C.</p></div>
-      <div class="form rv"><small>Cursos</small>
-        <ul>
-          <li>Power BI para Análisis de Datos<span>CUN, 2024</span></li>
-          <li>Excel Avanzado<span>CUN, 2024</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contacto" id="contacto">
-  <div class="wrap">
-    <p class="cgrande rv">¿Buscas un analista para tu equipo? Conversemos.</p>
-    <button class="correo rv" type="button" id="copiar">andrespalma1097@gmail.com <small>Copiar</small></button>
-    <div class="canales rv">
-      <a class="btn p" href="https://wa.me/573009055602" target="_blank" rel="noopener">WhatsApp 300 905 5602</a>
-      <a class="btn" href="mailto:andrespalma1097@gmail.com">Escribir correo</a>
-      <a class="btn" href="https://www.linkedin.com/in/mauricio-andres-palma-mesa-810784176/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/andrespalma1097-debug" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="hoja-de-vida.pdf" target="_blank" rel="noopener" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a>
-    </div>
-  </div>
-</section>
+<section class="s" id="herramientas"><div class="w"><h2 class="g">Herramientas y formación</h2>
+<div class="her"><div>
+<div class="niv"><h3>Las manejo por mi cuenta</h3><p>Excel avanzado, Google Sheets, Looker Studio, GitHub, IA generativa, HubSpot, ZOHO, SINU, SEP y SECOP II</p></div>
+<div class="niv"><h3>Las uso con apoyo de IA y entiendo el resultado</h3><p>Python, SQL, Google Apps Script, bots de Telegram y extracción ética de información pública</p></div>
+<div class="niv"><h3>Nivel básico</h3><p>Power BI</p></div></div>
+<div class="forma"><h3>Formación</h3><ul><li>Tecnólogo en Gestión Administrativa<small>SENA, 2019</small></li><li>Power BI para Análisis de Datos<small>Curso, CUN, 2024</small></li><li>Excel Avanzado<small>Curso, CUN, 2024</small></li></ul></div></div></div></section>
 </main>
-
-<footer><div class="wrap"><span>Mauricio Andrés Palma Mesa, Bogotá D.C.</span><span>Hecha con HTML, CSS y JavaScript</span></div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<div class="fin" id="contacto"><div class="w"><h2 class="g">¿Buscas un analista? Hablemos.</h2>
+<div class="cta"><a class="bt" href="https://wa.me/573009055602" target="_blank" rel="noopener">WhatsApp 300 905 5602</a><a class="t" href="mailto:andrespalma1097@gmail.com">andrespalma1097@gmail.com</a><a class="t" href="https://www.linkedin.com/in/mauricio-andres-palma-mesa-810784176/" target="_blank" rel="noopener">LinkedIn</a><a class="t" href="https://github.com/andrespalma1097-debug" target="_blank" rel="noopener">GitHub</a><a class="t" href="hoja-de-vida.pdf" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a></div>
+<footer>Mauricio Andrés Palma Mesa, Bogotá D.C.</footer></div></div>
 <script>
-(function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 2200); }
-
-  /* tema */
-  var mapaListo = null;
-  $('#tema').addEventListener('click', function () {
-    var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', n);
-    try { localStorage.setItem('hv_tema', n); } catch (e) {}
-  });
-
-  /* barra y menú */
-  var bar = $('#bar'), mnav = $('#mnav'), ham = $('#ham');
-  function cerrarMenu() { mnav.classList.remove('on'); ham.setAttribute('aria-expanded', 'false'); }
-  ham.addEventListener('click', function () { var on = mnav.classList.toggle('on'); ham.setAttribute('aria-expanded', on ? 'true' : 'false'); });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
-    var id = a.getAttribute('href').slice(1), d = id ? document.getElementById(id) : null;
-    if (!d) return;
-    e.preventDefault(); cerrarMenu();
-    d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  });
-  var secciones = ['perfil', 'radar', 'sistemas', 'trayectoria', 'herramientas', 'mapa', 'formacion', 'contacto'].map(function (i) { return document.getElementById(i); });
-  var links = $$('.links a');
-  function alDesplazar() {
-    bar.classList.toggle('on', window.scrollY > 20);
-    var y = window.scrollY + window.innerHeight * 0.4, act = -1;
-    secciones.forEach(function (s, i) { if (s.offsetTop <= y) act = i; });
-    links.forEach(function (l, i) { l.classList.toggle('act', i === act); });
-    var tl = $('#tl');
-    if (tl) {
-      var r = tl.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
-      tl.style.setProperty('--p', p.toFixed(3));
-      $$('.it', tl).forEach(function (it) { if (it.getBoundingClientRect().top < vh * 0.6) it.classList.add('vis'); });
-    }
-  }
-  window.addEventListener('scroll', alDesplazar, { passive: true });
-  alDesplazar();
-
-  /* aparición */
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    $$('.rv').forEach(function (e) { io.observe(e); });
-  } else { $$('.rv').forEach(function (e) { e.classList.add('vis'); }); }
-
-  /* correo */
-  $('#copiar').addEventListener('click', function () {
-    var c = 'andrespalma1097@gmail.com';
-    if (navigator.clipboard) navigator.clipboard.writeText(c).then(function () { toast('Correo copiado'); }, function () { toast(c); });
-    else toast(c);
-  });
-
-  /* GitHub en vivo */
-  (function () {
-    var u = 'andrespalma1097-debug', r = 'radar-noticias-colombia', el = $('#ghVivo');
-    function hace(f) {
-      var d = Math.floor((Date.now() - new Date(f).getTime()) / 86400000);
-      return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : 'hace ' + d + ' días';
-    }
-    Promise.all([
-      fetch('https://api.github.com/repos/' + u + '/' + r).then(function (x) { return x.ok ? x.json() : null; }),
-      fetch('https://api.github.com/repos/' + u + '/' + r + '/commits?per_page=1').then(function (x) {
-        if (!x.ok) return null;
-        var l = x.headers.get('Link') || '', m = l.match(/[?&]page=(\d+)>;\s*rel="last"/);
-        return m ? +m[1] : 1;
-      })
-    ]).then(function (v) {
-      var repo = v[0], n = v[1];
-      if (!repo) return;
-      el.innerHTML = 'Radar Noticias en GitHub: <b>' + (n ? n + ' commits' : 'activo') + '</b>, último cambio <b>' + hace(repo.pushed_at) + '</b>';
-    }).catch(function () {});
-  })();
-
-  /* mapa */
-  function iniciarMapa() {
-    if (!window.L || mapaListo) return;
-    var el = $('#map'); if (!el) return;
-    var m = L.map(el, { scrollWheelZoom: false, attributionControl: true, zoomControl: true });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(m);
-    var sedes = [
-      { n: 'Vise Ltda', d: 'Calle 6D # 4-42, centro', ll: [4.5933, -74.0727], c: '#0b8a74', p: 'Nov 2025 a Oct 2026' },
-      { n: 'Adalid Inmark Colombia', d: 'Chapinero', ll: [4.6598, -74.0558], c: '#7c4ddb', p: 'Abr a Nov 2025' },
-      { n: 'CUN Sede A', d: 'Calle 12B # 4-79, La Candelaria', ll: [4.5989, -74.0709], c: '#2f4be0', p: 'May 2023 a Jul 2024' }
-    ];
-    var b = [];
-    sedes.forEach(function (s) {
-      var ic = L.divIcon({ className: '', html: '<div class="pin" style="--c:' + s.c + '"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
-      L.marker(s.ll, { icon: ic, title: s.n }).addTo(m).bindPopup('<b>' + s.n + '</b><br>' + s.d + '<br><small>' + s.p + '</small>');
-      b.push(s.ll);
-    });
-    m.fitBounds(b, { padding: [70, 70], maxZoom: 14 });
-    mapaListo = m;
-  }
-  if ('IntersectionObserver' in window) {
-    var mo = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { var t = setInterval(function () { if (window.L) { clearInterval(t); iniciarMapa(); } }, 120); mo.disconnect(); }
-    }, { rootMargin: '300px' });
-    mo.observe($('#map'));
-  } else { window.addEventListener('load', iniciarMapa); }
-
-  /* motor de hechos */
-  var EJ = [
-    { t: 'Capturan a 3 personas por hurto de motocicletas en Cali', tipo: ['Capturan', 'Captura'], cifra: ['3 personas', '3 personas'], lugar: ['Cali', 'Valle del Cauca'] },
-    { t: 'Incautan 2.250 kilos de cocaína en el puerto de Buenaventura', tipo: ['Incautan', 'Incautación'], cifra: ['2.250 kilos', '2.250 kilos'], lugar: ['Buenaventura', 'Valle del Cauca'] },
-    { t: 'Gobierno anuncia nueva política de seguridad para las regiones', no: true },
-    { t: 'Sismo de magnitud 4,8 sacude a Santander y se siente en Bogotá', tipo: ['Sismo', 'Sismo'], cifra: ['magnitud 4,8', 'Magnitud 4,8'], lugar: ['Santander', 'Santander'] },
-    { t: 'Rescatan a 14 tortugas que eran comercializadas en Córdoba', tipo: ['Rescatan', 'Especies rescatadas'], cifra: ['14 tortugas', '14 animales'], lugar: ['Córdoba', 'Córdoba'] },
-    { t: 'Alerta roja por creciente del río Magdalena en el Huila', tipo: ['Alerta roja', 'Alerta o calamidad'], cifra: null, lugar: ['Huila', 'Huila'] }
-  ];
-  var motor = $('#motor'), tit = $('#titular'), est = $('#estado'), tabla = $('#tabla'), cont = $('#contador');
-  var O = { tipo: $('#oTipo'), cifra: $('#oCifra'), lugar: $('#oLugar') };
-  var idx = 0, pausado = false, visible = true, gen = 0;
-
-  function esperar(ms) {
-    return new Promise(function (ok) {
-      var t0 = null, rest = ms;
-      function paso(ts) {
-        if (t0 === null) t0 = ts;
-        if (pausado || !visible || document.hidden) { t0 = ts; return requestAnimationFrame(paso); }
-        rest -= ts - t0; t0 = ts;
-        if (rest <= 0) ok(); else requestAnimationFrame(paso);
-      }
-      requestAnimationFrame(paso);
-    });
-  }
-  function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  function marcar(e) {
-    var t = e.t, partes = [];
-    ['tipo', 'cifra', 'lugar'].forEach(function (k) {
-      if (!e[k]) return;
-      var i = t.indexOf(e[k][0]);
-      if (i >= 0) partes.push({ i: i, f: i + e[k][0].length, k: k });
-    });
-    partes.sort(function (a, b) { return a.i - b.i; });
-    var h = '', p = 0;
-    partes.forEach(function (q) { h += esc(t.slice(p, q.i)) + '<span class="tk" data-k="' + q.k + '">' + esc(t.slice(q.i, q.f)) + '</span>'; p = q.f; });
-    return h + esc(t.slice(p));
-  }
-  function limpiarSalida() {
-    Object.keys(O).forEach(function (k) { O[k].innerHTML = '&nbsp;'; O[k].parentNode.classList.remove('on'); });
-  }
-  function volar(k, valor) {
-    var src = $('.tk[data-k="' + k + '"]', tit), dst = O[k];
-    var fin = function () { dst.textContent = valor; dst.parentNode.classList.add('on'); };
-    if (!src || reduce || !motor.animate) { fin(); return Promise.resolve(); }
-    var mr = motor.getBoundingClientRect(), a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
-    var f = document.createElement('span');
-    f.className = 'vuela'; f.textContent = src.textContent;
-    f.style.background = getComputedStyle(src).getPropertyValue('--c');
-    f.style.left = (a.left - mr.left) + 'px'; f.style.top = (a.top - mr.top) + 'px';
-    motor.appendChild(f);
-    var dx = b.left - a.left, dy = b.top - a.top;
-    var an = f.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.92)', opacity: .9 }], { duration: 650, easing: 'cubic-bezier(.5,0,.2,1)' });
-    return new Promise(function (ok) { an.onfinish = function () { f.remove(); fin(); ok(); }; });
-  }
-  function registrar(e) {
-    var v = $('#vacia'); if (v) v.remove();
-    var f = document.createElement('div');
-    f.className = 'fila nueva';
-    f.innerHTML = '<span>' + esc(e.tipo[1]) + '</span><span>' + esc(e.cifra ? e.cifra[1] : 'Sin cifra') + '</span><span>' + esc(e.lugar[1]) + '</span>';
-    var cab = $('.cab', tabla);
-    cab.insertAdjacentElement('afterend', f);
-    var filas = $$('.fila:not(.cab)', tabla);
-    if (filas.length > 3) filas[filas.length - 1].remove();
-  }
-  async function ciclo(g) {
-    while (g === gen) {
-      var e = EJ[idx];
-      cont.textContent = (idx + 1) + ' de ' + EJ.length;
-      limpiarSalida();
-      est.className = 'estado'; est.textContent = 'Leyendo titular';
-      if (reduce) { tit.innerHTML = marcar(e); }
-      else {
-        tit.innerHTML = '<span id="tx"></span><span class="cur"></span>';
-        var tx = $('#tx');
-        for (var i = 1; i <= e.t.length; i++) { if (g !== gen) return; tx.textContent = e.t.slice(0, i); await esperar(24); }
-        await esperar(350);
-        tit.innerHTML = marcar(e);
-      }
-      if (e.no) {
-        est.className = 'estado no'; est.textContent = 'Descartado: no reporta un hecho que se pueda contar';
-        await esperar(2600);
-      } else {
-        est.textContent = 'Aplicando reglas';
-        var tks = $$('.tk', tit);
-        for (var j = 0; j < tks.length; j++) { tks[j].classList.add('on'); await esperar(260); }
-        await esperar(300);
-        await volar('tipo', e.tipo[1]);
-        if (e.cifra) await volar('cifra', e.cifra[1]); else { O.cifra.textContent = 'Sin cifra'; O.cifra.parentNode.classList.add('on'); }
-        await volar('lugar', e.lugar[1]);
-        est.className = 'estado ok'; est.textContent = 'Hecho registrado';
-        registrar(e);
-        await esperar(2200);
-      }
-      idx = (idx + 1) % EJ.length;
-    }
-  }
-  $('#pausa').addEventListener('click', function () { pausado = !pausado; this.textContent = pausado ? 'Continuar' : 'Pausar'; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(motor);
-  setTimeout(function () { ciclo(gen); }, reduce ? 0 : 900);
+(function(){
+var D={"desde":"2026-10-11","hasta":"2026-12-20","temas":{"Bienestar":[128,112,204,189,200,186,123,120,210,172,192,212,187,118,135,201,224,193,203,168,162,122,101,194,219,212,198,141,99,223,189,189,189,220,130,191,141,228,225,197,190,138,155,193,200,180,220,198,142,137,268,234,282,288,244,204,201,325,236,364,338,340,192,175,310,301,313,310,305,172,185],"Ciencia y ambiente":[63,47,100,74,80,86,40,34,71,57,97,71,75,67,40,82,98,63,65,115,56,31,63,135,85,90,77,55,47,83,105,57,64,80,41,45,38,90,87,84,88,64,70,86,71,68,87,73,46,66,88,76,83,119,115,78,90,108,55,105,96,127,70,78,114,95,115,100,109,83,80],"Cultura y vida":[112,81,142,150,137,155,101,121,124,128,129,143,129,90,90,148,104,133,114,146,67,95,89,143,131,122,181,135,114,123,174,133,125,199,143,138,93,171,144,185,174,148,114,145,163,156,116,194,104,105,169,169,179,240,210,164,186,213,162,262,232,244,166,160,199,207,213,183,239,190,174],"Economía":[92,96,173,183,181,168,127,95,228,222,182,183,161,97,96,198,204,213,200,265,122,94,110,180,232,191,211,129,90,283,250,224,230,232,111,133,150,260,275,226,251,126,129,232,218,210,217,206,120,130,276,248,291,321,336,216,202,351,167,356,312,362,160,188,343,371,359,290,305,196,169],"Estado y poder":[79,107,186,163,162,153,76,99,177,184,196,184,137,95,101,170,172,177,182,217,93,75,107,192,227,175,144,104,75,183,151,189,168,162,114,94,74,197,204,172,162,67,92,176,189,173,175,162,104,133,208,240,235,238,245,182,171,253,105,278,263,245,147,147,211,252,302,269,253,194,135],"Mundo":[33,45,59,74,48,58,34,26,36,49,30,65,61,26,35,69,63,55,54,67,38,21,22,57,56,50,49,31,27,50,35,58,57,55,24,28,22,68,71,58,42,19,25,44,47,65,38,54,36,32,65,55,68,63,59,32,51,88,51,92,46,73,50,54,112,143,99,77,84,35,57],"Otros temas":[26,36,42,43,24,33,27,18,49,36,47,44,49,40,29,47,51,36,71,94,69,54,50,52,64,43,60,29,33,42,32,51,55,69,32,30,47,49,42,52,62,22,35,60,67,75,67,79,34,49,72,71,89,87,98,85,106,174,99,123,114,96,78,104,104,104,145,141,104,65,102],"Seguridad y paz":[150,171,207,202,176,178,155,106,196,206,173,192,195,118,103,240,238,187,183,175,129,167,174,200,238,192,155,160,144,219,201,272,251,206,179,173,185,244,202,244,221,157,197,272,317,236,223,228,137,153,247,219,352,323,273,230,220,318,217,424,337,330,294,328,396,338,292,283,258,215,256]}},$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var nf=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')};
+$('#tema').onclick=function(){var r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('hv_tema',n)}catch(e){}};
+/* gráfico */
+var T=Object.keys(D.temas),N=D.temas[T[0]].length,ini=new Date(D.desde+'T12:00:00Z'),caja=$('#barras'),lee=$('#lee'),act='',bs=[],v=[],pos=-1;
+D.todo=D.temas[T[0]].map(function(_,i){return T.reduce(function(a,t){return a+D.temas[t][i]},0)});
+var DI=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function f(i){var d=new Date(ini.getTime()+i*864e5);return DI[d.getUTCDay()]+' '+d.getUTCDate()+' de '+ME[d.getUTCMonth()]}
+var sum=function(a){return a.reduce(function(x,y){return x+y},0)};
+for(var i=0;i<N;i++){var b=document.createElement('i');caja.appendChild(b);bs.push(b)}
+function resumen(){var m=Math.max.apply(null,v),p=v.indexOf(m),u=sum(v.slice(-7)),a=sum(v.slice(-14,-7)),c=Math.round((u-a)/a*100);
+lee.innerHTML='<b>'+nf(sum(v))+' notas</b> en '+N+' días'+(act?' sobre '+act.toLowerCase():'')+'. El día con más fue el '+f(p)+', con '+nf(m)+'. La última semana '+(c===0?'se mantuvo igual que':(c>0?'subió ':'bajó ')+Math.abs(c)+' % frente a')+' la anterior.'}
+function pinta(t){act=t;v=t?D.temas[t]:D.todo;var m=Math.max.apply(null,v),p=v.indexOf(m);bs.forEach(function(b,i){b.style.setProperty('--h',(v[i]/m*100).toFixed(1)+'%');b.className=i===p?'pico':''});
+$$('#temas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});caja.setAttribute('aria-label','Notas por día'+(t?', '+t:', todos los temas')+'. Usa las flechas para leer cada día.');pos=-1;resumen()}
+function dia(i){bs.forEach(function(b,k){b.classList.toggle('on',k===i)});pos=i;if(i<0)return resumen();lee.innerHTML='<b>'+nf(v[i])+' notas</b> el '+f(i)+(act?' sobre '+act.toLowerCase():'')+'.'}
+['' ].concat(T).forEach(function(t){var b=document.createElement('button');b.type='button';b.dataset.t=t;b.textContent=t||'Todos los temas';b.onclick=function(){pinta(t)};$('#temas').appendChild(b)});
+function toca(e){var r=caja.getBoundingClientRect();dia(Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N))))}
+caja.addEventListener('pointermove',toca);caja.addEventListener('pointerdown',toca);caja.addEventListener('pointerleave',function(){dia(-1)});caja.addEventListener('blur',function(){dia(-1)});
+caja.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();dia(pos<0?(k>0?0:N-1):Math.max(0,Math.min(N-1,pos+k)))});
+pinta('');
+/* filtro de experiencia */
+var ex=$('#exp'),res=$('#res'),base=res.textContent;
+$$('#filtro button').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true',k=b.dataset.f;
+$$('#filtro button').forEach(function(x){x.setAttribute('aria-pressed',x===b&&on)});ex.classList.toggle('f',on);var n=0,c=0;
+$$('.job').forEach(function(j){var h=0;[].forEach.call(j.querySelectorAll('li'),function(l){var s=on&&l.dataset.t.split(' ').indexOf(k)>=0;l.classList.toggle('si',s);if(s)h++});n+=h;if(h)c++});
+res.textContent=on?n+' funciones en '+c+(c===1?' cargo':' cargos')+', resaltadas en la lista. Toca de nuevo para quitar el filtro.':base;
+if(on&&innerWidth<1000){var p=$('.job li.si');if(p)p.closest('.job').scrollIntoView({block:'start'})}}});
+/* GitHub en vivo */
+var A='https://api.github.com/repos/andrespalma1097-debug/radar-noticias-colombia/commits?per_page=1';
+fetch(A).then(function(x){if(!x.ok)return;var m=(x.headers.get('Link')||'').match(/[?&]page=(\d+)>;\s*rel="last"/);return x.json().then(function(j){var d=Math.floor((Date.now()-new Date(j[0].commit.committer.date))/864e5);
+$('#vivo').textContent='El código lleva '+(m?m[1]:1)+' cambios publicados; el último, '+(d<=0?'hoy':d===1?'ayer':'hace '+d+' días')+'.'})}).catch(function(){});
 })();
 </script>
 </body>
