@@ -3,8 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Mauricio Andrés Palma Mesa, analista de datos y automatización de procesos en Bogotá. Python, SQL, Apps Script, Looker Studio y Power BI.">
-<title>Mauricio Andrés Palma Mesa · Analista de Datos y Automatización</title>
+<meta name="description" content="Analista de información, datos y BI en Bogotá. Python, SQL, Apps Script, Looker Studio y Power BI; bases de datos, CRM, LMS y tableros en educación, proyectos SENA y seguridad privada.">
+<link rel="canonical" href="https://andrespalma1097-debug.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://andrespalma1097-debug.github.io/">
+<meta property="og:title" content="Mauricio Andrés Palma Mesa · Analista de información, datos y BI">
+<meta property="og:description" content="Analista de información, datos y BI en Bogotá. Python, SQL, Apps Script, Looker Studio y Power BI; bases de datos, CRM, LMS y tableros en educación, proyectos SENA y seguridad privada.">
+<meta property="og:image" content="https://andrespalma1097-debug.github.io/radar-tablero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mauricio Andrés Palma Mesa · Analista de información, datos y BI</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1b2d'/%3E%3Ctext x='16' y='21.5' font-family='Arial' font-weight='700' font-size='13' text-anchor='middle' fill='%23ffffff'%3EMP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
@@ -212,6 +220,31 @@ h2{font-weight:800;font-stretch:var(--wide);font-size:clamp(2rem,4.2vw,3.4rem);l
 .mleg i{width:12px;height:12px;border-radius:50%;background:var(--c);}
 .mleg i.r{background:none;border:2px dashed var(--mute);}
 
+/* perfil, captura y caso */
+.dispo{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:15.5px;font-weight:600;}
+.dispo i{width:10px;height:10px;border-radius:50%;background:#1fb57a;}
+.dispo+.cta{margin-top:18px;}
+.aportes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.aporte{border-top:2px solid var(--ink);padding-top:18px;}
+.aporte h3{font-size:clamp(1.25rem,2vw,1.55rem);font-weight:750;font-stretch:108%;line-height:1.2;}
+.aporte p{color:var(--ink2);margin:10px 0 16px;}
+.aporte ul{list-style:none;}
+.aporte li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px;}
+.captura{margin-top:64px;}
+.captura a{display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);}
+.captura img{width:100%;height:auto;}
+.captura figcaption{margin-top:12px;font-size:14.5px;color:var(--mute);}
+.caso{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:start;}
+.caso h3{font-size:18px;font-weight:700;margin:30px 0 14px;}
+.caso .nota{margin-top:24px;}
+.ruta{list-style:none;background:var(--panel);color:var(--panelink);border-radius:20px;padding:12px 26px;box-shadow:var(--shadow);}
+.ruta li{padding:17px 0 17px 30px;position:relative;}
+.ruta li+li{border-top:1px solid var(--panelline);}
+.ruta li::before{content:"";position:absolute;left:0;top:25px;width:12px;height:12px;border-radius:50%;background:#a9b8ff;z-index:1;}
+.ruta li:not(:last-child)::after{content:"";position:absolute;left:5px;top:37px;bottom:-26px;width:2px;background:var(--panelline);}
+.ruta b{display:block;color:#fff;font-weight:650;font-size:17px;line-height:1.3;}
+.ruta span{font-size:14.5px;color:var(--panelmute);}
+
 /* formación */
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
 .form{border-top:2px solid var(--ink);padding-top:16px;}
@@ -241,7 +274,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .tubo{position:static;}
   h1{font-size:clamp(2.6rem,8vw,4.7rem);}
   .motor{max-width:640px;}
-  .rgrid{grid-template-columns:1fr;gap:40px;}
+  .rgrid,.caso{grid-template-columns:1fr;gap:40px;}
+  .links{gap:18px;}
 }
 @media (max-width:860px){
   .links{display:none;}
@@ -249,7 +283,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .mnav{position:fixed;inset:68px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 18px;z-index:49;flex-direction:column;}
   .mnav.on{display:flex;}
   .mnav a{padding:12px 0;text-decoration:none;font-size:18px;border-bottom:1px solid var(--line);}
-  .otros{grid-template-columns:1fr;}
+  .otros,.aportes{grid-template-columns:1fr;}
   .fgrid{grid-template-columns:1fr;}
   .tl::before,.tl .avance{left:6px;}
   .it{grid-template-columns:1fr;padding-left:34px;}
@@ -289,13 +323,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 </style>
 </head>
 <body>
-<a class="skip" href="#radar">Saltar al contenido</a>
+<a class="skip" href="#perfil">Saltar al contenido</a>
 
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="marca" href="#inicio"><i>MP</i>Mauricio Palma</a>
     <ul class="links">
+      <li><a href="#perfil">Perfil</a></li>
       <li><a href="#radar">Radar</a></li>
+      <li><a href="#sistemas">Proyecto FCE</a></li>
       <li><a href="#trayectoria">Trayectoria</a></li>
       <li><a href="#herramientas">Herramientas</a></li>
       <li><a href="#mapa">Mapa</a></li>
@@ -317,7 +353,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú">
-  <a href="#radar">Radar</a><a href="#trayectoria">Trayectoria</a><a href="#herramientas">Herramientas</a><a href="#mapa">Mapa</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+  <a href="#perfil">Perfil</a><a href="#radar">Radar</a><a href="#sistemas">Proyecto FCE</a><a href="#trayectoria">Trayectoria</a><a href="#herramientas">Herramientas</a><a href="#mapa">Mapa</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
 </nav>
 
 <main>
@@ -326,15 +362,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <div>
       <div class="quien">
         <img src="foto.jpg" alt="Foto de Mauricio Andrés Palma Mesa" width="64" height="64">
-        <p><b>Analista de datos y automatización</b>Bogotá, Colombia</p>
+        <p><b>Analista de información, datos y BI</b>Bogotá, Colombia</p>
       </div>
       <h1><span class="ln"><span>Mauricio Andrés</span></span><span class="ln"><span>Palma Mesa</span></span></h1>
-      <p class="lema">Convierto información dispersa en <b>datos que se actualizan solos</b> y en tableros para decidir.</p>
+      <p class="lema">Convierto información dispersa en <b>datos confiables que se actualizan solos</b> y en tableros para decidir.</p>
+      <p class="dispo"><i aria-hidden="true"></i>Disponible para trabajar</p>
       <div class="cta">
-        <a class="btn p" href="https://github.com/andrespalma1097-debug" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          Ver mi GitHub</a>
-        <a class="btn" href="hoja-de-vida.pdf" target="_blank" rel="noopener" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a>
+        <a class="btn p" href="hoja-de-vida.pdf" target="_blank" rel="noopener" download="Hoja de vida Mauricio Andres Palma Mesa.pdf">Descargar hoja de vida</a>
+        <a class="btn" href="https://wa.me/573009055602" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
       </div>
       <p class="vivo"><span class="pt" aria-hidden="true"></span><span id="ghVivo">Radar Noticias en GitHub, cambios recientes</span></p>
     </div>
@@ -360,30 +395,55 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="s alt" id="perfil">
+  <div class="wrap">
+    <div class="sh"><h2 class="rv">En qué puedo aportar</h2><p class="rv">Más de tres años trabajando con datos en educación, proyectos de formación del SENA y seguridad privada.</p></div>
+    <div class="aportes">
+      <article class="aporte rv">
+        <h3>Analista de información</h3>
+        <p>Ordeno, depuro y valido bases de datos para que el área trabaje con una sola versión de la información.</p>
+        <ul><li>Bases de contactos en HubSpot y ZOHO</li><li>Seguimiento de inscritos y certificados</li><li>Gestión documental, informes y control de calidad</li></ul>
+      </article>
+      <article class="aporte rv">
+        <h3>Analista de datos</h3>
+        <p>Construyo procesos que extraen, limpian y consolidan los datos sin que alguien tenga que copiarlos a mano.</p>
+        <ul><li>ETL en Python y SQL</li><li>Automatización con Apps Script y Google Sheets</li><li>Tareas programadas en GitHub Actions</li></ul>
+      </article>
+      <article class="aporte rv">
+        <h3>Analista BI</h3>
+        <p>Llevo los datos a tableros que responden preguntas concretas del negocio y muestran qué cambió.</p>
+        <ul><li>Looker Studio y Power BI</li><li>KPIs, alertas y cumplimiento</li><li>Un tablero web propio, abierto al público</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="s" id="radar">
   <div class="wrap">
     <div class="rgrid">
       <div>
-        <span class="estado-p rv"><i aria-hidden="true"></i>Proyecto propio en desarrollo</span>
+        <span class="estado-p rv"><i aria-hidden="true"></i>Proyecto propio, en mejora continua</span>
         <h2 class="rv">Radar Noticias</h2>
-        <p class="rlead rv" style="margin-top:22px">Una plataforma que estoy construyendo para entender en cinco minutos cómo está Colombia; <b>ya funciona y se actualiza sola</b>, porque lee noticias de medios verificados, las organiza por tema y por departamento y convierte los titulares en hechos contables con su cifra y su fuente, mientras sigo mejorando la precisión del motor y agregando funciones.</p>
+        <p class="rlead rv" style="margin-top:22px">Un tablero público y gratuito para entender cómo está Colombia: <b>lee medios verificados, junta las notas que cuentan lo mismo</b> y las ordena por tema, departamento y gravedad, al lado de la contratación pública de SECOP II.</p>
         <div class="cifras rv">
-          <div><b data-n="10800" data-s="+">10.800+</b><span>noticias procesadas</span></div>
-          <div><b data-n="32">32</b><span>departamentos cubiertos</span></div>
+          <div><b data-n="81000" data-s="+">81.000+</b><span>notas analizadas desde octubre de 2026</span></div>
+          <div><b data-n="125">125</b><span>medios en un solo día</span></div>
           <div><b data-n="30" data-s=" min">30 min</b><span>entre actualizaciones</span></div>
           <div><b data-n="1000">1.000</b><span>titulares para medir calidad</span></div>
         </div>
         <ul class="lista rv">
+          <li><b>Una noticia, no diez.</b> Si varios medios cuentan lo mismo, el radar lo muestra una sola vez con todas sus fuentes, para no inflar las cifras.</li>
           <li><b>ETL en Python</b> que corre solo en GitHub Actions y deja los datos limpios en Google Sheets.</li>
-          <li><b>Motor de hechos con reglas propias</b>, sin IA de pago, que une en un solo hecho las notas de varios medios.</li>
-          <li><b>Cifra oficial al lado de la prensa</b>, con datos de la Policía Nacional publicados en datos.gov.co.</li>
-          <li><b>Calidad medida</b> con un banco de 1.000 titulares etiquetados que revisa la precisión en cada cambio.</li>
+          <li><b>Motor de hechos con reglas propias</b>, sin IA de pago, y la cifra oficial de la Policía Nacional aparte de la prensa.</li>
+          <li><b>Histórico diario y pronóstico a 7 días</b> del volumen de noticias: prueba tres modelos y usa el que menos se equivoca.</li>
+          <li><b>SECOP II en vivo</b>, con filtros, gráficos y descarga en CSV de los procesos que reciben ofertas.</li>
+          <li><b>Pruebas automáticas</b> en cada cambio del código y un banco de 1.000 titulares etiquetados.</li>
         </ul>
         <div class="rcta rv">
           <a class="btn p" href="https://andrespalma1097-debug.github.io/radar/" target="_blank" rel="noopener">Ver el tablero</a>
           <a class="btn" href="https://github.com/andrespalma1097-debug/radar-noticias-colombia" target="_blank" rel="noopener">Ver el código</a>
         </div>
-        <p class="nota rv">El tablero es de acceso libre y gratuito: se abre sin cuenta y trae tres páginas, el resumen del país con sus comparativos, las ofertas de SECOP y las noticias con fotos.</p>
+<p class="nota rv">Lo sigo trabajando a mi ritmo para que cada versión sea más eficiente, estable y confiable. Cifras a diciembre de 2026; las del momento están en el tablero.</p>
       </div>
       <div class="tubo rv">
         <h3>Recorrido de los datos</h3>
@@ -392,26 +452,90 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <li><i>1</i><div><b>Medios y datos abiertos</b><span>Fuentes RSS, Google Noticias y datos.gov.co</span></div></li>
           <li><i>2</i><div><b>Python en GitHub Actions</b><span>Limpieza, clasificación y conversión en hechos</span></div></li>
           <li><i>3</i><div><b>Google Sheets</b><span>Base viva con respaldo diario</span></div></li>
-          <li><i>4</i><div><b>Apps Script</b><span>API con sesión y caché</span></div></li>
-          <li><i>5</i><div><b>Tablero web</b><span>Hoy, tendencias, territorio y noticias</span></div></li>
+          <li><i>4</i><div><b>Apps Script</b><span>API con caché y respaldos</span></div></li>
+          <li><i>5</i><div><b>Tablero web</b><span>Gráficos, resúmenes, noticias y SECOP</span></div></li>
         </ol>
       </div>
     </div>
+
+    <figure class="captura rv">
+      <a href="https://andrespalma1097-debug.github.io/radar/" target="_blank" rel="noopener"><img src="radar-tablero.jpg" width="1246" height="700" loading="lazy" alt="Tablero del Radar Noticias con los asuntos más frecuentes, cuántos medios cuentan cada noticia y las notas por hora"></a>
+      <figcaption>El tablero el 22 de diciembre de 2026. Es de acceso libre: se abre sin cuenta.</figcaption>
+    </figure>
 
     <div class="otros">
       <h3 class="rv">También construí</h3>
       <div class="otro rv"><b>Bots de Telegram</b><p>Dos bots que responden consultas con datos de Google Sheets y funcionan solos desde Render.</p><small>Python, Telegram, Google Sheets</small></div>
       <div class="otro rv"><b>Formularios con trazabilidad</b><p>Formularios web sobre Google Sheets con radicación, tickets, control de cupos y validación de datos.</p><small>Apps Script, HTML, JavaScript</small></div>
-      <div class="otro rv"><b>Esta hoja de vida</b><p>Sitio publicado en GitHub Pages con modo claro y oscuro, mapa y datos en vivo de GitHub.</p><small>HTML, CSS, JavaScript, Leaflet</small></div>
+      <div class="otro rv"><b>Esta hoja de vida</b><p>Sitio en GitHub Pages con modo claro y oscuro, mapa y datos en vivo de GitHub.</p><small>HTML, CSS, JavaScript, Leaflet</small></div>
     </div>
   </div>
 </section>
 
-<section class="s alt" id="trayectoria">
+<section class="s alt" id="sistemas">
   <div class="wrap">
-    <div class="sh"><h2 class="rv">Trayectoria</h2><p class="rv">Seguridad privada y sector educativo, siempre del lado de los datos.</p></div>
+    <div class="sh"><h2 class="rv">Proyecto FCE ADECOPRIA</h2><p class="rv">Alistamiento y ejecución, agosto a diciembre de 2026.</p></div>
+    <div class="caso">
+      <div>
+        <p class="rlead rv">Acompañé el proyecto FCE (Formación Continua Especializada) de ADECOPRIA, en convenio con el SENA, <b>desde el alistamiento hasta la ejecución</b>: primero con Grupo AE y después directamente con ADECOPRIA.</p>
+        <h3 class="rv">Alistamiento, con Grupo AE</h3>
+        <ul class="lista rv">
+          <li><b>Documentos, formatos y formularios:</b> estructuré los que sirvieron de base para la ejecución.</li>
+          <li><b>CRM del proyecto:</b> aporté al diseño, la estructura de la información, las reglas de validación y las automatizaciones internas.</li>
+        </ul>
+        <h3 class="rv">Ejecución, con ADECOPRIA</h3>
+        <ul class="lista rv">
+          <li><b>Inscripciones:</b> controlé el avance de inscritos frente a las metas y los tiempos establecidos.</li>
+          <li><b>Formatos:</b> alisté los internos y los estipulados por el SENA.</li>
+          <li><b>Cargue documental:</b> administré los soportes en el aplicativo SEP del SENA, las carpetas de interventoría y el archivo interno.</li>
+          <li><b>Datos de los inscritos:</b> los validé, limpié y transformé para entregar información completa y consistente.</li>
+          <li><b>Control e informes:</b> construí matrices y consolidé informes de inscritos, certificados y novedades.</li>
+        </ul>
+        <p class="nota rv">El CRM fue un trabajo de equipo y aquí cuento solo mi parte. Por confidencialidad no publico el nombre de la plataforma, pantallas ni datos del proyecto.</p>
+      </div>
+      <ol class="ruta rv" aria-label="Recorrido de la información en el proyecto">
+        <li><b>Inscripción</b><span>Avance de inscritos frente a las metas</span></li>
+        <li><b>Datos</b><span>Validación, limpieza y transformación</span></li>
+        <li><b>Formatos</b><span>Internos y estipulados por el SENA</span></li>
+        <li><b>Cargue documental</b><span>SEP SENA, interventoría y archivo interno</span></li>
+        <li><b>Control e informes</b><span>Inscritos, certificados y novedades</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="trayectoria">
+  <div class="wrap">
+    <div class="sh"><h2 class="rv">Trayectoria</h2><p class="rv">Sector educativo y seguridad privada, siempre del lado de los datos.</p></div>
     <div class="tl" id="tl">
       <span class="avance" aria-hidden="true"></span>
+      <article class="it">
+        <span class="nodo" aria-hidden="true"></span>
+        <div class="fecha"><b>Oct 2026</b>a Dic 2026</div>
+        <div class="cuerpo">
+          <h3>ADECOPRIA</h3>
+          <p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p>
+          <ul>
+            <li>Gestioné el seguimiento de inscripciones del proyecto FCE (Formación Continua Especializada), en convenio con el SENA, controlando el avance de inscritos frente a las metas y los tiempos establecidos.</li>
+            <li>Estructuré y alisté los formatos internos y los estipulados por el SENA para la ejecución y el reporte del proyecto.</li>
+            <li>Administré el cargue documental en el aplicativo SEP del SENA, las carpetas de interventoría y el archivo interno, con soportes organizados y trazables.</li>
+            <li>Validé, limpié y transformé las bases de datos de inscritos para entregar información completa y consistente al equipo y al SENA.</li>
+            <li>Construí matrices de control y consolidé informes de inscritos, certificados y novedades para el seguimiento del convenio.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="it">
+        <span class="nodo" aria-hidden="true"></span>
+        <div class="fecha"><b>Ago 2026</b>a Sep 2026</div>
+        <div class="cuerpo">
+          <h3>Grupo AE, Advanced Education de Colombia</h3>
+          <p class="rol">Analista de sistemas de información, prestación de servicios, remoto</p>
+          <ul>
+            <li>Estructuré los documentos, formatos y formularios del proyecto FCE de ADECOPRIA durante su etapa de alistamiento, como base para la ejecución.</li>
+            <li>Aporté, junto con el equipo, al diseño del CRM del proyecto: estructura de la información, reglas de validación y automatizaciones internas.</li>
+          </ul>
+        </div>
+      </article>
       <article class="it">
         <span class="nodo" aria-hidden="true"></span>
         <div class="fecha"><b>Nov 2025</b>a Oct 2026</div>
@@ -419,10 +543,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3>Vise Ltda, Grupo Altum</h3>
           <p class="rol">Analista de información, presencial en Bogotá</p>
           <ul>
-            <li>Construí procesos ETL en Python y SQL que extraen, transforman y consolidan en Google Sheets la información operativa de los clientes.</li>
-            <li>Publiqué tableros en Looker Studio y Power BI para seguir KPIs, alertas, personal en campo y cumplimiento.</li>
+            <li>Desarrollé procesos ETL en Python y SQL para extraer, transformar y consolidar en Google Sheets la información operativa de los clientes.</li>
+            <li>Diseñé y publiqué tableros (dashboards) en Looker Studio y Power BI para monitorear KPIs, alertas, personal en campo y cumplimiento.</li>
+            <li>Implementé formularios web con HTML, Apps Script y Google Sheets, con radicación, tickets y trazabilidad documental.</li>
             <li>Apoyé las investigaciones de Gestión de Riesgos con extracción ética de información pública y de redes sociales.</li>
-            <li>Desarrollé formularios en HTML conectados a Google Sheets con Apps Script, con radicación, tickets y trazabilidad documental.</li>
           </ul>
         </div>
       </article>
@@ -433,9 +557,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3>Adalid Inmark Colombia</h3>
           <p class="rol">Coordinador de sistemas de información, híbrido</p>
           <ul>
-            <li>Coordiné un equipo de analistas y respondí por la calidad de sus entregables.</li>
-            <li>Administré cuentas y bases de datos en HubSpot para el área de inscripciones.</li>
-            <li>Creé vistas web para seguir en tiempo real el proceso de inscripción y formularios con control automático de cupos.</li>
+            <li>Coordiné un equipo de analistas y aseguré la calidad de sus entregables.</li>
+            <li>Administré cuentas y bases de datos en HubSpot (CRM) para el área de inscripciones.</li>
+            <li>Desarrollé vistas web para monitorear las inscripciones en tiempo real y formularios con control automático de cupos.</li>
           </ul>
         </div>
       </article>
@@ -446,9 +570,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3>Adalid Inmark Colombia</h3>
           <p class="rol">Analista de información, híbrido</p>
           <ul>
-            <li>Estructuré proyectos de la oferta de formación continua del SENA 2025, con matrices técnicas y cargue en SECOP II.</li>
-            <li>Monté encuestas de diagnóstico con tabulación y visualización en tiempo real.</li>
-            <li>Depuré y normalicé bases de datos del CRM con automatización e IA generativa.</li>
+            <li>Estructuré proyectos de la oferta de formación continua del SENA 2025: elaboré matrices técnicas y realicé el cargue en SECOP II.</li>
+            <li>Diseñé encuestas de diagnóstico con tabulación y visualización de resultados en tiempo real.</li>
+            <li>Depuré y normalicé las bases de datos del CRM con automatización e IA generativa.</li>
           </ul>
         </div>
       </article>
@@ -459,9 +583,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3>Cámara de Comercio Colombo Alemana AHK</h3>
           <p class="rol">Analista de información, remoto</p>
           <ul>
-            <li>Depuré y segmenté las bases de contactos en HubSpot para mantenerlas actualizadas y consistentes.</li>
+            <li>Depuré y segmenté las bases de contactos en HubSpot (CRM) para mantener la información actualizada y consistente.</li>
             <li>Automaticé los informes diarios y la tabulación de encuestas en Google Sheets.</li>
-            <li>Administré la plataforma SEP: capacitadores, cronogramas y participantes.</li>
+            <li>Administré la plataforma SEP del SENA: capacitadores, cronogramas y participantes.</li>
           </ul>
         </div>
       </article>
@@ -472,9 +596,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3>Corporación Unificada Nacional CUN</h3>
           <p class="rol">Analista de sistemas de información, presencial en Bogotá</p>
           <ul>
-            <li>Participé en el proyecto institucional de calidad de datos, analizando y depurando las bases de los sistemas académicos.</li>
-            <li>Apoyé a Registro, Control y Programación Académica con la gestión de información en SINU y ZOHO.</li>
-            <li>Validé la información del modelo piloto de homologaciones por créditos.</li>
+            <li>Analicé y depuré las bases de los sistemas académicos dentro del proyecto institucional de calidad de datos.</li>
+            <li>Gestioné información académica en SINU y ZOHO para Registro, Control y Programación Académica.</li>
+            <li>Validé los datos del modelo piloto de homologaciones por créditos.</li>
           </ul>
         </div>
       </article>
@@ -482,7 +606,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<section class="s" id="herramientas">
+<section class="s alt" id="herramientas">
   <div class="wrap">
     <div class="sh"><h2 class="rv">Herramientas</h2><p class="rv">Con qué trabajo y qué he construido con cada herramienta. Donde dice "con apoyo de IA", la desarrollo con IA y entiendo el resultado.</p></div>
     <div class="rv" style="overflow-x:auto">
@@ -494,7 +618,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         <tr><th scope="row">Python y SQL</th><td>Procesos ETL en uso real, incluido el del Radar que corre solo en GitHub Actions. <span class="ia">Con apoyo de IA</span></td></tr>
         <tr><th scope="row">Google Apps Script</th><td>Formularios con radicación, tickets y control de cupos, y una API con sesión y respaldos. <span class="ia">Con apoyo de IA</span></td></tr>
         <tr><th scope="row">GitHub y GitHub Actions</th><td>Control de versiones y tareas programadas que ejecutan el Radar cada 30 minutos.</td></tr>
-        <tr><th scope="row">HubSpot, ZOHO, SINU, SEP y SECOP II</th><td>Depuración de bases de contactos, gestión académica y cargue de proyectos.</td></tr>
+        <tr><th scope="row">CRM y LMS</th><td>Diseño, validaciones y automatizaciones de un CRM en equipo; seguimiento de inscritos y trabajo con reportes descargados del LMS.</td></tr>
+        <tr><th scope="row">HubSpot, ZOHO, SINU, SEP y SECOP II</th><td>Depuración de bases de contactos, gestión académica, cargue documental y cargue de proyectos.</td></tr>
         <tr><th scope="row">IA generativa</th><td>La uso sin apoyo externo para escribir código, limpiar datos y automatizar tareas.</td></tr>
         <tr><th scope="row">Extracción ética de información</th><td>Información pública y de redes sociales para investigaciones de riesgos. <span class="ia">Con apoyo de IA</span></td></tr>
         <tr><th scope="row">Bots de Telegram</th><td>Dos bots que responden consultas con datos de Google Sheets, desplegados en Render. <span class="ia">Con apoyo de IA</span></td></tr>
@@ -504,7 +629,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<section class="s alt" id="mapa">
+<section class="s" id="mapa">
   <div class="wrap">
     <div class="sh"><h2 class="rv">Dónde he trabajado</h2><p class="rv">Sedes en Bogotá de las empresas de mi trayectoria.</p></div>
     <div id="map" class="rv" role="img" aria-label="Mapa de Bogotá con las sedes donde he trabajado"></div>
@@ -512,12 +637,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <span><i style="--c:#0b8a74"></i>Vise Ltda, Calle 6D # 4-42, centro</span>
       <span><i style="--c:#7c4ddb"></i>Adalid Inmark, Chapinero</span>
       <span><i style="--c:#2f4be0"></i>CUN Sede A, Calle 12B # 4-79, La Candelaria</span>
-      <span><i class="r"></i>AHK Colombia, trabajo remoto</span>
+      <span><i class="r"></i>ADECOPRIA, Grupo AE y AHK Colombia, trabajo remoto</span>
     </div>
   </div>
 </section>
 
-<section class="s" id="formacion">
+<section class="s alt" id="formacion">
   <div class="wrap">
     <div class="sh"><h2 class="rv">Formación</h2></div>
     <div class="fgrid">
@@ -532,9 +657,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   </div>
 </section>
 
-<section class="contacto alt" id="contacto">
+<section class="contacto" id="contacto">
   <div class="wrap">
-    <p class="cgrande rv">¿Tu equipo tiene datos dispersos y reportes manuales? Conversemos.</p>
+    <p class="cgrande rv">¿Buscas un analista para tu equipo? Conversemos.</p>
     <button class="correo rv" type="button" id="copiar">andrespalma1097@gmail.com <small>Copiar</small></button>
     <div class="canales rv">
       <a class="btn p" href="https://wa.me/573009055602" target="_blank" rel="noopener">WhatsApp 300 905 5602</a>
@@ -578,7 +703,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     e.preventDefault(); cerrarMenu();
     d.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
   });
-  var secciones = ['radar', 'trayectoria', 'herramientas', 'mapa', 'formacion', 'contacto'].map(function (i) { return document.getElementById(i); });
+  var secciones = ['perfil', 'radar', 'sistemas', 'trayectoria', 'herramientas', 'mapa', 'formacion', 'contacto'].map(function (i) { return document.getElementById(i); });
   var links = $$('.links a');
   function alDesplazar() {
     bar.classList.toggle('on', window.scrollY > 20);
