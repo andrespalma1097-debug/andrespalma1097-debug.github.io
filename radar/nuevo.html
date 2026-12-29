@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com https://www.datos.gov.co; object-src 'none'; base-uri 'none'">
+<title>Radar Colombia · Noticias y ofertas SECOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1B33;--navy2:#13294B;--cy:#06B6D4;--am:#F59E0B;--ink:#10203A;--mute:#64748B;--line:#E2E8F0;--bg:#F4F7FB;--d:'Bricolage Grotesque',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 15px/1.45 'Figtree',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}input{cursor:text}
+a{color:inherit}
+[hidden]{display:none!important}
+/* portada */
+#inicio{display:grid;grid-template-columns:1.45fr 1fr;min-height:100vh}
+.izq{padding:32px 5vw;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.marca{font:800 22px var(--d);display:flex;gap:10px;align-items:center}
+.marca i{width:26px;height:26px;border-radius:50%;border:3px solid var(--navy);background:conic-gradient(var(--cy),transparent 30%)}
+.radar{width:min(420px,70vw);aspect-ratio:1;margin:auto;border-radius:50%;position:relative;background:repeating-radial-gradient(circle,transparent 0 17%,#D5DEEB 17% 17.5%,transparent 17.5% 25%)}
+.radar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(6,182,212,.45),transparent 80deg);animation:g 5s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.punto{position:absolute;background:#fff;border-radius:14px;box-shadow:0 14px 34px rgba(11,27,51,.16);padding:10px 14px;min-width:130px}
+.punto b{display:block;font:800 26px var(--d)}.punto span{font-size:12px;color:var(--mute)}
+h1{font:800 clamp(30px,3.6vw,52px)/1.04 var(--d);letter-spacing:-.02em}
+.der{background:var(--navy);color:#fff;border-left:5px solid var(--am);display:flex;flex-direction:column;justify-content:center;padding:40px 4vw;gap:18px}
+.der h2{font:800 30px var(--d)}.der>p{color:#A9BAD6}
+.via{display:block;width:100%;text-align:left;border:1px solid #2B4570;background:var(--navy2);color:#fff;border-radius:18px;padding:20px 22px;transition:.15s}
+.via:hover,.via:focus-visible{border-color:var(--cy);transform:translateY(-2px)}
+.via b{font:800 22px var(--d);display:flex;justify-content:space-between}.via span{color:#A9BAD6;font-size:14px}
+/* cabecera */
+header{background:linear-gradient(120deg,var(--navy),#17386A);color:#fff;padding:18px 4vw 20px}
+.fila{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h2{font:800 28px var(--d)}
+.sw{background:#ffffff1c;border-radius:99px;padding:4px;display:flex}
+.sw button{border:0;background:none;color:#fff;border-radius:99px;padding:8px 18px;font-weight:700}
+.sw button.on{background:#fff;color:var(--navy)}
+.lnk{background:none;border:1px solid #ffffff55;color:#fff;border-radius:99px;padding:7px 14px;text-decoration:none;font-size:13px}
+.filtros{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.filtros label{font-size:11px;color:#B9C9E4;display:flex;flex-direction:column;gap:4px;flex:1 1 190px}
+.filtros select,.filtros input{background:#fff;color:var(--ink);border:0;border-radius:9px;padding:9px 10px;min-width:0;font-size:14px}
+main{padding:20px 4vw 60px;max-width:1500px;margin:auto}
+.resp{font:500 clamp(19px,2vw,26px)/1.3 var(--d);margin:4px 0 18px}.resp b{font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.k,.caja{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.k small{color:var(--mute)}.k b{display:block;font:800 clamp(26px,3vw,40px)/1.15 var(--d)}.k em{font-style:normal;font-size:13px;color:var(--mute)}
+.sube{color:#B45309!important;font-weight:700}.baja{color:#0E7490!important;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ancha{grid-column:1/-1}
+h3{font:800 18px var(--d);margin-bottom:2px}.sub{font-size:13px;color:var(--mute);margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,200px) 1fr auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:5px 4px;border-radius:8px;font-size:14px}
+.bar:hover{background:#EEF4FB}.bar.on{background:#DFF6FB}
+.bar i{display:block;height:11px;border-radius:9px;background:#EDF1F7;overflow:hidden}.bar i s{display:block;height:100%;border-radius:9px}
+.bar span:last-child{font-weight:700;text-align:right}
+.cols{display:flex;gap:3px;align-items:flex-end;height:150px}
+.cols div{flex:1;background:var(--cy);border-radius:4px 4px 0 0;min-height:2px}.cols div.ant{background:#C7D3E3}
+.ejes{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px}
+svg.mapa{width:100%;max-height:430px}svg.mapa path{stroke:#fff;stroke-width:.6;cursor:pointer}svg.mapa path.on{stroke:var(--am);stroke-width:2.4}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);text-decoration:none}
+a.item:hover{background:#F6FAFD}
+.num{font:800 20px var(--d);min-width:64px;text-align:center}.num small{display:block;font:400 10px 'Figtree';color:var(--mute)}
+.item p{font-weight:500}.item span{font-size:12px;color:var(--mute)}
+.val{font:800 17px var(--d);text-align:right;white-space:nowrap}
+.mas{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 18px;font-weight:700}
+.estado{padding:60px;text-align:center;color:var(--mute)}
+footer{font-size:12px;color:var(--mute);margin-top:22px}
+@media(max-width:900px){#inicio,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.radar{width:min(300px,80vw)}.item{grid-template-columns:auto 1fr}.val{grid-column:2;text-align:left}.der{border-left:0;border-top:5px solid var(--am)}}
+@media(prefers-reduced-motion:reduce){.radar::before{animation:none}}
+</style></head><body>
+<section id="inicio">
+ <div class="izq"><div class="marca"><i></i>Radar Colombia</div>
+  <div class="radar" aria-hidden="true">
+   <div class="punto" style="left:-4%;top:14%"><b id="p1">…</b><span>noticias en 24 horas</span></div>
+   <div class="punto" style="right:-6%;top:44%"><b id="p2">…</b><span>ofertas SECOP abiertas</span></div>
+   <div class="punto" style="left:12%;bottom:2%"><b id="p3">…</b><span>cierran en 48 horas</span></div>
+  </div>
+  <h1>Lo que pasa hoy en Colombia, en cifras. Y lo que puedes ganar.</h1>
+ </div>
+ <div class="der"><h2>Elige tu línea</h2><p>Gratis. Sin cuenta. Para personas y empresas.</p>
+  <button class="via" data-v="not"><b>Noticias <span>→</span></b><span>Qué pasó, dónde y cuánto creció desde ayer.</span></button>
+  <button class="via" data-v="sec"><b>Ofertas SECOP <span>→</span></b><span>Contratos abiertos, cuánto valen y cuándo cierran.</span></button>
+ </div>
+</section>
+<section id="app" hidden>
+ <header><div class="fila"><h2 id="titulo"></h2>
+  <div class="fila"><div class="sw"><button data-v="not">Noticias</button><button data-v="sec">Ofertas SECOP</button></div><button class="lnk" id="salir">Inicio</button><a class="lnk" href="./">Tablero detallado</a></div></div>
+  <div class="filtros" id="filtros"></div>
+ </header>
+ <main id="cuerpo"></main>
+</section>
+<script>
+var MAPA={"CO-CAQ":[[-7366,161,-7366,158,-7348,136,-7339,115,-7308,89,-7286,104,-7287,115,-7280,118,-7265,117,-7251,107,-7247,108,-7227,76,-7208,70,-7198,63,-7199,57,-7193,54,-7192,46,-7186,46,-7183,34,-7177,33,-7158,16,-7145,14,-7137,17,-7125,6,-7147,-1,-7155,2,-7170,-7,-7174,-16,-7171,-23,-7179,-27,-7202,-26,-7206,-33,-7214,-35,-7218,-46,-7223,-49,-7224,-61,-7232,-65,-7243,-57,-7254,-68,-7259,-69,-7275,-56,-7288,-62,-7304,-53,-7311,-60,-7321,-62,-7334,-51,-7357,-52,-7358,-46,-7400,-34,-7411,-24,-7416,-26,-7429,-20,-7435,-11,-7444,-7,-7454,-12,-7470,4,-7466,5,-7468,16,-7474,21,-7496,24,-7503,48,-7520,48,-7524,57,-7521,60,-7526,70,-7534,77,-7542,74,-7564,88,-7576,84,-7590,94,-7598,106,-7608,106,-7615,111,-7628,114,-7630,124,-7620,135,-7617,159,-7612,157,-7603,158,-7590,172,-7573,179,-7554,212,-7544,214,-7539,231,-7531,236,-7513,260,-7515,272,-7507,274,-7490,296,-7488,291,-7480,294,-7476,287,-7467,289,-7464,271,-7459,266,-7468,255,-7467,245,-7474,227,-7465,224,-7459,214,-7464,210,-7456,196,-7456,185,-7432,179,-7399,164]],"CO-CAU":[[-7606,322,-7609,320,-7607,305,-7602,301,-7603,294,-7582,284,-7581,277,-7575,272,-7584,256,-7582,248,-7586,243,-7598,250,-7603,240,-7613,238,-7615,229,-7612,222,-7621,220,-7630,228,-7638,227,-7643,213,-7655,214,-7659,211,-7659,200,-7662,197,-7659,187,-7637,173,-7638,167,-7625,168,-7617,159,-7620,135,-7630,124,-7628,114,-7615,111,-7608,106,-7621,98,-7642,96,-7656,107,-7654,120,-7660,141,-7670,144,-7692,135,-7693,148,-7683,161,-7694,173,-7724,166,-7733,169,-7728,186,-7720,195,-7733,205,-7731,211,-7732,222,-7746,229,-7749,219,-7755,220,-7773,213,-7784,218,-7792,241,-7793,264,-7774,279,-7767,294,-7769,300,-7756,316,-7743,325,-7735,314,-7732,317,-7723,311,-7710,318,-7694,311,-7691,320,-7681,321,-7668,310,-7655,311,-7649,318,-7646,333,-7634,328,-7623,328,-7619,323]],"CO-PUT":[[-7608,106,-7598,106,-7590,94,-7576,84,-7564,88,-7542,74,-7534,77,-7526,70,-7521,60,-7524,57,-7520,48,-7503,48,-7496,24,-7474,21,-7468,16,-7466,5,-7470,4,-7454,-12,-7444,-7,-7435,-11,-7429,-20,-7416,-26,-7411,-24,-7400,-34,-7384,-40,-7439,-55,-7454,-46,-7458,-40,-7473,-35,-7478,-21,-7485,-24,-7493,-23,-7507,-9,-7520,-5,-7528,-13,-7557,-3,-7563,5,-7574,3,-7596,20,-7601,30,-7631,43,-7634,39,-7641,38,-7641,24,-7658,22,-7673,29,-7685,24,-7708,29,-7713,60,-7719,63,-7712,90,-7703,99,-7708,106,-7709,118,-7698,122,-7692,135,-7670,144,-7660,141,-7654,120,-7656,107,-7642,96,-7621,98]],"CO-VAC":[[-7571,471,-7571,466,-7583,466,-7587,461,-7589,443,-7580,440,-7579,429,-7584,410,-7575,408,-7599,361,-7598,356,-7606,335,-7604,330,-7606,322,-7619,323,-7623,328,-7634,328,-7646,333,-7649,318,-7655,311,-7668,310,-7681,321,-7691,320,-7694,311,-7710,318,-7723,311,-7732,317,-7735,314,-7743,325,-7750,322,-7755,323,-7734,345,-7737,348,-7730,357,-7723,358,-7718,365,-7718,383,-7728,384,-7732,395,-7721,401,-7724,408,-7731,403,-7736,393,-7745,404,-7735,420,-7731,417,-7716,418,-7705,409,-7699,412,-7691,410,-7687,403,-7668,396,-7659,399,-7650,406,-7644,418,-7656,437,-7639,448,-7629,471,-7631,475,-7621,483,-7614,484,-7609,495,-7608,505,-7594,481,-7579,472]],"CO-GUA":[[-6985,171,-7005,178,-7018,189,-7011,200,-7010,212,-7000,222,-7007,229,-7019,223,-7025,226,-7031,221,-7043,227,-7050,223,-7063,231,-7077,254,-7092,256,-7094,261,-7035,286,-7036,290,-7028,293,-7026,304,-7028,313,-7025,318,-7013,320,-7016,328,-7011,339,-7003,342,-7000,337,-6987,343,-6987,354,-6978,357,-6969,354,-6958,360,-6956,368,-6942,367,-6932,370,-6906,364,-6901,368,-6859,378,-6857,381,-6845,384,-6842,393,-6835,392,-6831,398,-6804,401,-6788,392,-6771,405,-6761,376,-6750,377,-6740,348,-6734,345,-6731,339,-6733,333,-6786,287,-6782,283,-6762,281,-6756,272,-6757,267,-6749,267,-6719,235,-6722,225,-6716,213,-6711,213,-6710,205,-6712,198,-6707,193,-6703,179,-6696,167,-6691,143,-6686,137,-6688,129,-6686,123,-6709,117,-6710,126,-6716,132,-6708,137,-6711,159,-6714,160,-6713,180,-6723,191,-6730,190,-6735,199,-6736,211,-6733,215,-6737,222,-6759,212,-6760,204,-6768,201,-6778,201,-6788,189,-6791,180,-6821,199,-6828,184,-6823,182,-6816,173,-6939,173,-6953,178,-6964,173]],"CO-VID":[[-6771,405,-6788,392,-6804,401,-6831,398,-6835,392,-6842,393,-6845,384,-6857,381,-6859,378,-6901,368,-6906,364,-6932,370,-6942,367,-6956,368,-6958,360,-6969,354,-6978,357,-6987,354,-6987,343,-7000,337,-7003,342,-7011,339,-7016,328,-7013,320,-7025,318,-7028,313,-7026,304,-7028,293,-7036,290,-7035,286,-7050,279,-7058,284,-7072,275,-7082,281,-7094,279,-7096,284,-7105,285,-7108,288,-7108,490,-7100,498,-7094,513,-7087,514,-7069,528,-7068,536,-7036,559,-7026,556,-7015,560,-6984,604,-6954,605,-6934,614,-6931,609,-6924,608,-6912,619,-6904,622,-6864,613,-6860,616,-6838,619,-6830,617,-6809,623,-6803,620,-6784,632,-6762,629,-6746,619,-6749,613,-6741,601,-6759,584,-6763,573,-6764,565,-6760,554,-6762,548,-6785,530,-6782,525,-6785,514,-6781,506,-6784,495,-6782,471,-6786,452,-6779,447,-6776,436,-6781,432,-6780,423]],"CO-CAS":[[-6984,604,-7015,560,-7026,556,-7036,559,-7068,536,-7069,528,-7087,514,-7094,513,-7100,498,-7108,490,-7174,457,-7181,457,-7200,438,-7216,444,-7230,441,-7241,432,-7255,434,-7258,430,-7277,433,-7277,437,-7290,448,-7302,464,-7308,481,-7301,500,-7297,498,-7290,507,-7297,515,-7290,526,-7288,535,-7281,538,-7269,528,-7240,557,-7230,551,-7229,561,-7223,567,-7231,579,-7246,585,-7242,590,-7233,594,-7237,615,-7241,619,-7234,635,-7237,631,-7234,623,-7229,620,-7228,614,-7214,607,-7196,617,-7149,620,-7142,624,-7135,623,-7122,630,-7098,623,-7079,625,-7072,622,-7053,623,-7038,630,-7020,629,-7012,626,-7003,616,-6998,616]],"CO-AMA":[[-6943,-107,-6940,-114,-6943,-123,-6940,-137,-6943,-139,-6993,-422,-7009,-406,-7018,-403,-7018,-393,-7025,-389,-7028,-383,-7035,-380,-7049,-388,-7056,-382,-7065,-383,-7071,-380,-7006,-276,-7008,-266,-7022,-266,-7026,-255,-7037,-250,-7044,-253,-7050,-248,-7063,-248,-7066,-236,-7084,-229,-7087,-223,-7094,-226,-7098,-221,-7104,-228,-7113,-229,-7113,-234,-7119,-238,-7123,-235,-7132,-238,-7140,-236,-7145,-228,-7163,-221,-7173,-223,-7172,-216,-7183,-220,-7192,-237,-7202,-237,-7205,-234,-7212,-241,-7237,-249,-7240,-243,-7253,-242,-7263,-236,-7269,-245,-7276,-240,-7291,-244,-7298,-234,-7305,-237,-7316,-226,-7309,-204,-7312,-202,-7311,-188,-7321,-176,-7334,-180,-7354,-170,-7346,-159,-7363,-127,-7368,-124,-7377,-126,-7387,-123,-7390,-113,-7397,-113,-7403,-107,-7427,-98,-7427,-83,-7438,-64,-7439,-55,-7384,-40,-7358,-46,-7357,-52,-7334,-51,-7321,-62,-7311,-60,-7304,-53,-7288,-62,-7275,-56,-7259,-69,-7254,-68,-7243,-57,-7232,-65,-7224,-61,-7223,-49,-7218,-46,-7214,-35,-7206,-33,-7202,-26,-7179,-27,-7171,-23,-7174,-16,-7170,-7,-7155,2,-7147,-1,-7127,4,-7118,10,-7114,1,-7100,0,-7090,-10,-7094,-16,-7088,-21,-7083,-36,-7074,-29,-7067,-35,-7064,-32,-7056,-37,-7052,-36,-7044,-48,-7027,-42,-7024,-47,-7032,-55,-7026,-58,-7025,-75,-7029,-81,-7022,-90,-7030,-98,-7018,-110,-7013,-111,-7004,-98,-6996,-97,-6994,-110,-6984,-103,-6970,-105,-6968,-120,-6959,-115,-6957,-119,-6948,-121]],"CO-VAU":[[-7011,208,-7011,200,-7018,189,-7005,178,-6985,171,-6985,108,-6975,111,-6967,107,-6932,109,-6920,100,-6914,69,-6920,62,-6936,62,-6948,74,-6963,64,-6969,66,-6972,62,-6994,55,-7005,56,-7007,-16,-6990,-34,-6961,-50,-6957,-63,-6961,-77,-6953,-87,-6953,-92,-6943,-102,-6948,-121,-6957,-119,-6959,-115,-6968,-120,-6970,-105,-6984,-103,-6994,-110,-6996,-97,-7004,-98,-7013,-111,-7018,-110,-7030,-98,-7022,-90,-7029,-81,-7025,-75,-7026,-58,-7032,-55,-7024,-47,-7027,-42,-7044,-48,-7052,-36,-7056,-37,-7064,-32,-7067,-35,-7074,-29,-7083,-36,-7088,-21,-7094,-16,-7090,-10,-7100,0,-7114,1,-7118,10,-7125,6,-7130,8,-7137,17,-7145,14,-7158,16,-7177,33,-7183,34,-7186,46,-7192,46,-7193,54,-7199,57,-7198,63,-7203,66,-7174,98,-7164,99,-7157,108,-7155,127,-7144,155,-7139,160,-7140,172,-7132,171,-7126,167,-7117,176,-7099,182,-7089,192,-7070,191,-7049,195,-7044,199,-7019,202]],"CO-GUV":[[-7108,288,-7105,285,-7096,284,-7094,279,-7082,281,-7072,275,-7058,284,-7050,279,-7094,261,-7092,256,-7077,254,-7063,231,-7050,223,-7043,227,-7031,221,-7025,226,-7019,223,-7007,229,-7000,222,-7011,208,-7019,202,-7044,199,-7049,195,-7070,191,-7089,192,-7099,182,-7117,176,-7126,167,-7132,171,-7140,172,-7139,160,-7144,155,-7155,127,-7157,108,-7164,99,-7174,98,-7203,66,-7227,76,-7247,108,-7251,107,-7265,117,-7280,118,-7287,115,-7286,104,-7308,89,-7339,115,-7348,136,-7366,158,-7366,229,-7363,235,-7351,235,-7344,238,-7330,234,-7324,239,-7315,237,-7301,243,-7294,250,-7292,256,-7282,261,-7274,257,-7270,262,-7260,261,-7256,268,-7249,269,-7247,273,-7239,274,-7236,278,-7220,286,-7211,288,-7205,282,-7174,288,-7165,282,-7147,289,-7139,285,-7133,289,-7128,287]],"CO-CAL":[[-7466,577,-7463,570,-7467,552,-7467,540,-7473,529,-7494,531,-7506,527,-7512,516,-7529,514,-7534,508,-7532,503,-7535,494,-7532,487,-7537,480,-7543,482,-7548,492,-7571,496,-7575,505,-7581,492,-7589,496,-7592,508,-7580,520,-7580,528,-7569,525,-7565,531,-7574,540,-7581,536,-7586,538,-7587,549,-7573,556,-7569,552,-7557,552,-7560,574,-7548,566,-7538,567,-7528,542,-7522,550,-7509,559,-7510,564,-7499,572,-7487,575,-7481,570,-7474,570,-7471,577]],"CO-QUI":[[-7539,472,-7542,462,-7551,456,-7558,445,-7559,432,-7570,413,-7575,408,-7584,410,-7579,429,-7580,440,-7589,443,-7587,461,-7583,466,-7571,466,-7571,471,-7558,471,-7549,467]],"CO-RIS":[[-7587,549,-7586,538,-7581,536,-7574,540,-7565,531,-7569,525,-7580,528,-7580,520,-7592,508,-7589,496,-7581,492,-7575,505,-7571,496,-7548,492,-7543,482,-7537,480,-7539,472,-7549,467,-7558,471,-7579,472,-7599,487,-7608,505,-7606,514,-7612,517,-7620,532,-7619,540,-7609,545,-7608,553,-7601,557,-7598,552]],"CO-ANT":[[-7483,820,-7478,813,-7460,804,-7452,790,-7451,772,-7456,765,-7460,746,-7449,734,-7441,740,-7441,746,-7432,744,-7440,735,-7441,720,-7432,702,-7425,700,-7392,730,-7394,718,-7389,707,-7390,699,-7401,691,-7412,677,-7441,659,-7440,645,-7445,633,-7453,627,-7461,613,-7456,608,-7456,600,-7461,597,-7459,589,-7464,587,-7466,577,-7471,577,-7474,570,-7481,570,-7487,575,-7499,572,-7510,564,-7509,559,-7522,550,-7528,542,-7538,567,-7548,566,-7560,574,-7557,552,-7569,552,-7573,556,-7587,549,-7598,552,-7601,562,-7609,569,-7606,573,-7610,585,-7606,590,-7610,602,-7616,600,-7619,606,-7621,618,-7624,621,-7642,617,-7660,619,-7672,617,-7679,632,-7678,649,-7690,658,-7695,668,-7697,680,-7679,686,-7682,701,-7668,703,-7655,700,-7650,717,-7653,726,-7661,731,-7666,745,-7680,757,-7694,758,-7712,779,-7703,789,-7700,802,-7694,807,-7698,826,-7692,792,-7675,792,-7676,839,-7682,850,-7693,854,-7689,862,-7665,867,-7663,873,-7654,876,-7641,887,-7634,864,-7627,864,-7621,852,-7623,838,-7629,833,-7635,816,-7643,806,-7641,801,-7648,782,-7649,754,-7638,739,-7585,735,-7574,761,-7571,758,-7561,759,-7522,807,-7506,805,-7497,809,-7493,807]],"CO-CHO":[[-7698,826,-7694,807,-7700,802,-7703,789,-7712,779,-7694,758,-7680,757,-7666,745,-7661,731,-7653,726,-7650,717,-7655,700,-7668,703,-7682,701,-7679,686,-7697,680,-7695,668,-7690,658,-7678,649,-7679,632,-7672,617,-7660,619,-7642,617,-7624,621,-7621,618,-7619,606,-7616,600,-7610,602,-7606,590,-7610,585,-7606,573,-7609,569,-7601,562,-7601,557,-7608,553,-7609,545,-7619,540,-7620,532,-7612,517,-7606,514,-7609,495,-7614,484,-7621,483,-7631,475,-7629,471,-7639,448,-7656,437,-7644,418,-7650,406,-7668,396,-7687,403,-7691,410,-7699,412,-7705,409,-7716,418,-7731,417,-7735,420,-7745,404,-7753,413,-7752,426,-7743,432,-7735,442,-7733,457,-7731,477,-7735,481,-7738,496,-7741,540,-7739,544,-7747,549,-7754,548,-7750,558,-7742,563,-7734,562,-7726,572,-7726,579,-7734,600,-7748,619,-7741,623,-7733,655,-7745,671,-7752,666,-7757,680,-7771,688,-7766,700,-7788,722,-7779,746,-7770,751,-7775,761,-7774,768,-7765,765,-7757,751,-7749,758,-7731,790,-7718,792,-7726,821,-7733,827,-7739,844,-7745,850,-7734,864,-7725,847,-7713,841,-7704,825]],"CO-NAR":[[-7793,264,-7792,241,-7784,218,-7773,213,-7755,220,-7749,219,-7746,229,-7732,222,-7731,211,-7733,205,-7720,195,-7728,186,-7733,169,-7724,166,-7694,173,-7683,161,-7693,148,-7692,135,-7698,122,-7709,118,-7708,106,-7703,99,-7712,90,-7719,63,-7713,60,-7709,43,-7711,37,-7730,37,-7752,42,-7749,66,-7756,65,-7770,75,-7766,81,-7771,85,-7787,80,-7797,82,-7820,95,-7820,98,-7827,105,-7831,119,-7842,116,-7854,124,-7862,125,-7901,166,-7881,183,-7872,177,-7860,179,-7854,186,-7860,190,-7859,197,-7867,203,-7871,216,-7855,249,-7833,266,-7814,268,-7807,261,-7804,265]],"CO-COR":[[-7570,941,-7557,928,-7546,924,-7544,914,-7539,916,-7521,905,-7517,895,-7536,883,-7533,874,-7535,866,-7533,856,-7527,849,-7521,847,-7519,840,-7513,847,-7504,846,-7501,851,-7493,850,-7478,828,-7493,807,-7497,809,-7506,805,-7522,807,-7561,759,-7571,758,-7574,761,-7585,735,-7638,739,-7649,754,-7648,782,-7641,801,-7643,806,-7635,816,-7629,833,-7623,838,-7621,852,-7627,864,-7634,864,-7641,887,-7626,900,-7625,906,-7619,912,-7617,923,-7610,928,-7608,934,-7598,938,-7595,944,-7578,939]],"CO-BOL":[[-7522,1080,-7525,1072,-7522,1063,-7524,1052,-7513,1040,-7508,1041,-7496,1033,-7491,1025,-7495,1013,-7484,1008,-7479,1001,-7487,994,-7487,985,-7482,979,-7477,960,-7481,955,-7474,942,-7470,943,-7451,923,-7444,927,-7440,921,-7434,923,-7425,916,-7410,902,-7400,903,-7387,896,-7387,889,-7380,882,-7382,866,-7375,847,-7377,815,-7387,807,-7380,766,-7385,754,-7392,747,-7389,743,-7392,730,-7425,700,-7432,702,-7441,720,-7440,735,-7432,744,-7441,746,-7441,740,-7449,734,-7460,746,-7456,765,-7451,772,-7452,790,-7460,804,-7478,813,-7483,820,-7478,828,-7465,831,-7454,843,-7461,873,-7454,880,-7464,898,-7483,906,-7486,915,-7490,916,-7494,935,-7491,942,-7503,947,-7513,960,-7528,969,-7532,963,-7537,966,-7534,981,-7539,988,-7547,991,-7549,1004,-7557,1009,-7552,1017,-7556,1027,-7550,1030,-7551,1057,-7540,1068,-7528,1071]],"CO-CES":[[-7290,1044,-7291,1011,-7300,992,-7297,985,-7308,956,-7318,950,-7330,927,-7343,910,-7341,905,-7345,886,-7341,878,-7355,861,-7347,845,-7352,840,-7346,836,-7339,838,-7335,833,-7343,814,-7338,811,-7337,802,-7328,799,-7328,794,-7335,789,-7335,779,-7348,768,-7363,775,-7375,775,-7375,780,-7367,789,-7376,806,-7375,847,-7382,866,-7380,882,-7387,889,-7380,906,-7389,917,-7396,919,-7394,929,-7399,932,-7398,939,-7414,950,-7404,959,-7387,960,-7380,964,-7384,980,-7399,994,-7408,1007,-7407,1017,-7389,1039,-7378,1040,-7366,1046,-7360,1058,-7359,1070,-7355,1075,-7360,1084,-7348,1087,-7329,1086,-7326,1083,-7326,1073,-7311,1068,-7308,1064,-7310,1055,-7318,1048,-7313,1040,-7309,1042,-7299,1040]],"CO-LAG":[[-7290,1044,-7299,1040,-7309,1042,-7313,1040,-7318,1048,-7310,1055,-7308,1064,-7311,1068,-7326,1073,-7326,1083,-7329,1086,-7348,1087,-7360,1084,-7366,1099,-7358,1126,-7328,1129,-7272,1170,-7246,1178,-7224,1189,-7214,1210,-7214,1224,-7196,1226,-7200,1219,-7196,1215,-7186,1221,-7193,1230,-7186,1236,-7181,1231,-7162,1244,-7154,1244,-7128,1234,-7111,1209,-7114,1200,-7123,1195,-7138,1181,-7197,1165,-7225,1114,-7235,1115,-7248,1110,-7258,1091,-7264,1088,-7275,1063]],"CO-MAG":[[-7358,1126,-7366,1099,-7355,1075,-7359,1070,-7360,1058,-7366,1046,-7378,1040,-7389,1039,-7395,1034,-7407,1017,-7408,1007,-7399,994,-7384,980,-7380,964,-7387,960,-7404,959,-7414,950,-7398,939,-7399,932,-7394,929,-7396,919,-7389,917,-7380,906,-7387,894,-7400,903,-7410,902,-7434,923,-7440,921,-7444,927,-7451,923,-7470,943,-7474,942,-7481,955,-7477,960,-7482,979,-7487,985,-7487,994,-7479,1001,-7484,1008,-7495,1013,-7481,1048,-7474,1055,-7472,1090,-7485,1111,-7460,1101,-7436,1098,-7426,1101,-7422,1107,-7424,1122,-7415,1134,-7408,1132,-7398,1134,-7386,1127]],"CO-SUC":[[-7478,828,-7493,850,-7501,851,-7504,846,-7513,847,-7519,840,-7521,847,-7527,849,-7533,856,-7535,866,-7533,874,-7536,883,-7517,895,-7521,905,-7539,916,-7544,914,-7546,924,-7557,928,-7570,941,-7564,943,-7560,949,-7557,962,-7564,976,-7558,995,-7557,1009,-7549,1004,-7547,991,-7539,988,-7534,981,-7537,966,-7532,963,-7528,969,-7513,960,-7503,947,-7491,942,-7494,935,-7490,916,-7486,915,-7483,906,-7464,898,-7454,880,-7461,873,-7454,843,-7465,831]],"CO-SAP":[[-8170,1260,-8170,1254,-8174,1253]],"CO-ARA":[[-6943,611,-6954,605,-6984,604,-7020,629,-7038,630,-7053,623,-7072,622,-7079,625,-7098,623,-7122,630,-7135,623,-7142,624,-7149,620,-7196,617,-7214,607,-7228,614,-7237,631,-7226,644,-7214,651,-7209,665,-7210,675,-7205,677,-7195,701,-7183,703,-7181,706,-7138,702,-7113,703,-7111,699,-7102,697,-7090,706,-7070,709,-7055,707,-7050,701,-7043,701,-7032,693,-7012,698]],"CO-BOY":[[-7205,704,-7195,701,-7205,677,-7210,675,-7209,665,-7214,651,-7226,644,-7237,632,-7241,619,-7237,615,-7233,594,-7242,590,-7246,585,-7231,579,-7223,567,-7229,561,-7230,551,-7240,557,-7269,528,-7281,538,-7288,535,-7290,526,-7297,515,-7290,507,-7297,498,-7301,500,-7308,481,-7305,474,-7310,466,-7322,468,-7322,473,-7331,473,-7340,488,-7352,488,-7355,492,-7348,506,-7353,528,-7358,530,-7362,540,-7378,550,-7382,555,-7389,551,-7391,545,-7399,538,-7414,545,-7431,562,-7429,575,-7433,583,-7443,576,-7453,579,-7459,575,-7466,575,-7464,587,-7459,589,-7461,597,-7456,600,-7456,608,-7461,613,-7453,627,-7445,610,-7438,604,-7429,608,-7418,591,-7403,581,-7400,574,-7386,571,-7371,578,-7364,572,-7360,587,-7363,589,-7359,601,-7350,611,-7337,601,-7340,590,-7344,590,-7347,582,-7339,575,-7335,584,-7318,585,-7322,591,-7320,600,-7313,596,-7274,624,-7274,649,-7266,644,-7254,649,-7255,657,-7249,666,-7250,691,-7239,687,-7231,693,-7229,699,-7222,699,-7220,704]],"CO-CUN":[[-7305,474,-7312,426,-7335,432,-7347,428,-7355,431,-7360,445,-7357,453,-7362,456,-7381,442,-7378,430,-7374,427,-7375,419,-7381,420,-7415,400,-7411,417,-7415,426,-7410,435,-7412,440,-7401,456,-7401,482,-7405,483,-7417,471,-7418,449,-7425,410,-7432,413,-7437,404,-7436,391,-7444,373,-7445,380,-7454,384,-7453,403,-7448,411,-7448,418,-7456,427,-7464,421,-7470,421,-7481,429,-7488,427,-7479,451,-7481,474,-7474,479,-7472,509,-7473,529,-7467,540,-7467,552,-7463,570,-7466,575,-7459,575,-7453,579,-7443,576,-7433,583,-7429,575,-7431,562,-7414,545,-7399,538,-7391,545,-7389,551,-7382,555,-7378,550,-7362,540,-7358,530,-7353,528,-7348,506,-7355,492,-7352,488,-7340,488,-7331,473,-7322,473,-7322,468,-7310,466]],"CO-NSA":[[-7205,704,-7220,704,-7222,699,-7229,699,-7231,693,-7239,687,-7250,691,-7255,699,-7272,701,-7286,715,-7284,719,-7287,728,-7284,736,-7290,743,-7289,747,-7298,753,-7299,760,-7322,763,-7325,756,-7336,754,-7351,760,-7363,775,-7348,768,-7341,772,-7335,779,-7335,789,-7328,794,-7328,799,-7337,802,-7338,811,-7343,814,-7335,833,-7339,838,-7346,836,-7352,840,-7347,845,-7355,861,-7341,878,-7345,886,-7341,905,-7343,910,-7337,917,-7318,918,-7301,929,-7296,920,-7298,915,-7293,908,-7288,913,-7277,910,-7265,862,-7239,835,-7235,816,-7237,810,-7235,804,-7249,795,-7244,786,-7248,750,-7242,740,-7220,739,-7215,733,-7217,725]],"CO-DC":[[-7415,400,-7423,399,-7434,382,-7444,373,-7436,391,-7437,404,-7432,413,-7425,410,-7418,449,-7417,471,-7405,483,-7401,482,-7401,456,-7412,440,-7410,435,-7415,426,-7411,417]],"CO-MET":[[-7108,490,-7108,288,-7128,287,-7133,289,-7139,285,-7147,289,-7165,282,-7174,288,-7205,282,-7211,288,-7220,286,-7236,278,-7239,274,-7247,273,-7249,269,-7256,268,-7260,261,-7270,262,-7274,257,-7282,261,-7292,256,-7294,250,-7301,243,-7315,237,-7324,239,-7330,234,-7344,238,-7351,235,-7363,235,-7366,229,-7366,161,-7399,164,-7432,179,-7456,185,-7456,196,-7464,210,-7459,214,-7465,224,-7474,227,-7467,245,-7468,255,-7459,266,-7464,271,-7467,289,-7476,287,-7480,294,-7488,291,-7490,296,-7475,311,-7462,332,-7464,337,-7462,346,-7423,399,-7410,401,-7401,411,-7396,410,-7381,420,-7375,419,-7374,427,-7378,430,-7381,442,-7373,450,-7362,456,-7357,453,-7360,445,-7355,431,-7347,428,-7335,432,-7312,426,-7305,474,-7302,464,-7290,448,-7277,437,-7277,433,-7258,430,-7255,434,-7241,432,-7230,441,-7216,444,-7200,438,-7181,457,-7174,457]],"CO-HUI":[[-7444,373,-7462,346,-7464,337,-7462,332,-7475,311,-7507,274,-7515,272,-7513,260,-7531,236,-7539,231,-7544,214,-7554,212,-7573,179,-7590,172,-7603,158,-7612,157,-7625,168,-7638,167,-7637,173,-7659,187,-7662,197,-7659,200,-7659,211,-7655,214,-7643,213,-7638,227,-7630,228,-7621,220,-7612,222,-7615,229,-7613,238,-7603,240,-7598,250,-7586,243,-7582,248,-7584,256,-7575,272,-7581,277,-7582,284,-7603,294,-7586,287,-7580,289,-7569,299,-7563,300,-7558,322,-7548,336,-7543,335,-7537,341,-7505,343,-7504,329,-7491,329,-7477,344,-7478,352,-7468,367,-7456,377,-7454,384,-7445,380]],"CO-SAN":[[-7363,775,-7351,760,-7336,754,-7325,756,-7322,763,-7299,760,-7298,753,-7289,747,-7290,743,-7284,736,-7287,728,-7284,719,-7286,715,-7279,705,-7272,701,-7255,699,-7250,691,-7249,666,-7255,657,-7254,649,-7266,644,-7274,649,-7274,624,-7313,596,-7320,600,-7322,591,-7318,585,-7335,584,-7339,575,-7347,582,-7344,590,-7340,590,-7337,601,-7350,611,-7359,601,-7363,589,-7360,587,-7364,572,-7371,578,-7386,571,-7400,574,-7403,581,-7418,591,-7429,608,-7438,604,-7445,610,-7453,627,-7445,633,-7440,645,-7441,659,-7412,677,-7401,691,-7390,699,-7389,707,-7394,718,-7389,743,-7392,747,-7385,754,-7380,766,-7387,807,-7377,815,-7376,806,-7367,789,-7375,780,-7375,775]],"CO-TOL":[[-7473,529,-7472,509,-7474,479,-7481,474,-7479,451,-7488,427,-7481,429,-7470,421,-7464,421,-7456,427,-7448,418,-7448,411,-7453,403,-7451,395,-7456,377,-7468,367,-7478,352,-7477,344,-7491,329,-7504,329,-7505,343,-7537,341,-7543,335,-7548,336,-7558,322,-7563,300,-7569,299,-7580,289,-7586,287,-7603,294,-7602,301,-7607,305,-7609,320,-7606,322,-7604,330,-7606,335,-7598,356,-7599,361,-7559,432,-7558,445,-7551,456,-7542,462,-7537,480,-7532,487,-7535,494,-7532,503,-7534,508,-7529,514,-7512,516,-7506,527,-7494,531]],"CO-ATL":[[-7491,1025,-7508,1041,-7513,1040,-7524,1052,-7522,1063,-7525,1072,-7522,1080,-7504,1090,-7501,1098,-7485,1111,-7472,1090,-7474,1055,-7481,1048]]}, DEPTO={'CO-AMA':'Amazonas','CO-ANT':'Antioquia','CO-ARA':'Arauca','CO-ATL':'Atlántico','CO-BOL':'Bolívar','CO-BOY':'Boyacá','CO-CAL':'Caldas','CO-CAQ':'Caquetá','CO-CAS':'Casanare','CO-CAU':'Cauca','CO-CES':'Cesar','CO-CHO':'Chocó','CO-COR':'Córdoba','CO-CUN':'Cundinamarca','CO-DC':'Bogotá D.C.','CO-GUA':'Guainía','CO-GUV':'Guaviare','CO-HUI':'Huila','CO-LAG':'La Guajira','CO-MAG':'Magdalena','CO-MET':'Meta','CO-NAR':'Nariño','CO-NSA':'Norte de Santander','CO-PUT':'Putumayo','CO-QUI':'Quindío','CO-RIS':'Risaralda','CO-SAP':'San Andrés y Providencia','CO-SAN':'Santander','CO-SUC':'Sucre','CO-TOL':'Tolima','CO-VAC':'Valle del Cauca','CO-VAU':'Vaupés','CO-VID':'Vichada'}, GRUPO_DE={"Política y gobierno": "Estado y poder", "Justicia y corrupción": "Estado y poder", "Seguridad y orden público": "Seguridad y paz", "Paz, conflicto y derechos humanos": "Seguridad y paz", "Economía y finanzas": "Economía", "Empleo y trabajo": "Economía", "Agro y campo": "Economía", "Energía y minería": "Economía", "Salud": "Bienestar", "Educación": "Bienestar", "Sociedad y comunidades": "Bienestar", "Movilidad, vivienda e infraestructura": "Bienestar", "Cultura, entretenimiento y moda": "Cultura y vida", "Deporte": "Cultura y vida", "Ciencia y tecnología": "Ciencia y ambiente", "Ambiente y clima": "Ciencia y ambiente", "Mundo con impacto en Colombia": "Mundo", "Otros temas": "Otros temas"}, COLG={"Estado y poder": "#257de0", "Seguridad y paz": "#f47230", "Economía": "#00b894", "Bienestar": "#f2a600", "Cultura y vida": "#ee7fac", "Ciencia y ambiente": "#008a17", "Mundo": "#6a4ce2", "Otros temas": "#8c8c8c"}, SECT=[
+  { k: 'tic', n: 'Tecnología y software', cod: ['43', '8111', '8116', '8310'], rx: "software|tecnolog|sistemas? de informaci|licencia|comput|redes|conectividad|internet|servidor|plataforma|digital|telecomunic" },
+  { k: 'seg', n: 'Seguridad y vigilancia', cod: ['9212', '4617', '4616'], rx: "vigilancia|seguridad privada|cctv|c[aá]maras|monitoreo|alarma|control de acceso|escolta" },
+  { k: 'obra', n: 'Obra y construcción', cod: ['72', '30', '95'], rx: "\\bobras?\\b|construcci|mejoramiento|pavimenta|adecuaci|placa huella|\\bv[ií]as?\\b|alcantarillado|acueducto|rehabilitaci" },
+  { k: 'int', n: 'Interventoría y consultoría', cod: ['8010', '8011', '8012', '8013', '8110'], rx: "interventor|consultor|estudios y dise|asesor[ií]a", tipo: "interventor|consultor" },
+  { k: 'sal', n: 'Salud', cod: ['42', '51', '85'], rx: "salud|m[eé]dic|hospital|medicamento|odontol|laboratorio cl|enfermer" },
+  { k: 'edu', n: 'Educación y formación', cod: ['86', '60'], rx: "capacitaci|formaci[oó]n|educativ|docente|curso|diplomado|pedag|escolar" },
+  { k: 'aseo', n: 'Aseo y mantenimiento', cod: ['47', '76', '7213'], rx: "aseo|limpieza|cafeter|mantenimiento|fumigaci|jardiner" },
+  { k: 'tra', n: 'Transporte y vehículos', cod: ['78', '25', '15'], rx: "transporte|veh[ií]culo|camioneta|combustible|parque automotor|llantas|buses?\\b" },
+  { k: 'ali', n: 'Alimentos y eventos', cod: ['50', '90'], rx: "aliment|refrigerio|catering|eventos?\\b|log[ií]stica|hospedaje|\\bPAE\\b" },
+  { k: 'dot', n: 'Dotación y suministros', cod: ['53', '44', '14', '56'], rx: "dotaci|uniforme|papeler|[uú]tiles|mobiliario|muebles|elementos de oficina|insumos" }
+];
+var API='https://script.google.com/macros/s/AKfycbyfGeyNs3N2SW2vIZR1kWhT64aGAdHZGZM2A1LP9hWFv1ONkhPJoKQUe-waMTbxGDBIxQ/exec', H=36e5;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fN=function(n){return Math.round(n).toLocaleString('es-CO')};
+var plata=function(v){var d=function(x){return x.toLocaleString('es-CO',{maximumFractionDigits:1})};return v>=1e12?'$'+d(v/1e12)+' billones':v>=1e9?'$'+d(v/1e9)+' mil millones':v>=1e6?'$'+d(v/1e6)+' millones':v?'$'+fN(v):'Sin valor'};
+function cambio(a,b){if(!b)return'<em>sin comparación</em>';var p=Math.round((a-b)/b*100);return p===0?'<em>igual que ayer</em>':'<em class="'+(p>0?'sube':'baja')+'">'+(p>0?'▲ ':'▼ ')+Math.abs(p)+'% vs. ayer</em>'}
+var N={estado:'nada',rs:[],ahora:0}, S={estado:'nada',fs:[]};
+var F={v:'',dep:'',tema:'',q:'',sector:'',cierre:'',ndep:'',sq:'',n:12};
+
+/* ---------- agrupación: una historia = una noticia ---------- */
+function normT(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+var VACIAS={};('para como pero sobre entre desde hasta cuando donde porque tras ante bajo hacia segun sino esta este esto estos estas esas esos aqui alli tiene tienen tener hace hacen hacer fueron sera seran sido siendo menos tambien ademas aunque mientras durante despues antes cada todo toda todos todas otro otra otros otras mismo misma ellos ellas nosotros ahora manana nuevo nueva nuevos nuevas primer primera colombia colombiano colombiana colombianos colombianas dice dicen dijo video fotos luego asegura anuncia revela').split(' ').forEach(function(w){VACIAS[w]=1});
+function fichas(t){var o={},m=normT(t).match(/[a-z0-9ñ]{4,}/g)||[];m.forEach(function(w){if(!VACIAS[w])o[w]=1});return Object.keys(o)}
+/* Dos titulares son la misma historia si se parecen al titular que abrió la historia: comparten 5 palabras
+   importantes, o 3 y al menos el 35 %. Se compara contra ese primer titular, no contra cualquiera del grupo,
+   para que historias vecinas (el ataque, la reacción, la visita) no se encadenen en una sola. */
+function historias(rs){
+  var orden=rs.slice().sort(function(a,b){return a.ts-b.ts}),idx={},gs=[];
+  orden.forEach(function(r){var tk=r._tk||(r._tk=fichas(r.t)),cand={};
+    tk.forEach(function(w){(idx[w]||[]).forEach(function(g){cand[g]=(cand[g]||0)+1})});
+    var mejor=-1,pm=0;Object.keys(cand).forEach(function(g){var c=cand[g],u=tk.length+gs[g].tk.length-c||1,p=c/u;if((c>=5||(c>=3&&p>=.35))&&p>pm){pm=p;mejor=+g}});
+    if(mejor<0){mejor=gs.length;gs.push({tk:tk,rs:[]});tk.forEach(function(w){(idx[w]||(idx[w]=[])).push(mejor)})}
+    gs[mejor].rs.push(r)});
+  return gs.map(function(g){var a=g.rs,m={},pos=0,neg=0,t0=Infinity,cr=0;
+    a.forEach(function(r){m[r.src]=1;if(r.sent>0)pos++;else if(r.sent<0)neg++;if(r.ts<t0)t0=r.ts;if(r.crit>cr)cr=r.crit});
+    var rep=a.slice().sort(function(x,y){return y.crit-x.crit||x.ts-y.ts})[0];
+    return{rs:a,r:rep,medios:Object.keys(m).length,n:a.length,pos:pos,neg:neg,t0:t0,crit:cr}})
+   .sort(function(a,b){return b.medios-a.medios||b.n-a.n||b.crit-a.crit});
+}
+var NUM31 = { dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, veinte: 20, treinta: 30, cuarenta: 40, cincuenta: 50, cien: 100 };
+var MESES31 = 'enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre'.split(' ');
+var DIAS31 = 'lunes martes miercoles jueves viernes sabado domingo'.split(' ');
+var NOPRUEBAN31 = {};
+MESES31.concat(DIAS31, ['semana', 'temporada', 'puente', 'festivo']).forEach(function (w) { NOPRUEBAN31[w] = 1; });
+var FECHA31 = new RegExp('\\b(?:del? )?\\d{1,2}(?: de)? (?:' + MESES31.join('|') + ')\\b|\\bdel? \\d{1,2} al \\d{1,2}\\b|\\b(?:' + DIAS31.join('|') + ') \\d{1,2}\\b|\\bplacas?(?: terminadas? en)? [\\d ,y]+|\\b\\d{1,2}:\\d{2}\\b', 'g');
+var HORAS31 = 36;
+
+/* Cifras de 2 a 999 del titular, en dígitos o en letras. Fechas, horas y placas no cuentan. */
+function numeros31(t) {
+  var s = normT(t).replace(FECHA31, ' '), o = {};
+  (s.match(/(?<![\d.,])\d{1,3}(?![\d.,]\d)/g) || []).forEach(function (x) { var v = +x; if (v >= 2 && v <= 999) o[v] = 1; });
+  (s.match(/[a-z]+/g) || []).forEach(function (w) { if (NUM31.hasOwnProperty(w)) o[NUM31[w]] = 1; });
+  return o;
+}
+function isoOk31(iso) { return /^CO-[A-Z]{2,3}$/.test(iso || ''); }
+function cuenta31(a, b) { var c = 0; for (var k in a) if (b[k]) c++; return c; }
+function misma31(a, b, df, tope) {
+  var sh = 0, raras = 0, un = 0, k;
+  for (k in a.tk) { un++; if (b.tk[k] && !a.lug[k] && !b.lug[k] && !NOPRUEBAN31[k]) { sh++; if (!NUM31.hasOwnProperty(k) && (df[k] || 0) <= tope) raras++; } }
+  for (k in b.tk) if (!a.tk[k]) un++;
+  var nums = cuenta31(a.nu, b.nu);
+  return (sh >= 4 && sh / (un || 1) >= 0.25) || (nums >= 2 && raras >= 1) || (nums === 1 && raras >= 2);
+}
+function resumen31(rs) {
+  var m = {}, pos = 0, neg = 0, t0 = Infinity, cr = 0;
+  rs.forEach(function (r) { m[r.src] = 1; if (r.sent > 0) pos++; else if (r.sent < 0) neg++; if (r.ts < t0) t0 = r.ts; if (r.crit > cr) cr = r.crit; });
+  var rep = rs.slice().sort(function (x, y) { return y.crit - x.crit || x.ts - y.ts; })[0];
+  return { rs: rs, r: rep, medios: Object.keys(m).length, n: rs.length, pos: pos, neg: neg, t0: t0, crit: cr };
+}
+function unir31(hs, todas) {
+  var df = {};
+  todas.forEach(function (r) { (r._tk || (r._tk = fichas(r.t))).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+  var tope = Math.max(3, 0.02 * todas.length);
+  var gs = hs.slice().sort(function (a, b) { return b.rs.length - a.rs.length || a.t0 - b.t0; }).map(function (h) {
+    var tk = {}, nu = {}, lug = {}, isos = {}, t = 0;
+    h.rs.forEach(function (r) {
+      (r._tk || (r._tk = fichas(r.t))).forEach(function (w) { tk[w] = 1; });
+      var n = r._nu || (r._nu = numeros31(r.t)); for (var k in n) nu[k] = 1;
+      fichas((r.dep || '') + ' ' + (r.ciu || '')).forEach(function (w) { lug[w] = 1; });
+      if (isoOk31(r.iso)) isos[r.iso] = (isos[r.iso] || 0) + 1;
+      if (r.ts > t) t = r.ts;
+    });
+    var iso = Object.keys(isos).sort(function (a, b) { return isos[b] - isos[a] || (a < b ? 1 : -1); })[0] || '';
+    return { rs: h.rs.slice(), tk: tk, nu: nu, lug: lug, t: t, iso: iso };
+  });
+  var por = {};
+  gs.forEach(function (g, i) { if (g.iso) (por[g.iso] || (por[g.iso] = [])).push(i); });
+  Object.keys(por).forEach(function (iso) {
+    var ks = por[iso];
+    for (var x = 0; x < ks.length; x++) {
+      var a = gs[ks[x]]; if (!a) continue;
+      for (var y = x + 1; y < ks.length; y++) {
+        var b = gs[ks[y]];
+        if (!b || Math.abs(a.t - b.t) > HORAS31 * H) continue;
+        if (misma31(a, b, df, tope)) {
+          a.rs = a.rs.concat(b.rs);
+          for (var k in b.tk) a.tk[k] = 1; for (k in b.nu) a.nu[k] = 1; for (k in b.lug) a.lug[k] = 1;
+          a.t = Math.max(a.t, b.t); gs[ks[y]] = null;
+        }
+      }
+    }
+  });
+  return gs.filter(Boolean).map(function (g) { return resumen31(g.rs); })
+    .sort(function (a, b) { return b.medios - a.medios || b.n - a.n || b.crit - a.crit; });
+}
+
+function agrupar(rs){return unir31(historias(rs),rs)}
+
+
+/* ---------- datos ---------- */
+function post(o){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'Sin datos');return j})}
+function abrirGz(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(JSON.parse)}
+function cargarNoticias(){
+  if(N.estado==='cargando'||N.estado==='listo')return;N.estado='cargando';
+  post({a:'publico'}).then(function(p){return post({a:'datos',t:p.t,horas:48,gz:1})}).then(function(j){
+    return abrirGz(j.gz).then(function(filas){
+      N.ahora=j.ahora;
+      var rs=filas.map(function(a){return{ts:+a[0],cat:a[1],t:String(a[3]||''),src:a[4],crit:+a[6]||1,sent:+a[7]||0,iso:a[9]||'',dep:a[10]||'',ciu:a[11]||'',url:/^https?:\/\//i.test(a[15])?a[15]:''}});
+      N.hs=agrupar(rs).map(function(h){var r=h.r;return{t:r.t,url:r.url,src:r.src,medios:h.medios,crit:h.crit,cat:r.cat,g:GRUPO_DE[r.cat]||'Otros temas',iso:r.iso,ts:h.t0}});
+      N.estado='listo';portada();pintar();
+    })
+  }).catch(function(){N.estado='error';portada();pintar()});
+}
+function cargarSecop(){
+  if(S.estado==='cargando'||S.estado==='listo')return;S.estado='cargando';
+  var bog=new Date(Date.now()-5*H).toISOString().slice(0,19);
+  var campos='id_del_proceso,entidad,departamento_entidad,nombre_del_procedimiento,descripci_n_del_procedimiento,modalidad_de_contratacion,tipo_de_contrato,precio_base,fecha_de_publicacion_del,fecha_de_recepcion_de,codigo_principal_de_categoria,urlproceso';
+  var u='https://www.datos.gov.co/resource/p6dx-8zbt.json?$select='+encodeURIComponent(campos)+'&$where='+encodeURIComponent("estado_del_procedimiento='Publicado' AND fecha_de_recepcion_de >= '"+bog+"'")+'&$order=fecha_de_recepcion_de&$limit=5000';
+  var ts=function(s){return s?Date.parse(String(s).slice(0,19)+'-05:00'):0};
+  fetch(u,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var visto={};S.fs=[];
+    j.forEach(function(x){
+      var id=x.id_del_proceso;if(!id||visto[id]||!x.fecha_de_recepcion_de)return;visto[id]=1;
+      var nom=String(x.nombre_del_procedimiento||''),des=String(x.descripci_n_del_procedimiento||'');
+      var obj=(nom.length<30&&des)?des:nom;if(obj.length>8&&obj===obj.toUpperCase())obj=obj.charAt(0)+obj.slice(1).toLowerCase();
+      var dp=String(x.departamento_entidad||'');dp=/bogot/i.test(dp)?'Bogotá':/no definido/i.test(dp)||!dp?'Sin departamento':dp;
+      var cod=String(x.codigo_principal_de_categoria||'').replace(/\D/g,''),tipo=String(x.tipo_de_contrato||''),txt=nom+' '+des;
+      var sec=SECT.filter(function(s){return s.cod.some(function(c){return cod.indexOf(c)===0})||(s.tipo&&new RegExp(s.tipo,'i').test(tipo))||new RegExp(s.rx,'i').test(txt)}).map(function(s){return s.n});
+      var url=String((x.urlproceso&&x.urlproceso.url)||'');if(url.indexOf('https://community.secop.gov.co/')!==0)url='';
+      S.fs.push({obj:obj.slice(0,220),ent:String(x.entidad||'').slice(0,90),dep:dp,val:Math.max(0,+x.precio_base||0),pub:ts(x.fecha_de_publicacion_del),cie:ts(x.fecha_de_recepcion_de),sec:sec,url:url});
+    });
+    S.tope=j.length>=5000;S.estado='listo';portada();pintar();
+  }).catch(function(){S.estado='error';portada();pintar()});
+}
+function portada(){
+  if(N.estado==='listo')$('#p1').textContent=fN(N.hs.filter(function(h){return h.ts>=N.ahora-24*H}).length);
+  if(S.estado==='listo'){$('#p2').textContent=fN(S.fs.length);$('#p3').textContent=fN(S.fs.filter(function(f){return f.cie<=Date.now()+48*H}).length)}
+}
+
+/* ---------- piezas ---------- */
+function contar(xs,fn,pesa){var o={};xs.forEach(function(x){[].concat(fn(x)).forEach(function(k){if(k)o[k]=(o[k]||0)+(pesa?pesa(x):1)})});return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function barras(l,campo,color,nom,fmt){var m=l.length?l[0][1]:1;return l.length?l.map(function(x){return'<button class="bar'+(F[campo]===x[0]?' on':'')+'" data-f="'+campo+'" data-k="'+esc(x[0])+'"><span>'+esc(nom?nom(x[0]):x[0])+'</span><i><s style="width:'+Math.max(2,x[1]/m*100)+'%;background:'+(color?color(x[0]):'#0E7490')+'"></s></i><span>'+(fmt||fN)(x[1])+'</span></button>'}).join(''):'<p class="sub">Sin datos con estos filtros.</p>'}
+function kpi(t,v,n){return'<div class="k"><small>'+t+'</small><b>'+v+'</b>'+n+'</div>'}
+function caja(t,s,c,ancha){return'<div class="caja'+(ancha?' ancha':'')+'"><h3>'+t+'</h3><p class="sub">'+s+'</p>'+c+'</div>'}
+function mapa(cnt){
+  var m=Math.max.apply(null,[1].concat(Object.keys(cnt).map(function(k){return cnt[k]})));
+  var p=Object.keys(MAPA).map(function(iso){var d=MAPA[iso].map(function(r){var s='';for(var i=0;i<r.length;i+=2)s+=(i?'L':'M')+r[i]/10+' '+(-r[i+1]/10);return s+'Z'}).join('');
+    var a=Math.sqrt((cnt[iso]||0)/m);return'<path d="'+d+'" fill="'+(cnt[iso]?'rgba(14,116,144,'+(.15+.85*a).toFixed(2)+')':'#E8EDF4')+'" class="'+(F.dep===iso?'on':'')+'" data-f="dep" data-k="'+iso+'"><title>'+esc(DEPTO[iso])+': '+(cnt[iso]||0)+'</title></path>'}).join('');
+  return'<svg class="mapa" viewBox="-800 -128 135 172" role="img" aria-label="Noticias por departamento">'+p+'</svg>';
+}
+
+function vistaNoticias(){
+  var hoy=N.ahora-24*H, q=normT(F.q);
+  var base=N.hs.filter(function(h){return(!q||normT(h.t).indexOf(q)>=0)});
+  var f=function(h,sin){return(sin==='dep'||!F.dep||h.iso===F.dep)&&(sin==='tema'||!F.tema||h.g===F.tema)};
+  var act=base.filter(function(h){return h.ts>=hoy&&f(h)}),ant=base.filter(function(h){return h.ts<hoy&&f(h)});
+  var porT=contar(base.filter(function(h){return h.ts>=hoy&&f(h,'tema')}),function(h){return h.g});
+  var antT={};ant.forEach(function(h){antT[h.g]=(antT[h.g]||0)+1});
+  var sube=contar(act,function(h){return h.g}).filter(function(x){return x[0]!=='Otros temas'}).map(function(x){return[x[0],x[1]-(antT[x[0]]||0)]}).sort(function(a,b){return b[1]-a[1]})[0];
+  var cnt={};base.filter(function(h){return h.ts>=hoy&&f(h,'dep')}).forEach(function(h){if(MAPA[h.iso])cnt[h.iso]=(cnt[h.iso]||0)+1});
+  var deps=Object.keys(cnt).map(function(k){return[k,cnt[k]]}).sort(function(a,b){return b[1]-a[1]});
+  var graves=function(xs){return xs.filter(function(h){return h.crit>=4}).length};
+  var varios=act.filter(function(h){return h.medios>=3}).length;
+  var horas=[];for(var i=47;i>=0;i--)horas.push(0);base.filter(function(h){return f(h)}).forEach(function(h){var k=47-Math.floor((N.ahora-h.ts)/H);if(k>=0&&k<48)horas[k]++});
+  var mh=Math.max.apply(null,[1].concat(horas));
+  var lista=act.slice().sort(function(a,b){return b.medios-a.medios||b.crit-a.crit||b.ts-a.ts});
+  var resp='En 24 horas hubo <b>'+fN(act.length)+' noticias</b>'+(F.dep?' en '+esc(DEPTO[F.dep]):'')+'. '+(sube&&sube[1]>0?'Lo que más creció: <b>'+esc(sube[0])+'</b>, '+fN(sube[1])+' más que ayer.':'Ningún tema creció frente a ayer.');
+  return'<p class="resp">'+resp+'</p><div class="kpis">'+kpi('Noticias en 24 horas',fN(act.length),cambio(act.length,ant.length))+kpi('Noticias graves',fN(graves(act)),cambio(graves(act),graves(ant)))+kpi('Contadas por 3 o más medios',fN(varios),'<em>lo que más suena</em>')+kpi('Departamentos con noticias',fN(deps.length),'<em>de 33</em>')+'</div><div class="grid">'+
+    caja('De qué se habla','Toca un tema para filtrar.',barras(porT,'tema',function(k){return COLG[k]}))+
+    caja('Dónde pasa','Toca un departamento.',mapa(cnt))+
+    caja('Ritmo de las últimas 48 horas','Gris es ayer. Azul es hoy.','<div class="cols">'+horas.map(function(v,i){return'<div class="'+(i<24?'ant':'')+'" style="height:'+v/mh*100+'%" title="'+v+' noticias"></div>'}).join('')+'</div><div class="ejes"><span>hace 48 h</span><span>hace 24 h</span><span>ahora</span></div>')+
+    caja('Departamentos con más noticias','Últimas 24 horas.',barras(deps.slice(0,6),'dep',null,function(k){return DEPTO[k]}))+
+    caja('Lo más contado','Una historia cuenta una sola vez.',(lista.slice(0,F.n).map(function(h){return'<a class="item"'+(h.url?' href="'+esc(h.url)+'" target="_blank" rel="noopener noreferrer"':'')+'><div class="num">'+h.medios+'<small>'+(h.medios===1?'medio':'medios')+'</small></div><div><p>'+esc(h.t)+'</p><span>'+esc(h.g)+(DEPTO[h.iso]?' · '+esc(DEPTO[h.iso]):'')+' · '+esc(h.src)+'</span></div></a>'}).join('')||'<p class="sub">Sin noticias con estos filtros.</p>')+(lista.length>F.n?'<button class="mas" data-mas>Ver más</button>':''),true)+'</div>';
+}
+
+function vistaSecop(){
+  var ahora=Date.now(),q=normT(F.sq);
+  var f=function(x,sin){return(sin==='sector'||!F.sector||x.sec.indexOf(F.sector)>=0)&&(sin==='ndep'||!F.ndep||x.dep===F.ndep)&&(!F.cierre||x.cie<=ahora+(+F.cierre)*24*H)&&(!q||normT(x.obj+' '+x.ent).indexOf(q)>=0)};
+  var xs=S.fs.filter(function(x){return f(x)});
+  var total=xs.reduce(function(a,x){return a+x.val},0),pronto=xs.filter(function(x){return x.cie<=ahora+48*H}),nuevas=xs.filter(function(x){return x.pub>=ahora-72*H});
+  var vals=xs.map(function(x){return x.val}).filter(Boolean).sort(function(a,b){return a-b}),med=vals.length?vals[Math.floor(vals.length/2)]:0;
+  var porS=contar(S.fs.filter(function(x){return f(x,'sector')}),function(x){return x.sec});
+  var porD=contar(S.fs.filter(function(x){return f(x,'ndep')}),function(x){return x.dep}).slice(0,8);
+  var dias=[0,0,0,0,0,0,0,0,0,0,0,0,0,0];xs.forEach(function(x){var k=Math.floor((x.cie-ahora)/(24*H));if(k>=0&&k<14)dias[k]++});var md=Math.max.apply(null,[1].concat(dias));
+  var rangos=[['Hasta $100 millones',0,1e8],['$100 a $500 millones',1e8,5e8],['$500 a $2.000 millones',5e8,2e9],['Más de $2.000 millones',2e9,1/0]].map(function(r){return[r[0],xs.filter(function(x){return x.val>r[1]&&x.val<=r[2]}).length]});
+  var mr=Math.max.apply(null,[1].concat(rangos.map(function(r){return r[1]})));
+  var lista=xs.slice().sort(function(a,b){return a.cie-b.cie});
+  var fecha=function(t){return new Date(t).toLocaleString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
+  var falta=function(t){var h=(t-ahora)/H;return h<48?[Math.max(0,Math.floor(h)),'horas']:[Math.floor(h/24),'días']};
+  return'<p class="resp">Hay <b>'+fN(xs.length)+' ofertas abiertas</b> por <b>'+plata(total)+'</b>. <b>'+fN(pronto.length)+'</b> cierran en 48 horas.</p><div class="kpis">'+kpi('Ofertas abiertas',fN(xs.length),'<em>'+(S.tope?'las 5.000 que cierran primero':'puedes presentarte')+'</em>')+kpi('Valor publicado',plata(total).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>precio base sumado</em>')+kpi('Cierran en 48 horas',fN(pronto.length),'<em class="sube">actúa ya</em>')+kpi('Oferta típica',plata(med).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>'+fN(nuevas.length)+' publicadas hace 3 días o menos</em>')+'</div><div class="grid">'+
+    caja('En qué sector','Toca tu sector. Una oferta puede estar en varios.',barras(porS,'sector'))+
+    caja('Dónde están','Departamento de la entidad.',barras(porD,'ndep'))+
+    caja('Cuántas cierran cada día','Próximos 14 días.','<div class="cols">'+dias.map(function(v){return'<div style="height:'+v/md*100+'%" title="'+v+' ofertas"></div>'}).join('')+'</div><div class="ejes"><span>hoy</span><span>en 7 días</span><span>en 14 días</span></div>')+
+    caja('De qué tamaño son','Según precio base.',rangos.map(function(r){return'<div class="bar"><span>'+r[0]+'</span><i><s style="width:'+r[1]/mr*100+'%;background:#F59E0B"></s></i><span>'+fN(r[1])+'</span></div>'}).join(''))+
+    caja('Las que cierran primero','Toca una para verla en SECOP II.',(lista.slice(0,F.n).map(function(x){var d=falta(x.cie);return'<a class="item"'+(x.url?' href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer"':'')+'><div class="num">'+d[0]+'<small>'+d[1]+'</small></div><div><p>'+esc(x.obj)+'</p><span>'+esc(x.ent)+' · '+esc(x.dep)+' · cierra '+fecha(x.cie)+'</span></div><div class="val">'+plata(x.val)+'</div></a>'}).join('')||'<p class="sub">Sin ofertas con estos filtros.</p>')+(lista.length>F.n?'<button class="mas" data-mas>Ver más</button>':''),true)+'</div>';
+}
+
+/* ---------- pantalla ---------- */
+function opciones(l,v,todo){return'<option value="">'+todo+'</option>'+l.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
+function filtros(){
+  var sel=function(n,c,h){return'<label>'+n+'<select data-s="'+c+'">'+h+'</select></label>'};
+  var busca=function(c,p){return'<label>Buscar<input data-q="'+c+'" value="'+esc(F[c])+'" placeholder="'+p+'"></label>'};
+  if(F.v==='not')return sel('Departamento','dep',opciones(Object.keys(MAPA).map(function(k){return[k,DEPTO[k]]}).sort(function(a,b){return a[1].localeCompare(b[1])}),F.dep,'Todo el país'))+sel('Tema','tema',opciones(Object.keys(COLG).map(function(k){return[k,k]}),F.tema,'Todos'))+busca('q','Palabra, lugar o persona');
+  return sel('Sector','sector',opciones(SECT.map(function(s){return[s.n,s.n]}),F.sector,'Todos'))+sel('Departamento','ndep',opciones(contar(S.fs,function(x){return x.dep}).map(function(d){return[d[0],d[0]]}).sort(),F.ndep,'Todo el país'))+sel('Cierra en','cierre',opciones([['2','48 horas'],['7','7 días'],['30','30 días']],F.cierre,'Cualquier fecha'))+busca('sq','Objeto o entidad');
+}
+function pintar(soloCuerpo){
+  if(!F.v)return;
+  $('#titulo').textContent=F.v==='not'?'Noticias de Colombia':'Ofertas SECOP abiertas';
+  document.querySelectorAll('.sw button').forEach(function(b){b.classList.toggle('on',b.dataset.v===F.v)});
+  if(!soloCuerpo)$('#filtros').innerHTML=filtros();
+  var d=F.v==='not'?N:S;
+  $('#cuerpo').innerHTML=d.estado==='listo'?(F.v==='not'?vistaNoticias():vistaSecop())+'<footer>Radar Colombia · Andrés Palma · Fuentes: medios verificados y Datos Abiertos, SECOP II. Solo titulares y enlaces.</footer>':d.estado==='error'?'<div class="estado">No pude cargar los datos.<br><button class="mas" data-otra>Reintentar</button></div>':'<div class="estado">Cargando datos en vivo…</div>';
+}
+function ir(v){F.v=v;F.n=12;$('#inicio').hidden=!!v;$('#app').hidden=!v;if(location.hash.slice(1)!==(v==='sec'?'secop':v?'noticias':''))history.replaceState(null,'',v?'#'+(v==='sec'?'secop':'noticias'):location.pathname);pintar();scrollTo(0,0)}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-v],[data-f],[data-mas],[data-otra],#salir');if(!t)return;
+  if(t.id==='salir')return ir('');
+  if(t.dataset.v)return ir(t.dataset.v);
+  if(t.hasAttribute('data-otra')){N.estado=N.estado==='error'?'nada':N.estado;S.estado=S.estado==='error'?'nada':S.estado;cargarNoticias();cargarSecop();return pintar()}
+  if(t.hasAttribute('data-mas')){F.n+=20;return pintar(true)}
+  var c=t.getAttribute('data-f');F[c]=F[c]===t.getAttribute('data-k')?'':t.getAttribute('data-k');F.n=12;pintar();
+});
+document.addEventListener('change',function(e){var c=e.target.dataset.s;if(c){F[c]=e.target.value;F.n=12;pintar(true)}});
+document.addEventListener('input',function(e){var c=e.target.dataset.q;if(c){F[c]=e.target.value;F.n=12;pintar(true)}});
+cargarNoticias();cargarSecop();
+ir({'#noticias':'not','#secop':'sec'}[location.hash]||'');
+
+</script></body></html>
