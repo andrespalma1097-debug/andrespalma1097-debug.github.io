@@ -280,7 +280,7 @@ function vistaSecop(){
   var ahora=Date.now(),q=normT(F.sq);
   var f=function(x,sin){return(sin==='sector'||!F.sector||x.sec.indexOf(F.sector)>=0)&&(sin==='ndep'||!F.ndep||x.dep===F.ndep)&&(!F.cierre||x.cie<=ahora+(+F.cierre)*24*H)&&(!q||normT(x.obj+' '+x.ent).indexOf(q)>=0)};
   var xs=S.fs.filter(function(x){return f(x)});
-  var total=xs.reduce(function(a,x){return a+x.val},0),pronto=xs.filter(function(x){return x.cie<=ahora+48*H}),nuevas=xs.filter(function(x){return x.pub>=ahora-72*H});
+  var total=xs.reduce(function(a,x){return a+x.val},0),pronto=xs.filter(function(x){return x.cie<=ahora+48*H}),corte=S.fs.reduce(function(m,x){return Math.max(m,x.pub)},0);
   var vals=xs.map(function(x){return x.val}).filter(Boolean).sort(function(a,b){return a-b}),med=vals.length?vals[Math.floor(vals.length/2)]:0;
   var porS=contar(S.fs.filter(function(x){return f(x,'sector')}),function(x){return x.sec});
   var porD=contar(S.fs.filter(function(x){return f(x,'ndep')}),function(x){return x.dep}).slice(0,8);
@@ -290,7 +290,7 @@ function vistaSecop(){
   var lista=xs.slice().sort(function(a,b){return a.cie-b.cie});
   var fecha=function(t){return new Date(t).toLocaleString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})};
   var falta=function(t){var h=(t-ahora)/H;return h<48?[Math.max(0,Math.floor(h)),'horas']:[Math.floor(h/24),'días']};
-  return'<p class="resp">Hay <b>'+fN(xs.length)+' ofertas abiertas</b> por <b>'+plata(total)+'</b>. <b>'+fN(pronto.length)+'</b> cierran en 48 horas.</p><div class="kpis">'+kpi('Ofertas abiertas',fN(xs.length),'<em>'+(S.tope?'las 5.000 que cierran primero':'puedes presentarte')+'</em>')+kpi('Valor publicado',plata(total).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>precio base sumado</em>')+kpi('Cierran en 48 horas',fN(pronto.length),'<em class="sube">actúa ya</em>')+kpi('Oferta típica',plata(med).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>'+fN(nuevas.length)+' publicadas hace 3 días o menos</em>')+'</div><div class="grid">'+
+  return'<p class="resp">Hay <b>'+fN(xs.length)+' ofertas abiertas</b> por <b>'+plata(total)+'</b>. <b>'+fN(pronto.length)+'</b> cierran en 48 horas.</p><p class="sub">SECOP entrega datos con retraso. Última publicación recibida: '+new Date(corte).toLocaleDateString('es-CO',{timeZone:'America/Bogota',day:'numeric',month:'long'})+'.</p><div class="kpis">'+kpi('Ofertas abiertas',fN(xs.length),'<em>'+(S.tope?'las 5.000 que cierran primero':'puedes presentarte')+'</em>')+kpi('Valor publicado',plata(total).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>'+(total?'la mayor pesa '+Math.round((vals[vals.length-1]||0)/total*100)+'% del total':'precio base sumado')+'</em>')+kpi('Cierran en 48 horas',fN(pronto.length),'<em class="sube">actúa ya</em>')+kpi('Oferta típica',plata(med).replace(/ (billones|mil millones|millones)/,'<small> $1</small>'),'<em>la mitad vale menos</em>')+'</div><div class="grid">'+
     caja('En qué sector','Toca tu sector. Una oferta puede estar en varios.',barras(porS,'sector'))+
     caja('Dónde están','Departamento de la entidad.',barras(porD,'ndep'))+
     caja('Cuántas cierran cada día','Próximos 14 días.','<div class="cols">'+dias.map(function(v){return'<div style="height:'+v/md*100+'%" title="'+v+' ofertas"></div>'}).join('')+'</div><div class="ejes"><span>hoy</span><span>en 7 días</span><span>en 14 días</span></div>')+
