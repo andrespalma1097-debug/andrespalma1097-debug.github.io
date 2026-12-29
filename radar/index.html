@@ -402,7 +402,11 @@ var TEMAS=[['Educación','#3B82F6'],['Economía','#10B981'],['Tecnología','#D98
 })();
 function temasElegidos(){return [].slice.call(document.querySelectorAll('#ptm input[value]:checked')).map(function(c){return c.value})}
 
-function post(cuerpo){
+// reintento de lectura: abrir y leer se puede repetir sin riesgo si la conexión falla
+function post(cuerpo,n){
+  n=n||0;return post1(cuerpo).catch(function(e){if(['publico','datos'].indexOf(cuerpo.a)<0||n>1)throw e;return new Promise(function(r){setTimeout(r,1500*(n+1))}).then(function(){return post(cuerpo,n+1)})});
+}
+function post1(cuerpo){
   return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(cuerpo)}).then(function(r){return r.json()});
 }
 // Marca de un solo uso: el tablero solo ejecuta scripts que la traen. Un texto malicioso que lograra
