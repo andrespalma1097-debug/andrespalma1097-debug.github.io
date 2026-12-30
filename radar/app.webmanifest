@@ -1,0 +1,19 @@
+{
+ "name": "Radar Noticias Colombia",
+ "short_name": "Radar Noticias",
+ "description": "Noticias de Colombia y ofertas SECOP, gratis y sin registro.",
+ "lang": "es-CO",
+ "start_url": "/radar/",
+ "scope": "/radar/",
+ "display": "standalone",
+ "background_color": "#F5F9FE",
+ "theme_color": "#F5F9FE",
+ "icons": [
+  {
+   "src": "img/icono.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
