@@ -609,7 +609,7 @@ function portada(){
   }
   function secop(){
     var bog=new Date(Date.now()-5*H).toISOString().slice(0,19);
-    return fetch('https://www.datos.gov.co/resource/p6dx-8zbt.json?$select='+encodeURIComponent('id_del_proceso,precio_base,fecha_de_recepcion_de,departamento_entidad')+'&$where='+encodeURIComponent("estado_del_procedimiento='Publicado' AND fecha_de_recepcion_de >= '"+bog+"'")+'&$limit=5000',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    return fetch('https://www.datos.gov.co/resource/p6dx-8zbt.json?$select='+encodeURIComponent('id_del_proceso,precio_base,fecha_de_recepcion_de,departamento_entidad')+'&$where='+encodeURIComponent("estado_del_procedimiento='Publicado' AND fecha_de_recepcion_de >= '"+bog+"'")+'&$limit=5000',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('/radar-noticias-colombia/secop2.json',{cache:'no-cache',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){return c.filas.filter(function(x){return String(x.fecha_de_recepcion_de)>=bog})})}).then(function(j){
       var v={},tam=[0,0,0,0,0],hoy=Math.floor((Date.now()-5*H)/864e5),i,o={n:0,dias:[0,0,0,0,0,0,0],et:[],porDep:{}};
       j.forEach(function(x){if(!x.id_del_proceso||v[x.id_del_proceso]||!x.fecha_de_recepcion_de)return;v[x.id_del_proceso]=1;o.n++;
         var d=Math.floor(Date.parse(x.fecha_de_recepcion_de.slice(0,10)+'T00:00:00Z')/864e5)-hoy,k=ISO[sinTilde(x.departamento_entidad)];if(!k&&/san andres/.test(sinTilde(x.departamento_entidad)))k='CO-SAP';if(d>=0&&d<7)o.dias[d]++;
@@ -624,7 +624,7 @@ function portada(){
   tableroHtml();
   INI.datos=noticias().then(function(a){leerNoticias(a[0],a[1])});
   INI.datos.catch(function(e){$('iniErr').textContent=(e.message==='Failed to fetch'?'Sin conexión con el servidor.':e.message)+' Recarga la página.'});
-  secop().catch(function(){if(!N)$('iniFrase').textContent='El SECOP no respondió. Las noticias siguen disponibles.'});
+  secop().catch(function(){if(!N)$('iniFrase').textContent='El SECOP no está respondiendo, pero las noticias siguen disponibles.'});
   var bs=[].slice.call(ini.querySelectorAll('[data-ir]'));
   bs.forEach(function(b){var m=b.getAttribute('data-ir');b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&modo!==m)poner(m)});b.addEventListener('focus',function(){if(modo!==m)poner(m)});
     b.addEventListener('click',function(){
