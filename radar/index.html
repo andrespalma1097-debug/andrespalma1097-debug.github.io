@@ -552,7 +552,7 @@ function portada(){
   function dibujar(){
     var s=modo==='secop',d=s?(O?Object.keys(O.porDep).reduce(function(a,k){a[k]=O.porDep[k][0];return a},{}):null):(N?N.dep:null),c=[],n=function(f,t){return N?f():silueta(t)},o=function(f,t){return O?f():silueta(t)};
     c.push(caja(s?'Dónde se contrata':'Dónde está pasando',s?'Ofertas abiertas por departamento':'Noticias de las últimas 24 horas',mapa(d)+'<div class="hi" id="hist"></div>','ma'));
-    if(!s){c.push(caja('De qué se habla','Notas por tema',n(function(){return barras(N.temas.slice(0,5),function(k){return COLG_I[k]||'#AAA2B0'})},'b')));c.push(caja('Ritmo del día','Notas publicadas cada hora',n(function(){return area(N.horas)},'c')))}
+    if(!s){c.push(caja('De qué se habla','Publicaciones por tema',n(function(){return barras(N.temas.slice(0,5),function(k){return COLG_I[k]||'#AAA2B0'})},'b')));c.push(caja('Ritmo del día','Publicaciones cada hora',n(function(){return area(N.horas)},'c')))}
     if(modo==='noticias')c.push(caja('Qué tan grave es','Según el titular',n(function(){return barras([['Graves',N.grav[0]],['Medias',N.grav[1]],['Leves',N.grav[2]]],function(k){return k==='Graves'?'#D98472':k==='Medias'?'#E9B872':'#A9CBEA'})},'b')));
     if(modo!=='noticias')c.push(caja('Ofertas que cierran pronto','Procesos por día de cierre',o(function(){return columnas(O.dias,O.et)},'c')));
     if(s){c.push(caja('Quién contrata más','Procesos abiertos por departamento',o(function(){return barras(O.deps.slice(0,5).map(function(x){return[DEPTO_I[x[0]],x[1]]}))},'b')));c.push(caja('De qué valor','Precio base del proceso',o(function(){return barras(O.tam,function(){return'#E9B872'})},'b')))}
@@ -570,7 +570,7 @@ function portada(){
   function guardar(){try{localStorage.setItem('rn_ini2',JSON.stringify({t:Date.now(),d:new Date().toDateString(),N:N,O:O}))}catch(e){}}
   function recordar(){try{var g=JSON.parse(localStorage.getItem('rn_ini2')||'null');if(g&&Date.now()-g.t<72e5&&g.d===new Date().toDateString()){N=g.N;O=g.O}}catch(e){N=O=null}}
   function frase(){
-    var a=N?'<b>'+nf(N.n)+'</b> notas de <b>'+nf(N.medios)+'</b> medios en 24 horas':'',b=O?'<b>'+nf(O.n)+'</b> ofertas del Estado abiertas':'';
+    var a=N?'<b>'+nf(N.n)+'</b> publicaciones de <b>'+nf(N.medios)+'</b> medios en las últimas 24 horas':'',b=O?'<b>'+nf(O.n)+'</b> ofertas del Estado abiertas':'';
     if(a||b)$('iniFrase').innerHTML=a&&b?a+' y '+b+'.':(a||b)+'.';
     if(N)$('k1').textContent=nf(N.n);if(O)$('k3').textContent=nf(O.n);
   }
