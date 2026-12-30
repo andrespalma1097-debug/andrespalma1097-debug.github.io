@@ -577,9 +577,20 @@ function portada(){
 
   function poner(m){modo=m;[].forEach.call(ini.querySelectorAll('[data-ir]'),function(b){b.classList.toggle('on',b.getAttribute('data-ir')===m)});todo()}
   function todo(){encolar();dibujar();frase()}
-  function noticias(){
+  // Primero la vitrina (archivo en GitHub, casi inmediato); si falta o está vieja, la API.
+  function vitrina(n,min){var c=typeof AbortController==='function'?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},7000);
+    return fetch('/radar-noticias-colombia/'+n+'.json',{cache:'no-cache',credentials:'omit',signal:c?c.signal:undefined}).then(function(r){if(!r.ok)throw 0;var d=Date.parse(r.headers.get('date')||'')||Date.now();return r.json().then(function(j){clearTimeout(t);j.reloj=Math.abs(d-Date.now())>120e3?d-Date.now():0;if(min&&!(d-j.ahora<min*6e4))throw 0;return j})})}
+  function rapidas(){
+    INI.sesP=post({a:'publico'}).then(function(s){if(s.ok)INI.ses=s;return s});INI.sesP.catch(function(){});
+    var e=vitrina('e48');e.catch(function(){});
+    return vitrina('n48',45).then(function(n){var c=n.cols,ah=Date.now()+n.reloj,filas=function(u,g){return c[0].map(function(_,i){return c.map(function(x,k){return k===15?u?u[i]:'':k===19?g?g[i]:'':x[i]})})};
+      INI.enl=e.then(function(x){if(x.v!==n.v)throw 0;window.__PRE__={ok:true,ultima:n.ultima,idUlt:n.idUlt,ahora:ah,corte:n.ahora,horas:48,etl:n.etl,vitrina:1,filas:filas(x.url,x.img)}}).catch(function(){});
+      return[filas(),ah]});
+  }
+  function noticias(){return rapidas().catch(porApi)}
+  function porApi(){
     var gz=typeof DecompressionStream==='function'&&!!Blob.prototype.stream;
-    return post({a:'publico'}).then(function(s){if(!s.ok)throw new Error(s.error||'No se pudo abrir el radar');INI.ses=s;
+    return(INI.sesP||post({a:'publico'})).catch(function(){return post({a:'publico'})}).then(function(s){if(!s.ok)throw new Error(s.error||'No se pudo abrir el radar');INI.ses=s;
       return post(gz?{a:'datos',t:s.t,horas:48,gz:1}:{a:'datos',t:s.t,horas:48})}).then(function(j){
       if(!j.ok)throw new Error(j.error||'No se pudieron leer las noticias');
       if(j.gz){INI.pre=j;return new Response(new Blob([Uint8Array.from(atob(j.gz),function(c){return c.charCodeAt(0)})]).stream().pipeThrough(new DecompressionStream('gzip'))).json().then(function(f){return[f,j.ahora]})}
@@ -617,9 +628,10 @@ function portada(){
     b.addEventListener('click',function(){
       var t=b.querySelector('b'),antes=t.textContent;$('iniErr').textContent='';
       bs.forEach(function(x){x.disabled=true});t.textContent='Abriendo…';
-      Promise.all([tableroHtml(),INI.datos.catch(function(){})]).then(function(a){
-        var s=INI.ses,listo=s?Promise.resolve(s):post({a:'publico'});
-        return listo.then(function(j){if(!j.ok)throw new Error(j.error||'No se pudo abrir el radar');post({a:'evento',t:j.t,v:'portada-'+m}).catch(function(){});
+      Promise.all([tableroHtml(),INI.datos.then(function(){return INI.enl}).catch(function(){})]).then(function(a){
+        // Con la vitrina en la mano se entra sin esperar la sesión: el tablero la pide después por su cuenta.
+        var libre={ok:true,t:'',r:'publico',n:'Visitante',exp:Date.now()+432e5,x:1,pref:null},s=INI.ses,listo=s?Promise.resolve(s):window.__PRE__?Promise.resolve(libre):post({a:'publico'});
+        return listo.then(function(j){if(!j.ok)throw new Error(j.error||'No se pudo abrir el radar');if(j.t)post({a:'evento',t:j.t,v:'portada-'+m}).catch(function(){});
           abrir({api:API,t:j.t,r:j.r,n:j.n,exp:j.exp,x:j.x,pref:j.pref||null,pre:INI.pre,linea:m,vista:m==='secop'?'secopres':'hoy'},a[0])});
       }).catch(function(e){t.textContent=antes;bs.forEach(function(x){x.disabled=false});$('iniErr').textContent=e.message==='Failed to fetch'?'Sin conexión. Intenta de nuevo.':e.message});
     })});
