@@ -988,7 +988,7 @@ body.light .ticker .mov{color:#1D2B3A}body.light .v6nav button{color:#1D2B3A}
     <nav class="tabs" id="tabs"></nav>
     <section class="barra" id="barra"></section>
     <main id="vista"><div class="cargando"><div><i></i>Cargando el radar…</div></div></main>
-    <footer class="pie21"><span>Radar Noticias Colombia <span id="verTab" title="Compilación 61b797f">v1.6</span> <span class="by30">by Andrés Palma</span></span><span>Sin ideología ni partido, con datos de medios verificados, la Policía Nacional y el SECOP; se actualiza cada 30 minutos</span></footer>
+    <footer class="pie21"><span>Radar Noticias Colombia <span id="verTab" title="Compilación 698fb0c">v1.6</span> <span class="by30">by Andrés Palma</span></span><span>Sin ideología ni partido, con datos de medios verificados, la Policía Nacional y el SECOP; se actualiza cada 30 minutos</span></footer>
   </div>
 </div>
 <div id="tip"></div>
@@ -10338,7 +10338,7 @@ function mapa50(D) {
   var W = ancho50(1), ch = window.innerWidth < 700, Hh = ch ? 620 : 520, p = DIV50[claro22() ? 0 : 1], l = D.L.filter(function (x) { return ve39(x.m); }), osc = !claro22();
   var nv = function (x) { return x.dif === null ? 2 : x.dif <= -30 ? 0 : x.dif < -5 ? 1 : x.dif <= 5 ? 2 : x.dif < 30 ? 3 : 4; };
   var g = cuadros50(l, 0, 0, W, Hh).map(function (c) {
-    var x = c.v, i = nv(x), w = c.w - 3, h = c.h - 3, f = Math.max(12, Math.min(26, Math.sqrt(w * h) / 7.5, w / Math.min(x.m.length, 14) / .56)), ti = osc && i > 0 && i < 4 ? '#EFF5FB' : '#1D2B3A', t = w > 46 && h > 20 ? corto50(x.m, w - 14, f) : '', d = x.dif === null ? '' : (x.dif > 0 ? '▲ ' : x.dif < 0 ? '▼ ' : '') + Math.abs(x.dif) + '\u00a0%', dos = t && h > f * 2.6 + 8, z = pl20(x.n, 'nota', 'notas');
+    var x = c.v, i = nv(x), w = c.w - 3, h = c.h - 3, f = Math.max(12, Math.min(26, Math.sqrt(w * h) / 7.5, (w - 16) / Math.min(x.m.length, 24) / .585)), ti = osc && i > 0 && i < 4 ? '#EFF5FB' : '#1D2B3A', t = w > 46 && h > 20 ? corto50(x.m, w - 14, f) : '', d = x.dif === null ? '' : (x.dif > 0 ? '▲ ' : x.dif < 0 ? '▼ ' : '') + Math.abs(x.dif) + '\u00a0%', dos = t && h > f * 2.6 + 8, z = pl20(x.n, 'nota', 'notas');
     return '<g class="cu50" data-m50="' + esc(x.m) + '" data-f50="' + esc(x.m) + '"' + et21(x.m, z + (x.dif === null ? '' : ', ' + (x.dif > 0 ? fN(x.dif) + ' % más que antes' : x.dif < 0 ? fN(-x.dif) + ' % menos que antes' : 'igual que antes')) + '. Lo que más cuenta: ' + x.tema.toLowerCase() + '.') + '><rect x="' + (c.x + 1.5).toFixed(1) + '" y="' + (c.y + 1.5).toFixed(1) + '" width="' + Math.max(1, w).toFixed(1) + '" height="' + Math.max(1, h).toFixed(1) + '" rx="' + Math.min(8, w / 5, h / 5).toFixed(1) + '" fill="' + p[i] + '"/>' + (t ? tx50(c.x + 9, c.y + (dos ? 9 + f * .6 : c.h / 2 + .5), t, { f: f.toFixed(1), w: 650, c: ti }) : '') + (dos ? tx50(c.x + 9, c.y + 9 + f * 1.75, corto50(fN(x.n) + (d && w > 86 ? '   ' + d : ''), w - 8, Math.max(12, f * .7)), { f: Math.max(12, f * .7).toFixed(1), c: ti }) : '') + '</g>'; }).join('');
   return svg50(W, Hh, 'Todos los medios según sus notas', g) + (D.pa ? '<div class="y37">Publicó menos' + p.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + 'Publicó más</div>' : '');
 }
@@ -10360,7 +10360,7 @@ function burbujas50(D, col, W, Hh) {
 function rego50(D, col, W, Hh) {
   var l = D.car.slice().sort(function (a, b) { return b.h.medios - a.h.medios || b.h.t0 - a.h.t0; }).slice(0, 6); if (!l.length) return '<p class="sb21">Sin noticias para comparar.</p>';
   var B = 26, cel = W < 420, al = (Hh - B) / l.length, MX = 720, X = function (m) { return 12 + Math.sqrt(Math.min(m, MX) / MX) * (W - 24); }, g = '', q = W < 420 ? [0, 30, 120, 360, 720] : [0, 10, 30, 60, 120, 240, 480, 720];
-  q.forEach(function (m) { g += '<line x1="' + X(m).toFixed(1) + '" x2="' + X(m).toFixed(1) + '" y1="24" y2="' + (Hh - B) + '" stroke="var(--line)"/>' + tx50(X(m) + (m === MX ? 10 : 0), Hh - 9, m ? m < 60 ? m + ' min' : m / 60 + ' h' : 'Sale', { a: m === 0 ? 'start' : m === MX ? 'end' : 'middle', c: 'var(--dim)', f: 12 }); });
+  q.forEach(function (m) { g += '<line x1="' + X(m).toFixed(1) + '" x2="' + X(m).toFixed(1) + '" y1="24" y2="' + (Hh - B) + '" stroke="var(--line)"/>' + tx50(X(m) + (m === MX ? 10 : 0), Hh - 9, m ? m < 60 ? m + ' min' : m / 60 + ' h' + (m === MX ? ' o más' : '') : 'Sale', { a: m === 0 ? 'start' : m === MX ? 'end' : 'middle', c: 'var(--dim)', f: 12 }); });
   l.forEach(function (c, i) {
     var y0 = i * al, o = c.l.o, r = o[0], u = url20(r), cy = y0 + 24 + (al - 58) / 2, rr = cel ? 5.5 : 7, pu = [], t = tx50(2, y0 + 12, corto50(r.t, W - 8, 13.8), { f: 14, w: 650 }), ul = X(Math.min(MX, (o[o.length - 1].ts - r.ts) / 6e4));
     g += '<rect x="0" y="' + (y0 + 2).toFixed(1) + '" width="' + W + '" height="20" fill="var(--panel)"/>' + (u ? '<a class="li50" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' : t) + '<line x1="' + X(0) + '" x2="' + ul.toFixed(1) + '" y1="' + cy.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="var(--cal)" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>';
