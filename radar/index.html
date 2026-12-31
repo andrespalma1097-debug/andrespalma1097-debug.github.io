@@ -415,6 +415,7 @@ function portada(){
     N.ult=r.slice().reverse().filter(function(x){if(!MAPA_I[x[9]]||x[9]==='CO-SAP'||!x[12]||v[x[9]])return false;v[x[9]]=1;return true}).slice(0,10);
     todo();guardar();
   }
+  function dia(f){return f.length>9?new Date(f.slice(0,10)+'T12:00:00Z').toLocaleDateString('es-CO',{day:'numeric',month:'long',timeZone:'UTC'}):''}
   function secop(){
     var bog=new Date(Date.now()-5*H).toISOString().slice(0,19);
     return fetch('https://www.datos.gov.co/resource/p6dx-8zbt.json?$select='+encodeURIComponent('id_del_proceso,fecha_de_publicacion_del,precio_base,fecha_de_recepcion_de,departamento_entidad')+'&$where='+encodeURIComponent("estado_del_procedimiento='Publicado' AND fecha_de_recepcion_de >= '"+bog+"'")+'&$limit=5000',{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return fetch('/radar-noticias-colombia/secop2.json',{cache:'no-cache',credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){return c.filas.filter(function(x){return String(x.fecha_de_recepcion_de)>=bog})})}).then(function(j){
@@ -425,7 +426,9 @@ function portada(){
         var p=+x.precio_base||0;tam[!p?4:p<1e8?0:p<5e8?1:p<2e9?2:3]++});
       for(i=0;i<7;i++)o.et.push(i===0?'Hoy':new Date((hoy+i)*864e5).toLocaleDateString('es-CO',{weekday:'short',day:'numeric',timeZone:'UTC'}).replace(/[.,]/g,''));
       o.deps=Object.keys(o.porDep).map(function(k){return[k,o.porDep[k][0]]}).sort(function(a,b){return b[1]-a[1]});
-      o.tam=[['Hasta $100 M',tam[0]],['$100 a $500 M',tam[1]],['$500 a $2.000 M',tam[2]],['Más de $2.000 M',tam[3]],['Sin valor',tam[4]]];o.al=ult.length>9?new Date(ult.slice(0,10)+'T12:00:00Z').toLocaleDateString('es-CO',{day:'numeric',month:'long',timeZone:'UTC'}):'';O=o;todo();guardar();
+      o.tam=[['Hasta $100 M',tam[0]],['$100 a $500 M',tam[1]],['$500 a $2.000 M',tam[2]],['Más de $2.000 M',tam[3]],['Sin valor',tam[4]]];o.al=dia(ult);O=o;todo();guardar();
+      /* La fecha más nueva de toda la base, no solo la de las ofertas que siguen abiertas. */
+      fetch('https://www.datos.gov.co/resource/p6dx-8zbt.json?$select='+encodeURIComponent('max(fecha_de_publicacion_del) as m')+'&$where='+encodeURIComponent("fecha_de_publicacion_del <= '"+bog+"'"),{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(q){var m=String(q&&q[0]&&q[0].m||'');if(m>ult&&dia(m)!==o.al){o.al=dia(m);todo();guardar()}}).catch(function(){});
     });
   }
   recordar();poner('todo');
