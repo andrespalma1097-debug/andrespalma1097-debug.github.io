@@ -988,7 +988,7 @@ body.light .ticker .mov{color:#1D2B3A}body.light .v6nav button{color:#1D2B3A}
     <nav class="tabs" id="tabs"></nav>
     <section class="barra" id="barra"></section>
     <main id="vista"><div class="cargando"><div><i></i>Cargando el radar…</div></div></main>
-    <footer class="pie21"><span>Radar Noticias Colombia <span id="verTab" title="Compilación 4844ea9">v1.7</span> <span class="by30">by Andrés Palma</span></span><span>Sin ideología ni partido, con datos de medios verificados, la Policía Nacional y el SECOP; se actualiza cada 30 minutos</span></footer>
+    <footer class="pie21"><span>Radar Noticias Colombia <span id="verTab" title="Compilación 00bbfa0">v1.7</span> <span class="by30">by Andrés Palma</span></span><span>Sin ideología ni partido, con datos de medios verificados, la Policía Nacional y el SECOP; se actualiza cada 30 minutos</span></footer>
   </div>
 </div>
 <div id="tip"></div>
@@ -9228,6 +9228,7 @@ LINEA37.secop.v.push('secopfir'); LINEA37.todo.v.push('secopfir');
 
 function anio38(n) { return n > 2000 ? n : 0; }
 function anios38() { for (var l = [], y = +ymd38(0).slice(0, 4); y >= 2026; y--) l.unshift(y); return l; }
+function anioNuevo38() { return anio38(F38.dias) === +ymd38(0).slice(0, 4) && ymd38(0).slice(5, 7) === '01' && !F38.dep && !F38.mod && !F38.q; }
 function ymd38(dias) { return new Date(now() - 5 * H - dias * 864e5).toISOString().slice(0, 10); }
 function com38(s) { return "'" + String(s).replace(/'/g, "''") + "'"; }
 function donde38(f, sin) {
@@ -9318,7 +9319,7 @@ VISTAS.secopfir = function () {
   if (c.estado === 'error') return html + '<section class="pz21"><h3>La base del Estado no está respondiendo</h3><p class="sb21">Suele recuperarse en unos minutos.</p><button type="button" class="q37" data-r38="1">Intentar otra vez</button></section>';
   if (!d) return html + '<section class="pz21 es38" aria-busy="true"><h3>Consultando SECOP</h3><p class="sb21">' + (anio38(F38.dias) ? 'Sumar un año completo con filtros puede tardar cerca de medio minuto.' : 'La fuente del Estado suele tardar unos segundos.') + '</p></section>';
   var t = suma38(d.dia);
-  if (!t.n) return html + '<section class="pz21"><h3>No hay contratos con estos filtros</h3><p class="sb21">Prueba con más días o con otra palabra. La búsqueda solo incluye empresas y entidades.</p></section>';
+  if (!t.n) return html + '<section class="pz21"><h3>' + (anioNuevo38() ? 'Todavía no hay contratos de ' + F38.dias : 'No hay contratos con estos filtros') + '</h3><p class="sb21">' + (anioNuevo38() ? 'El Estado aún no ha publicado en Datos Abiertos contratos firmados este año, y aparecerán aquí apenas lo haga.' : 'Prueba con más días o con otra palabra; la búsqueda solo incluye empresas y entidades.') + '</p></section>';
   var dir = suma38((F38.mod ? d.mod.filter(function (x) { return x.k === F38.mod; }) : d.mod).filter(function (x) { return /^contrataci.n directa/i.test(x.k || ''); }));
   var P = function (l) { return l.filter(function (x) { return x.k; }).map(function (x) { return { k: x.k, nom: limpio38(x.k), v: x.v, n: x.n }; }); };
   var kp = function (n, x) { return '<div><b>' + n + '</b><span>' + x + '</span></div>'; }, caja = function (h, x, b, cls) { return '<section class="pz21 ' + (cls || '') + '"><h3>' + h + '</h3><p class="sb21">' + x + '</p>' + b + '</section>'; };
@@ -10128,7 +10129,7 @@ function poner47(cs) { S.f.cats = cs.length ? CATS.filter(function (c) { return 
     // Noticias: título, periodo y conteo a la izquierda; el orden, en un desplegable a la derecha, en la misma línea del título
     'body[data-v="noticias"] .cab19{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;margin-bottom:18px}body[data-v="noticias"] .cab19>*{grid-column:1;margin:0!important;text-align:left!important}body[data-v="noticias"] .cab19 .or30{grid-column:2;grid-row:1/span 3;display:block}#app .or30 select{height:42px;border:0;border-radius:12px;background-color:var(--panel);color:var(--ink);font:600 14px var(--sans);padding:0 34px 0 14px!important}body[data-v="noticias"] .cab19>p{font:400 14.5px/1.5 var(--sans)!important;color:var(--dim)!important}' +
     // En el computador el botón ya dice qué temas hay: no se repite abajo
-    '@media (min-width:1000px){#fres [data-z47]{display:none!important}#barra:not(:has(#fres>button:not([data-z47]))) .fhdr{display:none!important}}@media (min-width:1000px) and (max-width:1500px){.top #barra .grp{flex-basis:112px!important}.top #barra .grp:has(#sdep){flex-basis:126px!important}}@media (min-width:1000px) and (max-width:1320px){.top #barra .grp{flex-basis:92px!important}.top #barra .grp:has(#sdep),.top #barra .grp:has(#smun){flex-basis:113px!important}}@media (min-width:1000px) and (max-width:1190px){body:not([data-v^="secop"]) .top .wrap{flex-wrap:wrap!important}body:not([data-v^="secop"]) .top .bs27{order:9;flex:1 1 100%}}' +
+    '@media (min-width:1000px){#fres [data-z47]{display:none!important}#barra:not(:has(#fres>button:not([data-z47]))) .fhdr{display:none!important}}@media (min-width:1000px) and (max-width:1500px){.top #barra .grp{flex-basis:112px!important}.top #barra .grp:has(#sdep){flex-basis:126px!important}}@media (min-width:1501px) and (max-width:1720px){.top #barra .grp{flex-basis:118px!important}.top #barra .grp:has(#sdep){flex-basis:130px!important}body:not([data-v^="secop"]) .top #liveTxt{display:none}body:not([data-v^="secop"]) .top .live{padding:0 4px!important}}@media (min-width:1000px) and (max-width:1320px){.top #barra .grp{flex-basis:92px!important}.top #barra .grp:has(#sdep),.top #barra .grp:has(#smun){flex-basis:113px!important}}@media (min-width:1000px) and (max-width:1190px){body:not([data-v^="secop"]) .top .wrap{flex-wrap:wrap!important}body:not([data-v^="secop"]) .top .bs27{order:9;flex:1 1 100%}}' +
     '@media (max-width:999px){.fi39 .ab47{width:44px;height:44px}body[data-v="noticias"] .cab19{grid-template-columns:minmax(0,1fr)}body[data-v="noticias"] .cab19 .or30{grid-column:1;grid-row:auto;margin-top:10px!important}#app .or30 select{width:100%;height:44px;font-size:15px}}';
   document.head.appendChild(st);
   DESPUES.push(function () {
@@ -10185,9 +10186,14 @@ function objeto48(s) {
   var r = s.replace(/^el contratista se (?:obliga|compromete) .{0,260}?autonom[ií]a(?: t[eé]cnica)?(?:,? administrativa)?(?: y (?:administrativa|financiera))?\s*,?\s*(?:a prestar |sus )?/i, '').replace(/^el contratista se (?:obliga|compromete)(?: para)? con [^,]{3,60}? a /i, '');
   return r.length > 25 ? r.charAt(0).toUpperCase() + r.slice(1) : s;
 }
+/* Lo que va antes del guion no siempre es un departamento: se compara con la lista oficial, sin tildes y con las erratas conocidas. */
+var DEP48 = {};
+'Amazonas,Antioquia,Arauca,Atlántico,Bogotá,Bolívar,Boyacá,Caldas,Caquetá,Casanare,Cauca,Cesar,Chocó,Córdoba,Cundinamarca,Guainía,Guaviare,Huila,La Guajira,Magdalena,Meta,Nariño,Norte de Santander,Putumayo,Quindío,Risaralda,San Andrés,Santander,Sucre,Tolima,Valle del Cauca,Vaupés,Vichada'.split(',').forEach(function (d) { DEP48[norm15(d)] = d; });
+DEP48.cundimanarca = 'Cundinamarca'; DEP48.guajira = 'La Guajira'; DEP48.valle = 'Valle del Cauca';
+function dep48(s) { return DEP48[norm15(depNom15(s)).trim()] || ''; }
 function fila48(x) {
-  var e = lt(x.nombre_entidad), m = /^([^-]{4,40}) - (.+)$/.exec(e), u = String((x.ruta_proceso_en_secop_i && x.ruta_proceso_en_secop_i.url) || ''), mo = lt(x.modalidad_de_contratacion), n = MO48.filter(function (p) { return p[0].test(mo); })[0];
-  return { id: lt(x.uid).slice(0, 30), dep: m ? depNom15(nom15(m[1])) : 'Nacional', ent: nom15(tilde48(m ? m[2] : e)).slice(0, 120), ciu: /no defin/i.test(x.municipio_de_obtencion || '') ? '' : lt(x.municipio_de_obtencion).slice(0, 50), obj: objeto48(cap15(tilde48(lt(x.detalle_del_objeto_a_contratar))).replace(/\s*;\s*/g, ', ')).slice(0, 420),
+  var e = lt(x.nombre_entidad), m = /^([^-]{4,40}) - (.+)$/.exec(e), u = String((x.ruta_proceso_en_secop_i && x.ruta_proceso_en_secop_i.url) || ''), d = m ? dep48(m[1]) : '', mo = lt(x.modalidad_de_contratacion), n = MO48.filter(function (p) { return p[0].test(mo); })[0];
+  return { id: lt(x.uid).slice(0, 30), dep: d || (m ? 'Otras entidades' : 'Nacional'), ent: nom15(tilde48(d ? m[2] : e)).slice(0, 120), ciu: /no defin/i.test(x.municipio_de_obtencion || '') ? '' : lt(x.municipio_de_obtencion).slice(0, 50), obj: objeto48(cap15(tilde48(lt(x.detalle_del_objeto_a_contratar))).replace(/\s*;\s*/g, ', ')).slice(0, 420),
     mod: n ? n[1] : mo || 'Sin modalidad', val: Math.max(0, Number(x.cuantia_proceso) || 0), pub: tsBog15(String(x.fecha_de_cargue_en_el_secop || '').slice(0, 10) + 'T12:00'), num: lt(x.numero_de_proceso).slice(0, 50), url: /^https:\/\/www\.contratos\.gov\.co\/consultas\/detalleProceso\.do\?numConstancia=[\d-]+$/.test(u) ? u : '' };
 }
 function cargar48(forzar) {
